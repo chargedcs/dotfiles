@@ -1,6 +1,6 @@
 #+title: Charged's Dotfiles
 #+description: README file for Charged's Dotfiles.
-This repository contains my personal dotfiles. You may face issues as not everyone is using the same system.
+This repository contains my personal dotfiles. There is no guarantee all these config files will work as systems may vary.
 
 * Table of Contents :toc:
 - [[#wait-what-are-dotfiles][Wait, what are dotfiles?]]
