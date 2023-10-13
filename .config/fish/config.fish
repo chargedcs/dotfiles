@@ -307,6 +307,9 @@ alias colourscript=colorscript
 alias shell="echo $SHELL"
 alias show="clear && colourscript random"
 alias backup="cd ~/org/; git add .; commit \"Backup\"; git push; prevd"
+alias cputemps="sensors | awk '/Core/ {print $3}'"
+alias tol="xrandr --output eDP-1-1 --off"
+alias frr="xrandr --output HDMI-1-1 --mode 1920x1080 --rate 119.98"
 
 # YaCy
 alias startyacy="/home/charged/Downloads/keep/yacy_search_server/startYACY.sh"

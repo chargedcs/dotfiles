@@ -10,7 +10,7 @@ from libqtile.utils import guess_terminal
 # Variables - Change variable mod to 'mod1' if you prefer alt over super.
 mod = "mod4"
 # Change this terminal to the one of your choice, if guess does not work for you.
-terminal = "st -z 18"
+terminal = "kitty"
 
 # START_KEYS
 keys = [
@@ -143,7 +143,7 @@ screens = [
                        background = colors[0]
                        ),
               widget.GroupBox(
-                       font = "Ubuntu Bold",
+                       font = "Ubuntu",
                        margin_y = 3,
                        margin_x = 0,
                        padding_y = 5,

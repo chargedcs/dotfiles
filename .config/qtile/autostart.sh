@@ -2,7 +2,7 @@
 
 picom &
 volumeicon &
-xfce4-clipman &
+klipper &
 nm-applet &
 nitrogen --restore &
 mpv --no-video ~/Music/startup.mp3 &
