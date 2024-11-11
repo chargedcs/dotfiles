@@ -58,7 +58,9 @@ bindsym $mod+l exec systemctl suspend
 bindsym $mod+q kill
 
 # start rofi (a program launcher)
-bindsym $mod+d exec --no-startup-id "rofi -show drun"
+# or use dmenu
+bindsym $mod+d exec "dmenu_run"
+# bindsym $mod+d exec --no-startup-id "rofi -show drun"
 
 # Launch the emacs client
 bindsym $mod+e exec --no-startup-id "emacsclient --create-frame --alternate-editor="
