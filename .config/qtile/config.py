@@ -10,7 +10,7 @@ from libqtile.utils import guess_terminal
 # Variables - Change variable mod to 'mod1' if you prefer alt over super.
 mod = "mod4"
 # Change this terminal to the one of your choice, if guess does not work for you.
-terminal = "kitty"
+terminal = "alacritty"
 
 # START_KEYS
 keys = [
@@ -36,9 +36,9 @@ keys = [
     Key([mod], "w", lazy.spawn("killall emacs"), desc="Kills Emacs"),
     Key([mod], "s", lazy.spawn("spectacle"), desc="Opens Spectacle"),
     Key([mod, "shift"], "r", lazy.reload_config(), desc="Reload the config"),
-    Key([mod, "shift"], "q", lazy.spawn("archlinux-logout"), desc="Launch the logout menu."),
+    Key([mod, "shift"], "q", lazy.shutdown(), desc="Launch the logout menu."),
     Key([mod], "r", lazy. spawncmd(), desc="Spawn a command using a prompt widget"),
-    Key([mod], "d", lazy.spawn("rofi -show drun"), desc="Launch rofi"),
+    Key([mod], "d", lazy.spawn("dmenu_run"), desc="Launch rofi"),
     Key([mod], "r", lazy.spawn("rofi -show run"), desc="Launch rofi in a dmenu style"),
     Key([mod], "l", lazy.spawn("systemctl suspend"), desc="Suspends device"),
     Key([], 'XF86AudioLowerVolume', lazy.spawn('amixer sset Master,0 5%-')),
@@ -143,7 +143,7 @@ screens = [
                        background = colors[0]
                        ),
               widget.GroupBox(
-                       font = "Ubuntu",
+                       font = "Ubuntu Bold",
                        margin_y = 3,
                        margin_x = 0,
                        padding_y = 5,
@@ -235,20 +235,20 @@ screens = [
                        padding = 2,
                        fontsize = 14
                        ),
-              widget.Volume(
-                       foreground = colors[7],
-                       background = colors[0],
-                       fmt = 'Vol: {}',
-                       padding = 5,
-                       ),
-             widget.TextBox(
-                       text = '|',
-                       font = "Ubuntu Mono",
-                       background = colors[0],
-                       foreground = '474747',
-                       padding = 2,
-                       fontsize = 14
-                       ),
+#              widget.Volume(
+#                       foreground = colors[7],
+#                       background = colors[0],
+#                       fmt = 'Vol: {}',
+#                       padding = 5,
+#                       ),
+#             widget.TextBox(
+#                       text = '|',
+#                       font = "Ubuntu Mono",
+#                       background = colors[0],
+#                       foreground = '474747',
+#                       padding = 2,
+#                       fontsize = 14
+#                       ),
               widget.KeyboardLayout(
                        foreground = colors[8],
                        background = colors[0],
