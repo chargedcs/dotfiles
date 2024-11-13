@@ -41,6 +41,7 @@ keys = [
     Key([mod], "d", lazy.spawn("dmenu_run"), desc="Launch rofi"),
     Key([mod], "r", lazy.spawn("rofi -show run"), desc="Launch rofi in a dmenu style"),
     Key([mod], "l", lazy.spawn("systemctl suspend"), desc="Suspends device"),
+    Key([mod], "v", lazy.spawn("google-chrome-stable"), desc="Launch Browser"),
     Key([], 'XF86AudioLowerVolume', lazy.spawn('amixer sset Master,0 5%-')),
     Key([], 'XF86AudioRaiseVolume', lazy.spawn('amixer sset Master,0 5%+')),
     Key([mod, "shift"], "space", lazy.window.toggle_floating(), desc="Switch between floating and tiling."),
