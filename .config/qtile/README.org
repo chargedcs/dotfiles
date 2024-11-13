@@ -127,7 +127,7 @@ keys = [
     Key([mod], "r", lazy.spawn("rofi -show run"), desc="Launch rofi in a dmenu style"),
     Key([mod], "l", lazy.spawn("systemctl suspend"), desc="Suspends device"),
     Key([mod], "v", lazy.spawn("google-chrome-stable"), desc="Launch Browser"),
-    Key([], 'XF86AudioLowerVolume', lazy.spawn('amixer sset Master,0 5%-')),
+    Key([], 'XF86AudioLowerVolume', lazy.spawn('amixer sset Master,0 5%-')), # install arch pkg alsa-utils for amixer command
     Key([], 'XF86AudioRaiseVolume', lazy.spawn('amixer sset Master,0 5%+')),
     Key([mod, "shift"], "space", lazy.window.toggle_floating(), desc="Switch between floating and tiling."),
     Key([mod], "b", lazy.spawn(f"{terminal} -e btop"), desc="Launch btop"),
@@ -337,20 +337,21 @@ screens = [
                        padding = 2,
                        fontsize = 14
                        ),
-#              widget.Volume(
-#                       foreground = colors[7],
-#                       background = colors[0],
-#                       fmt = 'Vol: {}',
-#                       padding = 5,
-#                       ),
-#             widget.TextBox(
-#                       text = '|',
-#                       font = "Ubuntu Mono",
-#                       background = colors[0],
-#                       foreground = '474747',
-#                       padding = 2,
-#                       fontsize = 14
-#                       ),
+              widget.Volume(
+                       foreground = colors[7],
+                       background = colors[0],
+                       fmt = 'Vol: {}',
+                       padding = 5,
+                       ),
+# require arch pkg alsa-utils for volume to show
+             widget.TextBox(
+                       text = '|',
+                       font = "Ubuntu Mono",
+                       background = colors[0],
+                       foreground = '474747',
+                       padding = 2,
+                       fontsize = 14
+                       ),
               widget.KeyboardLayout(
                        foreground = colors[8],
                        background = colors[0],

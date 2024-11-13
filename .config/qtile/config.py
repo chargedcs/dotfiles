@@ -236,20 +236,20 @@ screens = [
                        padding = 2,
                        fontsize = 14
                        ),
-#              widget.Volume(
-#                       foreground = colors[7],
-#                       background = colors[0],
-#                       fmt = 'Vol: {}',
-#                       padding = 5,
-#                       ),
-#             widget.TextBox(
-#                       text = '|',
-#                       font = "Ubuntu Mono",
-#                       background = colors[0],
-#                       foreground = '474747',
-#                       padding = 2,
-#                       fontsize = 14
-#                       ),
+              widget.Volume(
+                       foreground = colors[7],
+                       background = colors[0],
+                       fmt = 'Vol: {}',
+                       padding = 5,
+                       ),
+             widget.TextBox(
+                       text = '|',
+                       font = "Ubuntu Mono",
+                       background = colors[0],
+                       foreground = '474747',
+                       padding = 2,
+                       fontsize = 14
+                       ),
               widget.KeyboardLayout(
                        foreground = colors[8],
                        background = colors[0],
