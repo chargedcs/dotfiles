@@ -4,7 +4,7 @@
 #xrandr --output HDMI-1-1 --mode 1920x1080  --rate 119.98
 
 flameshot &
-polychromatic-tray-applet &
+#polychromatic-tray-applet &
 picom &
 volumeicon &
 klipper &

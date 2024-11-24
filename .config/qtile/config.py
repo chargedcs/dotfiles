@@ -42,7 +42,7 @@ keys = [
     Key([mod], "r", lazy.spawn("rofi -show run"), desc="Launch rofi in a dmenu style"),
     Key([mod], "l", lazy.spawn("systemctl suspend"), desc="Suspends device"),
     Key([mod], "v", lazy.spawn("google-chrome-stable"), desc="Launch Browser"),
-    Key([], 'XF86AudioLowerVolume', lazy.spawn('amixer sset Master,0 5%-')),
+    Key([], 'XF86AudioLowerVolume', lazy.spawn('amixer sset Master,0 5%-')), # install arch pkg alsa-utils for amixer command
     Key([], 'XF86AudioRaiseVolume', lazy.spawn('amixer sset Master,0 5%+')),
     Key([mod, "shift"], "space", lazy.window.toggle_floating(), desc="Switch between floating and tiling."),
     Key([mod], "b", lazy.spawn(f"{terminal} -e btop"), desc="Launch btop"),
@@ -133,7 +133,7 @@ screens = [
                        background = colors[0]
                        ),
               widget.Image(
-                       filename = "~/.config/qtile/icons/python-white.png",
+                       filename = "~/.config/qtile/icons/arch.png",
                        scale = "True",
                        mouse_callbacks = {'Button1': lambda: qtile.cmd_spawn(myTerm)}
                        ),
@@ -242,6 +242,7 @@ screens = [
                        fmt = 'Vol: {}',
                        padding = 5,
                        ),
+# require arch pkg alsa-utils for volume to show
              widget.TextBox(
                        text = '|',
                        font = "Ubuntu Mono",

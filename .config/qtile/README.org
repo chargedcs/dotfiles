@@ -234,7 +234,7 @@ screens = [
                        background = colors[0]
                        ),
               widget.Image(
-                       filename = "~/.config/qtile/icons/python-white.png",
+                       filename = "~/.config/qtile/icons/arch.png",
                        scale = "True",
                        mouse_callbacks = {'Button1': lambda: qtile.cmd_spawn(myTerm)}
                        ),
