@@ -373,9 +373,9 @@ alias rn="rm chde-repo.db chde-repo.files;mv chde-repo.db.tar.gz chde-repo.db; m
 
 # Dotfiles
 alias d="/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
-alias dls="config ls-tree --full-tree -r --name-only HEAD"
+alias dls="d ls-tree --full-tree -r --name-only HEAD"
 alias da="d add -u"
 alias dc="d commit -m"
-alias dp="d push; d push codeberg; d push github"
+alias dp="d push" # ; d push codeberg; d push github
 alias ds="d status"
 alias drm="d restore --staged"
