@@ -227,17 +227,17 @@ screens = [
         top=bar.Bar(
             [
                 # Below are the widgets and their configs, more info in the README.
-                widget.Sep(
-                       linewidth = 0,
-                       padding = 6,
-                       foreground = colors[2],
-                       background = colors[0]
-                       ),
-              widget.Image(
-                       filename = "~/.config/qtile/icons/arch.png",
-                       scale = "True",
-                       mouse_callbacks = {'Button1': lambda: qtile.cmd_spawn(myTerm)}
-                       ),
+#                widget.Sep(
+#                       linewidth = 0,
+#                       padding = 6,
+#                       foreground = colors[2],
+#                       background = colors[0]
+#                       ),
+#              widget.Image(
+#                       filename = "~/.config/qtile/icons/arch.png",
+#                       scale = "True",
+#                       mouse_callbacks = {'Button1': lambda: qtile.cmd_spawn(myTerm)}
+#                       ),
               widget.Sep(
                        linewidth = 0,
                        padding = 6,
