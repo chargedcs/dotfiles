@@ -51,15 +51,15 @@ keys = [
 
 # These are the group (workspace) names, you may change them to your liking.
 def init_group_names():
-    return [("WWW", {'layout': 'monadtall'}),
-            ("DEV", {'layout': 'monadtall'}),
-            ("SYS", {'layout': 'monadtall'}),
-            ("DOC", {'layout': 'monadtall'}),
-            ("VBOX", {'layout': 'monadtall'}),
-            ("CHAT", {'layout': 'monadtall'}),
-            ("MUS", {'layout': 'monadtall'}),
-            ("VID", {'layout': 'monadtall'}),
-            ("GFX", {'layout': 'monadtall'})]
+    return [("WEB", {'layout': 'monadtall'}),
+            ("CMD", {'layout': 'monadtall'}),
+            ("CODE", {'layout': 'monadtall'}),
+            ("MISC", {'layout': 'monadtall'}),
+            ("SKL", {'layout': 'monadtall'}),
+            ("VIRT", {'layout': 'monadtall'}),
+            ("CS2", {'layout': 'monadtall'})]
+#            ("8", {'layout': 'monadtall'}),
+#            ("9", {'layout': 'monadtall'})]
 
 def init_groups():
     return [Group(name, **kwargs) for name, kwargs in group_names]
