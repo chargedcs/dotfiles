@@ -3,10 +3,9 @@
 This repository contains my personal dotfiles. There is no guarantee all these config files will work as systems may vary.
 
 * Table of Contents :toc:
-- [[#wait-what-are-dotfiles][Wait, what are dotfiles?]]
-- [[#using-my-dotfiles][Using my dotfiles]]
-- [[#how-i-manage-my-dotfiles][How I manage my Dotfiles]]
-  - [[#why-did-i-remake-my-dotfiles][Why did I remake my Dotfiles?]]
+- [[#what-are-dotfiles][What are dotfiles?]]
+  - [[#using-my-dotfiles][Using my dotfiles]]
+  - [[#management][Management]]
 - [[#my-configs][My configs]]
   - [[#window-managersdesktops][Window Managers/Desktops]]
   - [[#terminals][Terminals]]
@@ -15,7 +14,7 @@ This repository contains my personal dotfiles. There is no guarantee all these c
   - [[#other-configs][Other configs]]
 - [[#license][License]]
 
-* Wait, what are dotfiles?
+* What are dotfiles?
 Dotfiles are configuration files or folders stored on the home directory of your GNU/Linux  system. The files or/and folders usually start with a period. It's a great way to backup configs incase something happens to your system, or you just need to reinstall.
 
 #+CAPTION: Doom Scrot
@@ -23,19 +22,16 @@ Dotfiles are configuration files or folders stored on the home directory of your
 [[https://gitlab.com/charged1/dotfiles/-/raw/master/.screenshots/emacs/doom.png]]
 Above: My Doom Emacs config.
 
-* Using my dotfiles
-It's quick an easy! Just clone my repo and you're done!
+** Using my dotfiles
+Clone the repo:
 #+begin_src bash
 git clone https://gitlab.com/charged1/dotfiles
 #+end_src
 Then navigate to the location of the clone, and move the config file of your choice to your config directory.
-Make sure you backup your old configs, if you have one!
+Backup older configs as needed.
 
-* How I manage my Dotfiles
-To manage my Dotfiles, I use the  "Git Bare Method". This is an easy way of managing your dotfiles, without cluttering your home directory with symlinks! You can learn more [[https://www.atlassian.com/git/tutorials/dotfiles][here]].
-
-** Why did I remake my Dotfiles?
-I completely restarted my Dotfiles repo because I used to use the symlink method, and I had lots of issues sorting out what goes where, and some files I rewrite completely, won't even symlink because they have too many files connected! The Git Bare Method has saved me so I now use it.
+** Management 
+To manage my Dotfiles, I use the Git Bare Method.You can learn more [[https://www.atlassian.com/git/tutorials/dotfiles][here]].
 
 * My configs
 These are some of the configs I have on this repo.
