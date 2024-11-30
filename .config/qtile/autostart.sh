@@ -5,6 +5,7 @@
 
 flameshot &
 #polychromatic-tray-applet &
+blueman-applet &
 picom &
 volumeicon &
 klipper &
