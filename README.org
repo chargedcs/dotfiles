@@ -46,10 +46,7 @@ If there are no parenthesis showing status, I am actively using the program regu
 ** Window Managers/Desktops
 + [[.config/qtile][Qtile]]
 + [[.config/i3/][i3]]
-+ [[.config/awesome/][Awesome]] (Discontinued)
 + [[.config/openbox/][Openbox]] (Paused)
-+ [[.config/xmonad][XMonad]] (Discontinued)
-+ [[.config/xfce4][Xfce4]] (Discontinued)
 + [[.extra/Windows\ Rice/config.yaml][GlazeWM]] | Windows 11
   
 ** Terminals
