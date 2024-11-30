@@ -1,6 +1,10 @@
 # This file contains fish universal variable definitions.
 # VERSION: 3.0
+SETUVAR --export XDG_CACHE_HOME:/home/sougato/\x2ecache
+SETUVAR --export XDG_CONFIG_HOME:/home/sougato/\x2econfig
 SETUVAR --export --path XDG_DATA_DIRS:/var/lib/flatpak/exports/share\x1e/home/sougato/\x2elocal/share/flatpak/exports/share
+SETUVAR --export XDG_DATA_HOME:/home/sougato/\x2elocal/share
+SETUVAR --export XDG_STATE_HOME:/home/sougato/\x2elocal/state
 SETUVAR __fish_initialized:3400
 SETUVAR _fisher_upgraded_to_4_4:\x1d
 SETUVAR fish_color_autosuggestion:555\x1ebrblack

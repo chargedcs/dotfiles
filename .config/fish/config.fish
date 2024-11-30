@@ -268,11 +268,10 @@ for file in $__fish_config_dir/conf.d/*.fish $__fish_sysconf_dir/conf.d/*.fish $
     and source $file
 end
 
-# Things not set
-set XDG_DATA_HOME "/home/charged/.local/share"
-set XDG_CONFIG_HOME "/home/charged/.config"
-set XDG_STATE_HOME "/home/charged/.local/state"
-set XDG_CACHE_HOME "/home/charged/.cache"
+set -Ux XDG_DATA_HOME $HOME/.local/share
+set -Ux XDG_CONFIG_HOME $HOME/.config
+set -Ux XDG_STATE_HOME $HOME/.local/state
+set -Ux XDG_CACHE_HOME $HOME/.cache
 
 # XDG
 export HISTFILE="$XDG_STATE_HOME"/bash/history
@@ -283,6 +282,16 @@ export GTK2_RC_FILES="$XDG_CONFIG_HOME"/gtk-2.0/gtkrc
 export LESSHISTFILE="$XDG_CACHE_HOME"/less/history
 # export XAUTHORITY="$XDG_RUNTIME_DIR"/Xauthority
 export ZDOTDIR="$HOME"/.config/zsh
+
+export ANDROID_USER_HOME="$XDG_DATA_HOME"/android
+
+export HISTFILE="$XDG_STATE_HOME"/bash/history
+export CARGO_HOME="$XDG_DATA_HOME"/cargo
+
+function adb --description 'alias adb=HOME="$XDG_DATA_HOME"/android adb'
+    env HOME="$XDG_DATA_HOME/android" /usr/bin/adb $argv
+end
+
 
 # CHDE REPO DIRECTORY
 set REPODIR "/home/charged/CHDE/chde-repo/x86_64/"

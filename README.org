@@ -61,7 +61,7 @@ If there are no parenthesis showing status, I am actively using the program regu
 
 ** Text Editors
 + [[.config/doom/][Doom Emacs]] (Paused)
-+ [[.emacs.d.gnu/][GNU Emacs]]
++ [[.config/emacs/][GNU Emacs]]
 + [[.config/nvim/][Neovim]] (Inactive)
 
 ** Other configs
