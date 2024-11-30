@@ -8,7 +8,7 @@ This repository contains my personal dotfiles. There is no guarantee all these c
 - [[#how-i-manage-my-dotfiles][How I manage my Dotfiles]]
   - [[#why-did-i-remake-my-dotfiles][Why did I remake my Dotfiles?]]
 - [[#my-configs][My configs]]
-  - [[#window-managers][Window Managers]]
+  - [[#window-managersdesktops][Window Managers/Desktops]]
   - [[#terminals][Terminals]]
   - [[#shells][Shells]]
   - [[#text-editors][Text Editors]]
@@ -40,30 +40,40 @@ I completely restarted my Dotfiles repo because I used to use the symlink method
 * My configs
 These are some of the configs I have on this repo.
 
-** Window Managers
+Status Key
++ Paused - I currently do not have this program installed, however I do plan to keep the config updated if I were to install it again in the future. This happens when I reinstall my OS and chose to cut down on the amount of programs I use.
++ Inactive - Program is installed, not in main use
++ Discontinued - I do not plan to use this program, or update its config file in the future
+
+If there are no parenthesis showing status, I am actively using the program regularly, and will continue to update the config.
+
+** Window Managers/Desktops
 + [[.config/qtile][Qtile]]
 + [[.config/i3/][i3]]
-+ [[.config/awesome/][Awesome]]
-+ [[.config/openbox/][Openbox]]
-
++ [[.config/awesome/][Awesome]] (Discontinued)
++ [[.config/openbox/][Openbox]] (Paused)
++ [[.config/xmonad][XMonad]] (Discontinued)
++ [[.config/xfce4][Xfce4]] (Discontinued)
++ [[.extra/Windows\ Rice/config.yaml][GlazeWM]] | Windows 11
+  
 ** Terminals
 + [[.config/alacritty][Alacritty]]
-+ [[.config/kitty][Kitty]]
++ [[.config/kitty][Kitty]] (Inactive)
 
 ** Shells
-+ [[.bashrc][Bash]]
++ [[.bashrc][Bash]] (Inactive)
 + [[.config/fish/][Fish]]
-+ [[.config/zsh/][Zsh]]
-+ [[.config/starship.toml][Starship]] (Shell prompt)
++ [[.config/zsh/][Zsh]] (Paused)
++ [[.config/starship.toml][Starship]] | Shell prompt
 
 ** Text Editors
-+ [[.config/doom/][Doom Emacs]]
++ [[.config/doom/][Doom Emacs]] (Paused)
 + [[.emacs.d.gnu/][GNU Emacs]]
-+ [[.config/nvim/][Neovim]]
++ [[.config/nvim/][Neovim]] (Inactive)
 
 ** Other configs
 + [[.config/neofetch/][Neofetch]]
-+ [[.config/rofi/][Rofi]]
++ [[.config/rofi/][Rofi]] (Inactive)
 + [[.config/picom.conf][Picom]]
 
 * License
