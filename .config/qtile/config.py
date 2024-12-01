@@ -115,12 +115,12 @@ colors = [["#282c34", "#282c34"],
 # Default widget settings.
 widget_defaults = dict(
     font="Ubuntu Bold",
-    fontsize = 11,
+    fontsize = 12,
     padding = 2,
     background=colors[2]
 )
 extension_defaults = widget_defaults.copy()
-
+background_transparent = "#000000.85"
 # Top bar.
 screens = [
     Screen(
@@ -278,7 +278,9 @@ screens = [
                        background = colors[0]
                        ),
             ],
-            24,
+            30,
+            background=background_transparent,  # Transparent background
+            margin=[0, 0, 0, 0],  # Margins: [Top, Right, Bottom, Left]
         ),
     ),
 ]
