@@ -16,9 +16,9 @@
 (blink-cursor-mode 0)
 
 ;; Font
-(set-face-attribute 'default nil :font "JetBrains Mono" :height 170)
+(set-face-attribute 'default nil :font "JetBrainsMono Nerd Font" :height 170)
 (set-face-attribute 'variable-pitch nil :font "Ubuntu" :height 140 :weight 'regular)
-(set-face-attribute 'fixed-pitch nil :font "JetBrains Mono" :height 140)
+(set-face-attribute 'fixed-pitch nil :font "JetBrainsMono Nerd Font" :height 140)
 
 ;; Initialize package sources
 (require 'package)
@@ -130,7 +130,7 @@
        "SPC"   '(counsel-M-x :which-key "M-x")
        "c c"   '(compile :which-key "Compile")
        "c C"   '(recompile :which-key "Recompile")
-       "h r r" '((lambda () (interactive) (load-file "~/.emacs.d/init.el")) :which-key "Reload emacs config")
+       "h r r" '((lambda () (interactive) (load-file "~/.config/emacs/init.el")) :which-key "Reload emacs config")
        "h t"   '(load-theme :which-key "Load theme")
        "t t"   '(toggle-truncate-lines :which-key "Toggle truncate lines")
        "b k"   '(kill-current-buffer :which-key "Kill the current buffer.")
@@ -214,7 +214,7 @@
   (setq dashboard-set-file-icons t)
   (setq dashboard-banner-logo-title "Emacs Is More Than A Text Editor!")
   ;;(setq dashboard-startup-banner 'logo) ;; use standard emacs logo as banner
-  (setq dashboard-startup-banner "~/.emacs.d/emacs-dash.png")  ;; use custom image as banner
+  (setq dashboard-startup-banner "~/.config/emacs/emacs-dash.svg")  ;; use custom image as banner
   (setq dashboard-center-content nil) ;; set to 't' for centered content
   (setq dashboard-items '((recents . 5)
                           (agenda . 5 )
@@ -281,7 +281,11 @@
 ;; (require 'eaf-markdown-previewer)
 ;; (require 'eaf-pdf-viewer)
 
-;;(use-package ement)
+(package-install 'quelpa-use-package)
+(require 'quelpa-use-package)
+
+(use-package ement
+  :quelpa (ement :fetcher github :repo "alphapapa/ement.el"))
 
 ;; (global-unset-key (kbd "<left>"))
 ;; ;;(global-unset-key (kbd "<right>"))
