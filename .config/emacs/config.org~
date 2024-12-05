@@ -527,14 +527,17 @@ Reducing the frequency
 
 ** Emacsclient function
 #+begin_src elisp
+;; thanks to this article for the help: https://emacs.stackexchange.com/questions/16464/emacs-server-init-when-called-without-file/16485#16485
+
 (defun my-frame-behaviours (&optional frame)
-  "Set frame-specific settings like fonts."
+  "Set font settings for all frames, including new ones."
   (with-selected-frame (or frame (selected-frame))
-    ;; set the font for the current frame
-    (set-frame-font "JetBrainsMono Nerd Font" t t)))
-;; run the behaviour function on startup for non-daemon mode
+    (set-face-attribute 'default nil :font "JetBrainsMono Nerd Font" :height 170)
+    (set-face-attribute 'variable-pitch nil :font "Ubuntu" :height 140 :weight 'regular)
+    (set-face-attribute 'fixed-pitch nil :font "JetBrainsMono Nerd Font" :height 140)))
+;; Apply immediately for non-daemon emacs
 (my-frame-behaviours)
-;; add the behaviour function for new frames in daemon mode
+;; Apply for new frames in daemon mode
 (add-hook 'after-make-frame-functions 'my-frame-behaviours)
 #+end_src
 

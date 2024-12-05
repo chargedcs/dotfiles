@@ -75,7 +75,7 @@
 (use-package doom-themes)
 
 ;; Load theme, "t" to stop asking
-(load-theme 'doom-one t)
+(load-theme 'doom-dracula t)
 
 ;; Counsel
 (use-package counsel)

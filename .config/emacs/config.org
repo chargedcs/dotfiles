@@ -169,7 +169,7 @@ I am using Doom Emacs' default theme: Doom One.
 (use-package doom-themes)
 
 ;; Load theme, "t" to stop asking
-(load-theme 'doom-one t)
+(load-theme 'doom-dracula t)
 #+end_src
 
 * Counsel, Evil
