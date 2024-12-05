@@ -153,7 +153,9 @@
        "m I"   '(org-toggle-inline-images :which-key "Org toggle inline imager")
        "m T"   '(org-todo-list :which-key "Org todo list")
        "o t"   '(org-babel-tangle :which-key "Org babel tangle")
-       "o a"   '(org-agenda :which-key "Org agenda"))
+       "o a"   '(org-agenda :which-key "Org agenda")
+       "o d"   '(org-deadline :which-key "Org deadline")
+       "s r"   '(split-window-right :which-key "Split Window Right"))
 
 ;; Org bullets
 (use-package org-bullets
