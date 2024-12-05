@@ -41,6 +41,7 @@ Personal configuration file written by Charged for GNU Emacs.
 - [[#startup-performance][Startup Performance]]
   - [[#garbage-collection][Garbage collection]]
   - [[#native-compile][Native Compile]]
+  - [[#emacsclient-function][Emacsclient function]]
 - [[#runtime-performance][Runtime performance]]
 
 * About this config
@@ -522,6 +523,22 @@ Reducing the frequency
 ;; prevent the use of stale byte-code. Otherwise, it saves us a little IO time
 ;; to skip the mtime checks on every *.elc file.
 (setq load-prefer-newer noninteractive)
+#+end_src
+
+** Emacsclient function
+#+begin_src elisp
+;; thanks to this article for the help: https://emacs.stackexchange.com/questions/16464/emacs-server-init-when-called-without-file/16485#16485
+
+(defun my-frame-behaviours (&optional frame)
+  "Set font settings for all frames, including new ones."
+  (with-selected-frame (or frame (selected-frame))
+    (set-face-attribute 'default nil :font "JetBrainsMono Nerd Font" :height 170)
+    (set-face-attribute 'variable-pitch nil :font "Ubuntu" :height 140 :weight 'regular)
+    (set-face-attribute 'fixed-pitch nil :font "JetBrainsMono Nerd Font" :height 140)))
+;; Apply immediately for non-daemon emacs
+(my-frame-behaviours)
+;; Apply for new frames in daemon mode
+(add-hook 'after-make-frame-functions 'my-frame-behaviours)
 #+end_src
 
 * Runtime performance

@@ -281,11 +281,7 @@
 ;; (require 'eaf-markdown-previewer)
 ;; (require 'eaf-pdf-viewer)
 
-(package-install 'quelpa-use-package)
-(require 'quelpa-use-package)
-
-(use-package ement
-  :quelpa (ement :fetcher github :repo "alphapapa/ement.el"))
+;;(use-package ement)
 
 ;; (global-unset-key (kbd "<left>"))
 ;; ;;(global-unset-key (kbd "<right>"))
@@ -330,6 +326,19 @@
 ;; prevent the use of stale byte-code. Otherwise, it saves us a little IO time
 ;; to skip the mtime checks on every *.elc file.
 (setq load-prefer-newer noninteractive)
+
+;; thanks to this article for the help: https://emacs.stackexchange.com/questions/16464/emacs-server-init-when-called-without-file/16485#16485
+
+(defun my-frame-behaviours (&optional frame)
+  "Set font settings for all frames, including new ones."
+  (with-selected-frame (or frame (selected-frame))
+    (set-face-attribute 'default nil :font "JetBrainsMono Nerd Font" :height 170)
+    (set-face-attribute 'variable-pitch nil :font "Ubuntu" :height 140 :weight 'regular)
+    (set-face-attribute 'fixed-pitch nil :font "JetBrainsMono Nerd Font" :height 140)))
+;; Apply immediately for non-daemon emacs
+(my-frame-behaviours)
+;; Apply for new frames in daemon mode
+(add-hook 'after-make-frame-functions 'my-frame-behaviours)
 
 ;; Make gc pauses faster by decreasing the threshold.
 (setq gc-cons-threshold (* 2 1000 1000))

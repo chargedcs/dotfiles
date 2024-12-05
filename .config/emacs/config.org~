@@ -41,6 +41,7 @@ Personal configuration file written by Charged for GNU Emacs.
 - [[#startup-performance][Startup Performance]]
   - [[#garbage-collection][Garbage collection]]
   - [[#native-compile][Native Compile]]
+  - [[#emacsclient-function][Emacsclient function]]
 - [[#runtime-performance][Runtime performance]]
 
 * About this config
@@ -522,6 +523,19 @@ Reducing the frequency
 ;; prevent the use of stale byte-code. Otherwise, it saves us a little IO time
 ;; to skip the mtime checks on every *.elc file.
 (setq load-prefer-newer noninteractive)
+#+end_src
+
+** Emacsclient function
+#+begin_src elisp
+(defun my-frame-behaviours (&optional frame)
+  "Set frame-specific settings like fonts."
+  (with-selected-frame (or frame (selected-frame))
+    ;; set the font for the current frame
+    (set-frame-font "JetBrainsMono Nerd Font" t t)))
+;; run the behaviour function on startup for non-daemon mode
+(my-frame-behaviours)
+;; add the behaviour function for new frames in daemon mode
+(add-hook 'after-make-frame-functions 'my-frame-behaviours)
 #+end_src
 
 * Runtime performance
