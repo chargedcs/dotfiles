@@ -8,7 +8,9 @@
   '(font-lock-comment-face :slant italic)
   '(font-lock-keyword-face :slant italic))
 
-(setq doom-theme 'doom-one)
+(setq doom-theme 'doom-dracula)
+
+(add-hook 'doom-init-ui-hook #'doom/reload-theme)
 
 (beacon-mode 1)
 
@@ -124,9 +126,11 @@
          :publishing-function org-publish-attachment)
          ))
 
+(setq org-latex-pdf-process '("xelatex -interaction nonstopmode %f"))
+
 (defun open-org-notes ()
   (interactive)
-  (find-file "/home/charged/org/life.org"))
+  (find-file "/home/charged/org/org.org"))
 
 (map! :leader "o d" #'open-org-notes)
 
@@ -136,15 +140,15 @@
 (setq org-directory "~/org/")
 
 (custom-set-faces!
-  '(org-table   :foregorund "#vfafdf" :height 1.0 :weight normal)
-  '(org-level-1 :height 1.5 :weight ultra-bold)
-  '(org-level-2 :height 1.4 :weight extra-bold)
-  '(org-level-3 :height 1.3 :weight bold)
-  '(org-level-4 :height 1.25 :weight semi-bold)
-  '(org-level-5 :height 1.2 :weight normal)
-  '(org-level-6 :height 1.15 :weight normal)
-  '(org-level-7 :height 1.1 :weight normal)
-  '(org-level-8 :height 1.05 :weight normal))
+  '(org-table   :foreground "#efafdf" :height 1.0 :weight normal)
+  '(org-level-1 :foreground "#53abeb" :height 1.5 :weight ultra-bold)
+  '(org-level-2 :foreground "#c379db" :height 1.4 :weight extra-bold)
+  '(org-level-3 :foreground "#99bb69" :height 1.3 :weight bold)
+  '(org-level-4 :foreground "#d6844c" :height 1.25 :weight semi-bold)
+  '(org-level-5 :foreground "#5998af" :height 1.2 :weight normal)
+  '(org-level-6 :foreground "#a69fde" :height 1.15 :weight normal)
+  '(org-level-7 :foreground "#46d3f9" :height 1.1 :weight normal)
+  '(org-level-8 :foreground "#f66b6a" :height 1.05 :weight normal))
 
 (add-hook 'org-mode-hook #'mixed-pitch-mode)
 
