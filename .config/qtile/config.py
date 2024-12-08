@@ -12,7 +12,6 @@ mod = "mod4"
 # Change this terminal to the one of your choice, if guess does not work for you.
 terminal = "alacritty"
 
-# START_KEYS
 keys = [
     Key([mod], "h", lazy.layout.left(), desc="Move focus to left"),
     Key([mod], "j", lazy.layout.down(), desc="Move focus down"),
@@ -42,7 +41,7 @@ keys = [
     Key([mod], "d", lazy.spawn("rofi -show drun"), desc="Launch rofi"),
     # Key([mod], "r", lazy.spawn("rofi -show run"), desc="Launch rofi that just runs commands"),
     Key([mod], "l", lazy.spawn("systemctl suspend"), desc="Suspends device"),
-    Key([mod], "v", lazy.spawn("google-chrome-stable"), desc="Launch Browser"),
+    Key([mod], "v", lazy.spawn("zen-browser"), desc="Launch Browser"),
     Key([], 'XF86AudioLowerVolume', lazy.spawn('amixer sset Master,0 5%-')), # install arch pkg alsa-utils for amixer command
     Key([], 'XF86AudioRaiseVolume', lazy.spawn('amixer sset Master,0 5%+')),
     Key([mod, "shift"], "space", lazy.window.toggle_floating(), desc="Switch between floating and tiling."),
