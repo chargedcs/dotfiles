@@ -31,7 +31,7 @@ Copyright (c) 2012 Craig Barnes
 Copyright (c) 2013 horsik
 Copyright (c) 2013 Tao Sauvage
 Copyright (c) 2019 Derek Taylor
-Copyright (c) 2022 Charged
+Copyright (c) 2022-2024 Sougato Chakrobortty
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -230,156 +230,156 @@ screens = [
         top=bar.Bar(
             [
                 # Below are the widgets and their configs, more info in the README.
-#                widget.Sep(
-#                       linewidth = 0,
-#                       padding = 6,
-#                       foreground = colors[2],
-#                       background = colors[0]
-#                       ),
-#              widget.Image(
-#                       filename = "~/.config/qtile/icons/arch.png",
-#                       scale = "True",
-#                       mouse_callbacks = {'Button1': lambda: qtile.cmd_spawn(myTerm)}
-#                       ),
+                #                widget.Sep(
+                #                       linewidth = 0,
+                #                       padding = 6,
+                #                       foreground = colors[2],
+                #                       background = colors[0]
+                #                       ),
+                #              widget.Image(
+                #                       filename = "~/.config/qtile/icons/arch.png",
+                #                       scale = "True",
+                #                       mouse_callbacks = {'Button1': lambda: qtile.cmd_spawn(myTerm)}
+                #                       ),
               widget.Sep(
-                       linewidth = 0,
-                       padding = 6,
-                       foreground = colors[2],
-                       background = colors[0]
-                       ),
-              widget.GroupBox(
-                       font = "Ubuntu Bold",
-                       margin_y = 3,
-                       margin_x = 0,
-                       padding_y = 5,
-                       padding_x = 3,
-                       borderwidth = 3,
-                       active = colors[2],
-                       inactive = colors[7],
-                       rounded = False,
-                       highlight_color = colors[1],
-                       highlight_method = "line",
-                       this_current_screen_border = colors[6],
-                       this_screen_border = colors [4],
-                       other_current_screen_border = colors[6],
-                       other_screen_border = colors[4],
-                       foreground = colors[2],
-                       background = colors[0]
-                       ),
-             widget.TextBox(
-                       text = '|',
-                       font = "Ubuntu Mono",
-                       background = colors[0],
-                       foreground = '474747',
-                       padding = 2,
-                       fontsize = 14
-                       ),
-              widget.CurrentLayoutIcon(
-                       custom_icon_paths = [os.path.expanduser("~/.config/qtile/icons")],
-                       foreground = colors[2],
-                       background = colors[0],
-                       padding = 0,
-                       scale = 0.7
-                       ),
-              widget.CurrentLayout(
-                       foreground = colors[2],
-                       background = colors[0],
-                       padding = 5
-                       ),
-             widget.TextBox(
-                       text = '|',
-                       font = "Ubuntu Mono",
-                       background = colors[0],
-                       foreground = '474747',
-                       padding = 2,
-                       fontsize = 14
-                       ),
-              widget.WindowName(
-                       foreground = colors[6],
-                       background = colors[0],
-                       padding = 0
-                       ),
-              widget.Systray(
-                       background = colors[0],
-                       padding = 5
-                       ),
-             widget.TextBox(
-                       text = '|',
-                       font = "Ubuntu Mono",
-                       background = colors[0],
-                       foreground = '474747',
-                       padding = 2,
-                       fontsize = 14
-                       ),
-              widget.CPU(
-                  foreground = colors[7],
-                  background = colors[0],
-                  fmt = '{}',
-                  padding = 5
+                  linewidth = 0,
+                  padding = 6,
+                  foreground = colors[2],
+                  background = colors[0]
               ),
-              widget.TextBox(
-                  text = '|',
-                  font = "Ubuntu Mono",
-                  background = colors[0],
-                  foreground = '474747',
-                  padding = 2,
-                  fontsize = 14
-              ),
-              widget.Memory(
-                       foreground = colors[6],
-                       background = colors[0],
-                       mouse_callbacks = {'Button1': lambda: qtile.cmd_spawn(myTerm + ' -e htop')},
-                       fmt = 'Mem: {}',
-                       padding = 5
-                       ),
+                widget.GroupBox(
+                    font = "Ubuntu Bold",
+                    margin_y = 3,
+                    margin_x = 0,
+                    padding_y = 5,
+                    padding_x = 3,
+                    borderwidth = 3,
+                    active = colors[2],
+                    inactive = colors[7],
+                    rounded = False,
+                    highlight_color = colors[1],
+                    highlight_method = "line",
+                    this_current_screen_border = colors[6],
+                    this_screen_border = colors [4],
+                    other_current_screen_border = colors[6],
+                    other_screen_border = colors[4],
+                    foreground = colors[2],
+                    background = colors[0]
+                ),
+                widget.TextBox(
+                    text = '|',
+                    font = "Ubuntu Mono",
+                    background = colors[0],
+                    foreground = '474747',
+                    padding = 2,
+                    fontsize = 14
+                ),
+                widget.CurrentLayoutIcon(
+                    custom_icon_paths = [os.path.expanduser("~/.config/qtile/icons")],
+                    foreground = colors[2],
+                    background = colors[0],
+                    padding = 0,
+                    scale = 0.7
+                ),
+                widget.CurrentLayout(
+                    foreground = colors[2],
+                    background = colors[0],
+                    padding = 5
+                ),
+                widget.TextBox(
+                    text = '|',
+                    font = "Ubuntu Mono",
+                    background = colors[0],
+                    foreground = '474747',
+                    padding = 2,
+                    fontsize = 14
+                ),
+                widget.WindowName(
+                    foreground = colors[6],
+                    background = colors[0],
+                    padding = 0
+                ),
+                widget.Systray(
+                    background = colors[0],
+                    padding = 5
+                ),
+                widget.TextBox(
+                    text = '|',
+                    font = "Ubuntu Mono",
+                    background = colors[0],
+                    foreground = '474747',
+                    padding = 2,
+                    fontsize = 14
+                ),
+                widget.CPU(
+                    foreground = colors[7],
+                    background = colors[0],
+                    fmt = '{}',
+                    padding = 5
+                ),
+                widget.TextBox(
+                    text = '|',
+                    font = "Ubuntu Mono",
+                    background = colors[0],
+                    foreground = '474747',
+                    padding = 2,
+                    fontsize = 14
+                ),
+                widget.Memory(
+                    foreground = colors[6],
+                    background = colors[0],
+                    mouse_callbacks = {'Button1': lambda: qtile.cmd_spawn(myTerm + ' -e btop')},
+                    fmt = 'Mem: {}',
+                    padding = 5
+                ),
+                widget.TextBox(
+                    text = '|',
+                    font = "Ubuntu Mono",
+                    background = colors[0],
+                    foreground = '474747',
+                    padding = 2,
+                    fontsize = 14
+                ),
+                widget.Volume(
+                    foreground = colors[7],
+                    background = colors[0],
+                    fmt = 'Vol: {}',
+                    padding = 5,
+                ),
+                # require arch pkg alsa-utils for volume to show
              widget.TextBox(
-                       text = '|',
-                       font = "Ubuntu Mono",
-                       background = colors[0],
-                       foreground = '474747',
-                       padding = 2,
-                       fontsize = 14
-                       ),
-              widget.Volume(
-                       foreground = colors[7],
-                       background = colors[0],
-                       fmt = 'Vol: {}',
-                       padding = 5,
-                       ),
-# require arch pkg alsa-utils for volume to show
-             widget.TextBox(
-                       text = '|',
-                       font = "Ubuntu Mono",
-                       background = colors[0],
-                       foreground = '474747',
-                       padding = 2,
-                       fontsize = 14
-                       ),
-              widget.KeyboardLayout(
-                       foreground = colors[8],
-                       background = colors[0],
-                       fmt = 'Keyboard: {}',
-                       padding = 5
-                       ),
-             widget.TextBox(
-                       text = '|',
-                       font = "Ubuntu Mono",
-                       background = colors[0],
-                       foreground = '474747',
-                       padding = 2,
-                       fontsize = 14
-                       ),
-              widget.Clock(
-                       foreground = colors[9],
-                       background = colors[0],
-                       format = "%A, %B %d - %H:%M "
-                        ),
+                 text = '|',
+                 font = "Ubuntu Mono",
+                 background = colors[0],
+                 foreground = '474747',
+                 padding = 2,
+                 fontsize = 14
+             ),
+                widget.KeyboardLayout(
+                    foreground = colors[8],
+                    background = colors[0],
+                    fmt = 'Keyboard: {}',
+                    padding = 5
+                ),
+                widget.TextBox(
+                    text = '|',
+                    font = "Ubuntu Mono",
+                    background = colors[0],
+                    foreground = '474747',
+                    padding = 2,
+                    fontsize = 14
+                ),
+                widget.Clock(
+                    foreground = colors[9],
+                    background = colors[0],
+                    format = "%A, %B %d - %H:%M "
+                ),
                 widget.Sep(
-                       linewidth = 0,
-                       padding = 6,
-                       foreground = colors[2],
-                       background = colors[0]
-                       ),
+                    linewidth = 0,
+                    padding = 6,
+                    foreground = colors[2],
+                    background = colors[0]
+                ),
             ],
             30,
             background=background_transparent,  # Transparent background
