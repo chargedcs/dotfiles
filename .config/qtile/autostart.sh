@@ -9,7 +9,6 @@ conky -c .config/conky/config.conf &
 blueman-applet &
 picom &
 volumeicon &
-klipper &
 nm-applet &
 nitrogen --restore &
 mpv --no-video ~/Music/startup.mp3 &

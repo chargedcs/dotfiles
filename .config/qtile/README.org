@@ -137,7 +137,6 @@ keys = [
 # END_KEYS
 #+end_src
 
-
 * Groups
 #+BEGIN_SRC python
 # These are the group (workspace) names, you may change them to your liking.
@@ -428,7 +427,7 @@ reconfigure_screens = True
 #+END_SRC
 
 * Autostart
-Stored in a different file.
+Stored in a different file. I have a conditional statement checking if I'm on X11 or Wayland, as some of the programs on my X11 autostart won't work on Wayland.
 #+BEGIN_SRC python
 # Autostart
 @hook.subscribe.startup_once
