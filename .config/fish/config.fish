@@ -320,6 +320,8 @@ alias cputemps="sensors | awk '/Core/ {print $3}'"
 alias tol="xrandr --output eDP-1-1 --off"
 alias frr="xrandr --output HDMI-1-1 --mode 1920x1080 --rate 119.98"
 alias rc="killall conky; conky -c /home/sougato/.config/conky/config.conf"
+alias gm="/home/sougato/gamingmode.sh"
+alias gmo="/home/sougato/gamingmode.sh off"
 
 # YaCy
 alias startyacy="/home/charged/Downloads/keep/yacy_search_server/startYACY.sh"

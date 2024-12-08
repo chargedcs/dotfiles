@@ -40,7 +40,7 @@ keys = [
     Key([mod, "shift"], "q", lazy.spawn("archlinux-logout"), desc="Launch the logout menu."),
     Key([mod], "r", lazy. spawncmd(), desc="Spawn a command using a prompt widget"),
     Key([mod], "d", lazy.spawn("rofi -show drun"), desc="Launch rofi"),
-#    Key([mod], "r", lazy.spawn("rofi -show drun"), desc="Launch rofi in a dmenu style"),
+    Key([mod], "r", lazy.spawn("rofi -show run"), desc="Launch rofi that just runs commands"),
     Key([mod], "l", lazy.spawn("systemctl suspend"), desc="Suspends device"),
     Key([mod], "v", lazy.spawn("google-chrome-stable"), desc="Launch Browser"),
     Key([], 'XF86AudioLowerVolume', lazy.spawn('amixer sset Master,0 5%-')), # install arch pkg alsa-utils for amixer command
