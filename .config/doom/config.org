@@ -12,6 +12,7 @@ Personal configuration file written by Charged for Doom Emacs.
   - [[#fonts][Fonts]]
   - [[#theme][Theme]]
 - [[#beacon-mode][Beacon mode]]
+- [[#modes][Modes]]
 - [[#dashboard][Dashboard]]
   - [[#dashboard-in-emacs-client][Dashboard in Emacs client]]
 - [[#eaf][EAF]]
@@ -96,6 +97,12 @@ This makes our mouse glow when scrolling!
 #+begin_src emacs-lisp
 (beacon-mode 1)
 #+end_src
+
+* Modes
+Opening Conky config in Lua mode
+#+begin_src emacs-lisp
+(add-to-list 'auto-mode-alist '("/home/sougato/.config/conky/config.conf\\'" . lua-mode))
+#+end_srce
 
 * Dashboard
 Testing.
