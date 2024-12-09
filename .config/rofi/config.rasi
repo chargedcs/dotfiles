@@ -1,5 +1,5 @@
 configuration {
- modi: "window,drun,ssh,combi,run,windowcd,keys,filebrowser";
+ modi: "window,drun,ssh,combi,run,keys,filebrowser";
  font: "hack 10";
  combi-modi: "window,drun,ssh";
 }
