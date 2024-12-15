@@ -11,5 +11,4 @@ else
     killall emacs
     killall conky
     killall picom
-    killall chrome
 fi
