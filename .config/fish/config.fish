@@ -273,6 +273,10 @@ set -Ux XDG_CONFIG_HOME $HOME/.config
 set -Ux XDG_STATE_HOME $HOME/.local/state
 set -Ux XDG_CACHE_HOME $HOME/.cache
 
+# Rofi
+set -e XDG_DATA_DIRS
+set -Ux XDG_DATA_DIRS /usr/share:/usr/local/share:/usr/share/applications
+
 # XDG
 export HISTFILE="$XDG_STATE_HOME"/bash/history
 export CUDA_CACHE_PATH="$XDG_CACHE_HOME"/nv

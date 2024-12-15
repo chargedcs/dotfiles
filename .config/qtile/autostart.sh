@@ -10,7 +10,8 @@ blueman-applet &
 picom &
 volumeicon &
 nm-applet &
-nitrogen --restore &
+#nitrogen --restore &
+feh --bg-scale dtwp/0225.jpg
 mpv --no-video ~/Music/startup.mp3 &
 /usr/bin/emacs --daemon &
 lxsession &
