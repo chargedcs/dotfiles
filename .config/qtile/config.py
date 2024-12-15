@@ -170,13 +170,13 @@ screens = [
                     padding = 2,
                     fontsize = 14
                 ),
-                widget.CurrentLayoutIcon(
-                    custom_icon_paths = [os.path.expanduser("~/.config/qtile/icons")],
-                    foreground = colors[2],
-                    background = colors[0],
-                    padding = 0,
-                    scale = 0.7
-                ),
+                # widget.CurrentLayoutIcon(
+                #     custom_icon_paths = [os.path.expanduser("~/.config/qtile/icons")],
+                #     foreground = colors[2],
+                #     background = colors[0],
+                #     padding = 0,
+                #     scale = 0.7
+                # ),
                 widget.CurrentLayout(
                     foreground = colors[2],
                     background = colors[0],
