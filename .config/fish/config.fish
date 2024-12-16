@@ -363,12 +363,11 @@ alias server="sh ~/server"
 # alias nug = "sh ~/nugserver"
 
 # Package aliases
-alias install="paru -S"
-alias uninstall="paru -Rsn"
-alias remove="paru -Rsn"
-alias update="paru && flatpak update"
-alias fixkey="paru -Sy archlinux-keyring && paru"
-alias lspkg="LC_ALL=C pacman -Qi | awk '/^Name/{name=$3} /^Installed Size/{print $4$5, name}' | sort -h"
+alias zi="sudo zypper install"
+alias zr="sudo zypper uninstall"
+alias zu="sudo zypper update"
+#alias fixkey="paru -Sy archlinux-keyring && paru"
+#alias lspkg="LC_ALL=C pacman -Qi | awk '/^Name/{name=$3} /^Installed Size/{print $4$5, name}' | sort -h"
 
 # Nvim configs
 alias i3config="nvim ~/.config/i3/config"
