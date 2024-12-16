@@ -45,6 +45,7 @@ Personal configuration file written by Charged for Doom Emacs.
 - [[#rainbow-mode][Rainbow mode]]
 - [[#remote-editing][Remote editing]]
 - [[#smooth-scrolling][Smooth scrolling]]
+- [[#shell][Shell]]
 
 * About this config
 Welcome! This is my Doom Emacs config.
@@ -283,7 +284,7 @@ Even more VSCodey! For some reason, this does not work on Org files...
 * Modeline
 What goes at the bottom of all files!
 #+begin_src elisp
-(set-face-attribute 'mode-line nil :font "Ubuntu Mono-16.5")
+(set-face-attribute 'mode-line nil :font "Ubuntu Mono-16")
 (setq doom-modeline-persp-name t  ;; adds perspective name to modeline
       doom-modeline-persp-icon t) ;; adds folder icon next to persp name
 #+end_src
@@ -466,4 +467,14 @@ We can edit files from another PC via SSH, here's the code I use to quickly conn
 Emacs scrolling sucks, we need to fix this.
 #+begin_src elisp
 (good-scroll-mode 1)
+#+end_src
+
+* Shell
+Doom doesn't play well with me using fish.
+#+begin_src elisp
+(setq shell-file-name (executable-find "bash"))
+
+(setq-default vterm-shell (executable-find "fish"))
+
+(setq-default explicit-shell-file-name (executable-find "fish"))
 #+end_src

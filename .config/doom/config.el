@@ -84,7 +84,7 @@
       (:prefix ("t" . "toggle")
        :desc "Toggle minimap-mode" "m" #'minimap-mode))
 
-(set-face-attribute 'mode-line nil :font "Ubuntu Mono-16.5")
+(set-face-attribute 'mode-line nil :font "Ubuntu Mono-16")
 (setq doom-modeline-persp-name t  ;; adds perspective name to modeline
       doom-modeline-persp-icon t) ;; adds folder icon next to persp name
 
@@ -199,3 +199,9 @@
 (map! :leader "e s" #'connect-remote)
 
 (good-scroll-mode 1)
+
+(setq shell-file-name (executable-find "bash"))
+
+(setq-default vterm-shell (executable-find "fish"))
+
+(setq-default explicit-shell-file-name (executable-find "fish"))
