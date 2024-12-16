@@ -9,6 +9,7 @@ if [[ "$1" == "off" ]]; then
     # we'll choose not to start chrome back up
 else
     killall emacs
+    killall emacs-gtk
     killall conky
     killall picom
 fi
