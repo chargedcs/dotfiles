@@ -9,10 +9,10 @@ conky -c .config/conky/config.conf &
 #polychromatic-tray-applet &
 blueman-applet &
 picom &
-volumeicon &
+#volumeicon &
 nm-applet &
 #nitrogen --restore &
 feh --bg-scale dtwp/0225.jpg
-mpv --no-video ~/Music/startup.mp3 &
+#mpv --no-video ~/Music/startup.mp3 &
 /usr/bin/emacs --daemon &
 lxsession &
