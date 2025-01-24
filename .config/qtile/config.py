@@ -9,7 +9,6 @@ from libqtile.utils import guess_terminal
 
 # Variables - Change variable mod to 'mod1' if you prefer alt over super.
 mod = "mod4"
-
 # Change this terminal to the one of your choice, if guess does not work for you.
 terminal = "alacritty"
 
@@ -40,7 +39,7 @@ keys = [
     #Key([mod, "shift"], "q", lazy.spawn(""), desc="Launch the logout menu."),
     Key([mod], "r", lazy. spawncmd(), desc="Spawn a command using a prompt widget"),
     Key([mod], "d", lazy.spawn("rofi -show drun"), desc="Launch rofi"),
-    # Key([mod], "r", lazy.spawn("rofi -show run"), desc="Launch rofi that just runs commands"),
+    Key([mod], "r", lazy.spawn("rofi -show run"), desc="Launch rofi that just runs commands"),
     Key([mod], "l", lazy.spawn("systemctl suspend"), desc="Suspends device"),
     Key([mod], "v", lazy.spawn("zen-browser"), desc="Launch Browser"),
     Key([], 'XF86AudioLowerVolume', lazy.spawn('amixer sset Master,0 5%-')), # install arch pkg alsa-utils for amixer command
