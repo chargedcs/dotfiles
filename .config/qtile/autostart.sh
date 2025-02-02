@@ -15,6 +15,3 @@ nitrogen --restore &
 # XDG autostarts
 lxsession &
 
-# Deepcool cooler temps
-cpu-x --daemon &
-deepcool-digital-linux &
