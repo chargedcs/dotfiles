@@ -27,6 +27,8 @@ export LESSHISTFILE="$XDG_CACHE_HOME"/less/history
 # export XAUTHORITY="$XDG_RUNTIME_DIR"/Xauthority
 export ZDOTDIR="$HOME"/.config/zsh
 
+export QT_QPA_PLATFORMTHEME=qt6ct
+
 colorscript random
 # neofetch
 # cowsay putsomethinghere
