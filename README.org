@@ -46,6 +46,7 @@ If there are no parenthesis showing status, I am actively using the program regu
 ** Window Managers/Desktops
 + [[.config/qtile][Qtile]]
 + [[.config/i3/][i3]]
++ [[.config/sway/][SwayFX]]
 + [[.config/openbox/][Openbox]] (Paused)
 + [[.extra/Windows\ Rice/config.yaml][GlazeWM]] | Windows 11
   
