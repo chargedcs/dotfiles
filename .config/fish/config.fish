@@ -277,6 +277,9 @@ set -Ux XDG_CACHE_HOME $HOME/.cache
 set -e XDG_DATA_DIRS
 set -Ux XDG_DATA_DIRS /usr/share:/usr/local/share:/usr/share/applications
 
+# Qt
+export QT_QPA_PLATFORMTHEME=qt6ct
+
 # XDG
 export HISTFILE="$XDG_STATE_HOME"/bash/history
 export CUDA_CACHE_PATH="$XDG_CACHE_HOME"/nv
