@@ -97,6 +97,9 @@ exec_always /usr/bin/emacs --daemon
     # Kill focused window
     bindsym $mod+q kill
 
+    # Screenshot (Grimshot with rofi script)
+    bindsym $mod+Shift+s exec ~/.config/rofi/rofi-grimshot.sh
+
     # CS2 Stretched Res
     bindsym $mod+c output DP-1 mode --custom 1440x1080@144Hz
 
