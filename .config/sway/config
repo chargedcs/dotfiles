@@ -21,8 +21,15 @@ set $menu "rofi -show drun"
 ### Output configuration
 #
 # Default wallpaper (more resolutions are available in /usr/share/backgrounds/sway/)
-output * bg /home/sougato/Pictures/wallpapers/0137.jpg fill
+output * bg /home/sougato/Pictures/wallpapers/0137.jpg stretch
 output DP-1 mode 1920x1080@144Hz
+
+seat seat0 xcursor_theme "capitaine-cursors-light"
+
+exec swaymsg "output * scale 1"
+exec_always export XCURSOR_THEME="capitaine-cursors-light"
+exec_always export QT_QPA_PLATFORMTHEME="qt6ct"
+
 #
 # Example configuration:
 #
@@ -65,11 +72,17 @@ exec --no-startup-id waybar
 # Autotiling
 exec_always --no-startup-id autotiling
 
-# Session
-exec --no-startup-id lxsession
+# RGB
+exec --no-startup-id /usr/bin/openrgb --startminimized --profile "Duncan"
+
+# nm-applet
+exec --no-startup-id nm-applet
+
+# polkit
+exec --no-startup-id /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 
 # Clipboard
-exec --no-startup-id xfce4-clipman
+#exec --no-startup-id xfce4-clipman
 
 # Emacs daemon
 exec_always /usr/bin/emacs --daemon
@@ -83,6 +96,9 @@ exec_always /usr/bin/emacs --daemon
 
     # Kill focused window
     bindsym $mod+q kill
+
+    # CS2 Stretched Res
+    bindsym $mod+c output DP-1 mode --custom 1440x1080@144Hz
 
     # Start your launcher
     bindsym $mod+d exec $menu
