@@ -55,6 +55,8 @@ exec_always /usr/bin/emacs --daemon
 
     # Start your launcher
     bindsym $mod+d exec $menu
+    bindsym $mod+Shift+d exec rofi -show run
+    bindsym $mod+w exec rofi -show window
 
     # Drag floating windows by holding down $mod and left mouse button.
     # Resize them with right mouse button + $mod.
@@ -72,9 +74,6 @@ exec_always /usr/bin/emacs --daemon
     # Launch Zen Browser
     bindsym $mod+v exec zen-browser
 
-    # Lock screen
-    bindsym $mod+l exec hyprlock
-
     # Exit sway (logs you out of your Wayland session)
     bindsym $mod+Shift+q exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
@@ -85,12 +84,12 @@ exec_always /usr/bin/emacs --daemon
     bindsym $mod+$left focus left
     bindsym $mod+$down focus down
     bindsym $mod+$up focus up
-    #bindsym $mod+$right focus right
+    bindsym $mod+$right focus right
     # Or use $mod+[up|down|left|right]
     bindsym $mod+Left focus left
     bindsym $mod+Down focus down
     bindsym $mod+Up focus up
-    #bindsym $mod+Right focus right
+    bindsym $mod+Right focus right
 
     # Move the focused window with the same, but add Shift
     bindsym $mod+Shift+$left move left
@@ -140,7 +139,7 @@ exec_always /usr/bin/emacs --daemon
 
     # Switch the current container between different layout styles
     bindsym $mod+s layout stacking
-    bindsym $mod+w layout tabbed
+    bindsym $mod+Shift+w layout tabbed
     #bindsym $mod+e layout toggle split
 
     # Make the current focus fullscreen
@@ -222,7 +221,7 @@ shadow_offset -8 -8
 shadow_color #111111
 
 default_dim_inactive 0.1
-for_window [app_id=".*"] opacity 0.9
+#for_window [app_id=".*"] opacity 0.9
 
 blur enable
 blur_radius 5
