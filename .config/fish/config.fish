@@ -397,3 +397,6 @@ alias dc="d commit -m"
 alias dp="d push origin master; d push codeberg master" # ; d push codeberg; d push github
 alias ds="d status"
 alias drm="d restore --staged"
+
+# Push both
+alias push="git push origin; git push codeberg"
