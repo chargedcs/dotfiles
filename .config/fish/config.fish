@@ -342,7 +342,7 @@ alias rb="sudo reboot"
 alias cld="rm config.def.h.rej config.def.h.orig dwm.1.rej dwm.c.rej config.h"
 alias cldm="rm config.def.h.rej dmenu.c.orig config.h"
 alias clds="rm config.def.h.rej st.c.orig config.h"
-alias st="st -z 18"
+alias st="st -f 18"
 
 # Emacs aliases
 alias doom="~/.config/emacs/bin/doom"
