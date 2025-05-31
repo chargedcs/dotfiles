@@ -17,10 +17,10 @@ This repository contains my personal dotfiles. There is no guarantee all these c
 * What are dotfiles?
 Dotfiles are configuration files or folders stored on the home directory of your GNU/Linux  system. The files or/and folders usually start with a period. It's a great way to backup configs incase something happens to your system, or you just need to reinstall.
 
-#+CAPTION: Qtile Term Scrot
+#+CAPTION: SwayFX Term Scrot
 #+ATTR_HTML: :alt Doom Scrot :title Doom Scrot :align left
-[[https://gitlab.com/charged1/dotfiles/-/raw/master/.screenshots/qtile/terminal.png]]
-Above: My Qtile rice.
+[[https://gitlab.com/charged1/dotfiles/-/raw/master/.screenshots/desktop.png]]
+Above: My SwayFX rice.
 
 ** Using my dotfiles
 Clone the repo:
