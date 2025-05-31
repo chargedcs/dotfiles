@@ -1,19 +1,21 @@
 {
     // "layer": "top", // Waybar at top layer
     // "position": "bottom", // Waybar position (top|bottom|left|right)
-    "height": 35, // Waybar height (to be removed for auto height)
+    "height": 40, // Waybar height (to be removed for auto height)
     // "width": 1280, // Waybar width
     "spacing": 4, // Gaps between modules (4px)
     // Choose the order of the modules
     "modules-left": [
-        "sway/workspaces",
+        "custom/invisdivider",
+        "image#arch",
+        "sway/window",
         "custom/divider",
-        "sway/window"
-    ],
-    "modules-center": [],
-    "modules-right": [
         "tray",
-        "custom/divider",
+    ],
+    "modules-center": [
+        "sway/workspaces",
+],
+    "modules-right": [
         "cpu",
         "custom/divider",
         "memory",
@@ -24,23 +26,19 @@
         "custom/divider",
         "clock",
     ],
-    // Modules configuration
-    // "sway/workspaces": {
-    //     "disable-scroll": true,
-    //     "all-outputs": true,
-    //     "warp-on-scroll": false,
-    //     "format": "{name}: {icon}",
-    //     "format-icons": {
-    //         "1": "",
-    //         "2": "",
-    //         "3": "",
-    //         "4": "",
-    //         "5": "",
-    //         "urgent": "",
-    //         "focused": "",
-    //         "default": ""
-    //     }
-    // },
+    "sway/workspaces": {
+         "disable-scroll": true,
+         "all-outputs": true,
+         "warp-on-scroll": false,
+         "format": "{icon}",
+         "format-icons": {
+             "1": "",
+             "2": "",
+             "3": "",
+             "4": "",
+             "5": "",
+         }
+     },
     "keyboard-state": {
         "numlock": true,
         "capslock": true,
@@ -135,5 +133,12 @@
     },
     "custom/divider": {
          "format": "|"
-    }
+         },
+     "custom/invisdivider": {
+         "format": " "
+         },
+    "image#arch": {
+        "path": "/home/sougato/Pictures/purparch.png",
+        "size": 20,
+        }
 }
