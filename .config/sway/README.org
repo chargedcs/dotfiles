@@ -137,6 +137,9 @@ These are the keybinds I genuinely use, mostly set by myself.
     # Launch Zen Browser
     bindsym $mod+v exec zen-browser
 
+    # Lock screen
+    bindsym $mod+l exec hyprlock
+
     # Exit sway (logs you out of your Wayland session)
     bindsym $mod+Shift+q exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
 
@@ -152,7 +155,7 @@ Keybinds here came as default, and I don't use them and I won't mess with them.
     bindsym $mod+$left focus left
     bindsym $mod+$down focus down
     bindsym $mod+$up focus up
-    bindsym $mod+$right focus right
+    # bindsym $mod+$right focus right
     # Or use $mod+[up|down|left|right]
     bindsym $mod+Left focus left
     bindsym $mod+Down focus down
