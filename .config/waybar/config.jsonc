@@ -140,5 +140,16 @@
     "image#arch": {
         "path": "/home/sougato/Pictures/purparch.png",
         "size": 20,
+        },
+    "sway/window": {
+        "format": "{title}",
+        "max-length": 50,
+        "rewrite": {
+            "(.*) — Zen Browser": "Zen",
+            "Zen Browser": "Zen",
+            "(.*) Emacs": "Doom",
+            "(.*) ~": "Alacritty",
+            "~": "Alacritty"
         }
+    }
 }

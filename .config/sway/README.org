@@ -135,7 +135,8 @@ These are the keybinds I genuinely use, mostly set by myself.
     bindsym $mod+e exec --no-startup-id "emacsclient --create-frame --alternate-editor="
 
     # Launch Zen Browser
-    bindsym $mod+v exec zen-browser
+    bindsym $mod+v exec zen-browser -P Personal
+    bindsym $mod+Shift+v exec zen-browser -P School
 
     # Lock screen
     bindsym $mod+l exec hyprlock
