@@ -400,3 +400,5 @@ alias drm="d restore --staged"
 
 # Push both
 alias push="git push origin; git push codeberg"
+
+fish_add_path /home/sougato/.spicetify
