@@ -57,9 +57,8 @@ $menur = rofi -show run
 Defaults
 #+begin_src conf
 env = XCURSOR_SIZE,24
+env = HYPRCURSOR_THEME,capitaine-cursors-light
 env = HYPRCURSOR_SIZE,24
-
-exec-once = hyprctl setcursor capitaine-cursors-light 24
 #+end_src
 
 * Autostart
@@ -69,6 +68,8 @@ exec-once = waybar --config /home/sougato/.config/waybar-hypr/config.jsonc &
 exec-once = swaybg -i /home/sougato/Pictures/wallpapers/0133.jpg &
 exec-once = nm-applet &
 exec-once = emacs --daemon &
+exec-once = /usr/bin/openrgb --startminimized --profile "Duncan"
+exec-once = /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
 #+end_src
 
 * Look & Feel
@@ -220,7 +221,6 @@ Edit: Here it is!
 | Modkey + D             | Launches Rofi           |
 | Modkey + V             | Launches browser (Zen)  |
 | Modkey + Shift + S     | Take screenshot         |
-| Modkey + C             | Switch to 1440x1080     |
 | Modkey + Shift + Space | Toggles floating mode   |
 | Modkey + Shift + R     | Restarts SwayFX config  |
 | Modkey + 0 - 9         | Switches Workspaces     |
@@ -248,6 +248,8 @@ bind = $mainMod SHIFT, D, exec, $menur
 bind = $mainMod SHIFT, S, exec, ~/.config/rofi/rofi-grimshot.sh
 bind = $mainMod SHIFT, Q, exec, ~/.config/rofi/rofi-sleep.sh
 
+bind = $mainMod, F, fullscreen
+    
 #bind = $mainMod, P, pseudo, # dwindle
 #bind = $mainMod, J, togglesplit, # dwindle
 
