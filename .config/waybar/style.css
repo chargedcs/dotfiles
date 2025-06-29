@@ -39,8 +39,10 @@ window#waybar.hidden {
     color: #a9a1e1;
 }
 
+
 #workspaces button.active {
-    box-shadow: inset 0 -2px #c678dd;
+    /* box-shadow: inset 0 -2px #c678dd; */
+    color: #c678dd;
 }
 
 #workspaces button:hover {

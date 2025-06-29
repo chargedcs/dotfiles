@@ -19,7 +19,7 @@ Dotfiles are configuration files or folders stored on the home directory of your
 
 #+CAPTION: SwayFX Term Scrot
 #+ATTR_HTML: :alt Doom Scrot :title Doom Scrot :align left
-[[https://gitlab.com/charged1/dotfiles/-/raw/master/.screenshots/desktop.png]]
+[[https://gitlab.com/charged1/dotfiles/-/raw/master/.screenshots/hyprland-terminal.png]]
 Above: My SwayFX rice.
 
 ** Using my dotfiles
@@ -47,6 +47,7 @@ If there are no parenthesis showing status, I am actively using the program regu
 + [[.config/qtile][Qtile]]
 + [[.config/i3/][i3]]
 + [[.config/sway/][SwayFX]]
++ [[.config/hypr/][Hyprland]]
 + [[.config/openbox/][Openbox]] (Paused)
 + [[.extra/Windows\ Rice/config.yaml][GlazeWM]] | Windows 11
   

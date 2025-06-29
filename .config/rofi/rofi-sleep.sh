@@ -34,7 +34,7 @@ then
 		systemctl suspend
 			;;
 		$logout)
-		swaymsg exit
+		killall hyprland
 			;;
 	esac
 fi
