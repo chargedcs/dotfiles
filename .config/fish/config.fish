@@ -329,6 +329,7 @@ alias frr="xrandr --output HDMI-1-1 --mode 1920x1080 --rate 119.98"
 alias rc="killall conky; conky -c /home/sougato/.config/conky/config.conf"
 alias gm="/home/sougato/gamingmode.sh"
 alias gmo="/home/sougato/gamingmode.sh off"
+alias sv="ssh 192.168.86.250" #ssh into server
 
 # YaCy
 alias startyacy="/home/charged/Downloads/keep/yacy_search_server/startYACY.sh"

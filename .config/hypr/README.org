@@ -19,6 +19,7 @@
 - [[#keyboard][Keyboard]]
   - [[#input-management][Input Management]]
   - [[#keybindings][Keybindings]]
+- [[#cs2-vulkan-fix][CS2 Vulkan Fix]]
 - [[#windows--workspaces][Windows & Workspaces]]
 
 * About Hyprland
@@ -249,7 +250,8 @@ bind = $mainMod SHIFT, S, exec, ~/.config/rofi/rofi-grimshot.sh
 bind = $mainMod SHIFT, Q, exec, ~/.config/rofi/rofi-sleep.sh
 
 bind = $mainMod, F, fullscreen
-    
+
+
 #bind = $mainMod, P, pseudo, # dwindle
 #bind = $mainMod, J, togglesplit, # dwindle
 
@@ -310,6 +312,22 @@ bindel = ,XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
 #bindl = , XF86AudioPause, exec, playerctl play-pause
 #bindl = , XF86AudioPlay, exec, playerctl play-pause
 #bindl = , XF86AudioPrev, exec, playerctl previous
+#+end_src
+
+* CS2 Vulkan Fix
+Counter-Strike 2 has an issue with resolutions with tiling WMs, so I am using a plugin to fix it. This isn't a problem if you play native 16:9.
+#+begin_src conf
+plugin {
+    csgo-vulkan-fix {
+        res_w = 1440
+        res_h = 1080
+
+        class = cs2
+
+        # Whether to fix the mouse position. A select few apps might be wonky with this.
+        fix_mouse = true
+    }
+}
 #+end_src
 
 * Windows & Workspaces
