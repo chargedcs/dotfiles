@@ -319,8 +319,8 @@ Counter-Strike 2 has an issue with resolutions with tiling WMs, so I am using a 
 #+begin_src conf
 plugin {
     csgo-vulkan-fix {
-        res_w = 1440
-        res_h = 1080
+        res_w = 1400
+        res_h = 1050
 
         class = cs2
 
