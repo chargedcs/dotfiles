@@ -7,7 +7,7 @@
     // Choose the order of the modules
     "modules-left": [
         "custom/invisdivider",
-        "image#arch",
+        "image#gentoo",
         "sway/window",
         "custom/divider",
         "tray",
@@ -137,8 +137,8 @@
      "custom/invisdivider": {
          "format": " "
          },
-    "image#arch": {
-        "path": "/home/sougato/Pictures/purparch.png",
+    "image#gentoo": {
+        "path": "/home/sougato/Pictures/gentoo.png",
         "size": 20,
         },
     "sway/window": {

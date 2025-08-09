@@ -1,4 +1,4 @@
-#+TITLE: SwayFX Configuration
+#+TITLE: Sway Configuration
 #+AUTHOR: Charged
 #+PROPERTY: header-args :tangle config
 #+auto_tangle: t
@@ -6,7 +6,7 @@
 
 * Table of contents :toc:
 - [[#about-this-config][About this Config]]
-- [[#features-of-swayfx][Features of SwayFX]]
+- [[#features-of-sway][Features of Sway]]
 - [[#variables-displays-and-housekeeping][Variables, Displays and Housekeeping]]
   - [[#displays-cursor-and-variables][Displays, Cursor and Variables]]
 - [[#autostart][Autostart]]
@@ -20,13 +20,13 @@
 - [[#im-supposed-to-have-this-here-i-think][I'm supposed to have this here, I think...]]
 
 * About this Config
-#+CAPTION: SwayFX Scrot
-#+ATTR_HTML: :alt SwayFX Scrot :title SwayFX Scrot :align left
+#+CAPTION: Sway Scrot
+#+ATTR_HTML: :alt Sway Scrot :title Sway Scrot :align left
 [[https://gitlab.com/charged1/dotfiles/-/raw/master/.screenshots/sway_busy.png]]
 
 Sway is a Wayland compositor meant to act as a "drop-in" replacement for the i3 tiling window manager. It boasts stability and familiarity with the i3 ecosystem. SwayFX is a fork of Sway which aims to add aesthetic aspects such as rounded corners, shadows and animations.
 
-* Features of SwayFX
+* Features of Sway
 - Easily understandable configuration
 - Same syntax as i3, making it an easier switch to Wayland
 - SwayFX fork includes eyecandy features
@@ -90,7 +90,7 @@ exec_always /usr/bin/emacs --daemon
 | Modkey + D             | Launches Rofi           |
 | Modkey + V             | Launches browser (Zen)  |
 | Modkey + Shift + S     | Take screenshot         |
-| Modkey + C             | Switch to 1440x1080     |
+| Modkey + C             | Switch to 4:3           |
 | Modkey + Shift + Space | Toggles floating mode   |
 | Modkey + Shift + R     | Restarts SwayFX config  |
 | Modkey + 0 - 9         | Switches Workspaces     |
@@ -114,7 +114,7 @@ These are the keybinds I genuinely use, mostly set by myself.
     bindsym $mod+Shift+s exec ~/.config/rofi/rofi-grimshot.sh
 
     # CS2 Stretched Res
-    bindsym $mod+c output DP-1 mode --custom 1440x1080@144Hz
+    bindsym $mod+c output DP-1 mode --custom 1280x960@144Hz
 
     # Start your launcher
     bindsym $mod+d exec $menu
@@ -135,8 +135,8 @@ These are the keybinds I genuinely use, mostly set by myself.
     bindsym $mod+e exec --no-startup-id "emacsclient --create-frame --alternate-editor="
 
     # Launch Zen Browser
-    bindsym $mod+v exec zen-browser -P Personal
-    bindsym $mod+Shift+v exec zen-browser -P School
+    bindsym $mod+v exec firefox-bin
+    #bindsym $mod+Shift+v exec zen-browser -P School
 
     # Lock screen
     bindsym $mod+l exec hyprlock
@@ -305,14 +305,14 @@ for_window [class="^.*"] border pixel 2
 ** SwayFX Specific
 These settings are why I currently use SwayFX and provide me with shadows, focus effects and blur. Rounded corners look nice too.
 #+begin_src bash
-default_dim_inactive 0.1
+#default_dim_inactive 0.1
 #for_window [app_id=".*"] opacity 0.9
 
-blur enable
-blur_radius 5
-blur_passes 2
+#blur enable
+#blur_radius 5
+#blur_passes 2
 
-corner_radius 10
+#corner_radius 10
 #+end_src
 
 * I'm supposed to have this here, I think...

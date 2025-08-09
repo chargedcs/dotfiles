@@ -402,4 +402,9 @@ alias drm="d restore --staged"
 # Push both
 alias push="git push origin; git push codeberg"
 
+# GENTOO
+alias install="sudo emerge -avq"
+alias remove="sudo emerge --ask --verbose -q --depclean"
+alias update="sudo emaint --auto sync; sudo emerge -avuDNq @world"
+
 fish_add_path /home/sougato/.spicetify

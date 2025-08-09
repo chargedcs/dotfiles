@@ -51,7 +51,7 @@ exec_always /usr/bin/emacs --daemon
     bindsym $mod+Shift+s exec ~/.config/rofi/rofi-grimshot.sh
 
     # CS2 Stretched Res
-    bindsym $mod+c output DP-1 mode --custom 1440x1080@144Hz
+    bindsym $mod+c output DP-1 mode --custom 1280x960@144Hz
 
     # Start your launcher
     bindsym $mod+d exec $menu
@@ -72,8 +72,8 @@ exec_always /usr/bin/emacs --daemon
     bindsym $mod+e exec --no-startup-id "emacsclient --create-frame --alternate-editor="
 
     # Launch Zen Browser
-    bindsym $mod+v exec zen-browser -P Personal
-    bindsym $mod+Shift+v exec zen-browser -P School
+    bindsym $mod+v exec firefox-bin
+    #bindsym $mod+Shift+v exec zen-browser -P School
 
     # Lock screen
     bindsym $mod+l exec hyprlock
@@ -221,13 +221,13 @@ gaps inner 13
 # No Window Titles
 for_window [class="^.*"] border pixel 2
 
-default_dim_inactive 0.1
+#default_dim_inactive 0.1
 #for_window [app_id=".*"] opacity 0.9
 
-blur enable
-blur_radius 5
-blur_passes 2
+#blur enable
+#blur_radius 5
+#blur_passes 2
 
-corner_radius 10
+#corner_radius 10
 
 include /etc/sway/config.d/*
