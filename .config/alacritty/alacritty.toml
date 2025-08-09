@@ -1,5 +1,5 @@
 [colors.bright]
-black = "#6272a4"
+black = "#44475a"
 blue = "#d6acff"
 cyan = "#a4ffff"
 green = "#69ff94"
@@ -25,7 +25,7 @@ background = "None"
 foreground = "None"
 
 [colors.normal]
-black = "#21222c"
+black = "#0d0d0d"
 blue = "#bd93f9"
 cyan = "#8be9fd"
 green = "#50fa7b"
@@ -35,7 +35,7 @@ white = "#f8f8f2"
 yellow = "#f1fa8c"
 
 [colors.primary]
-background = "#282a36"
+background = "#0d0d0d"
 bright_foreground = "#ffffff"
 foreground = "#f8f8f2"
 
@@ -48,7 +48,7 @@ background = "#50fa7b"
 foreground = "#44475a"
 
 [colors.selection]
-background = "#44475a"
+background = "#21222c"
 text = "CellForeground"
 
 [colors.vi_mode_cursor]
@@ -62,4 +62,4 @@ opacity = 0.9
 normal = { family = "JetbrainsMono Nerd Font", style = "Regular" }
 bold = { family = "JetbrainsMono Nerd Font", style = "Bold" }
 italic = { family = "JetbrainsMono Nerd Font", style = "Italic" }
-size = 12  # adjust to your preferred font size
+size = 11  # adjust to your preferred font size

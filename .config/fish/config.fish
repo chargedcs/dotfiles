@@ -310,7 +310,7 @@ export PATH="$HOME/.local/bin:$PATH"
 ########## CUSTOM STARTUPS ##########
 #####################################
 
-colorscript random
+#colorscript random
 set fish_greeting
 starship init fish | source
 
@@ -346,7 +346,7 @@ alias clds="rm config.def.h.rej st.c.orig config.h"
 alias st="st -f 18"
 
 # Emacs aliases
-alias doom="~/.config/emacs/bin/doom"
+alias doom="~/.emacs.d/bin/doom"
 alias ecli="emacs -nw"
 
 # List
@@ -408,3 +408,6 @@ alias remove="sudo emerge --ask --verbose -q --depclean"
 alias update="sudo emaint --auto sync; sudo emerge -avuDNq @world"
 
 fish_add_path /home/sougato/.spicetify
+
+set -gx XCURSOR_THEME DMZ-White
+set -gx XCURSOR_SIZE 24

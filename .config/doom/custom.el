@@ -4,7 +4,9 @@
  ;; Your init file should contain only one such instance.
  ;; If there is more than one, they won't work right.
  '(custom-safe-themes
-   '("835868dcd17131ba8b9619d14c67c127aa18b90a82438c8613586331129dda63" default))
+   '("fffef514346b2a43900e1c7ea2bc7d84cbdd4aa66c1b51946aade4b8d343b55a"
+     "aec7b55f2a13307a55517fdf08438863d694550565dee23181d2ebd973ebd6b8"
+     "835868dcd17131ba8b9619d14c67c127aa18b90a82438c8613586331129dda63" default))
  '(elfeed-feeds '("rss.art19.com/apology-line"))
  '(org-safe-remote-resources
    '("\\`https://gitlab\\.com/charged1/dotfiles/-/raw/master/\\.screenshots/emacs/doom\\.png\\'"))

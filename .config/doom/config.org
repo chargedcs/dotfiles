@@ -88,7 +88,7 @@ In case of an emergency, we can use:
 
 ** Theme
 #+begin_src emacs-lisp
-(setq doom-theme 'doom-dracula)
+(setq doom-theme 'doom-material-dark)
 
 (add-hook 'doom-init-ui-hook #'doom/reload-theme)
 #+end_src

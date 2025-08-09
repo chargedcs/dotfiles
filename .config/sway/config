@@ -10,13 +10,13 @@ set $term alacritty
 # Your preferred application launcher
 set $menu "rofi -show drun"
 
-output * bg /home/sougato/Pictures/wallpapers/0133.jpg stretch
+output * bg /home/sougato/Pictures/wally.jpg stretch
 output DP-1 mode 1920x1080@144Hz
 
-seat seat0 xcursor_theme "capitaine-cursors-light"
+seat seat0 xcursor_theme DMZ-White 24
 
 exec swaymsg "output * scale 1"
-exec_always export XCURSOR_THEME="capitaine-cursors-light"
+exec_always export XCURSOR_THEME="DMZ-White"
 exec_always export QT_QPA_PLATFORMTHEME="qt6ct"
 
 # Bar
@@ -26,7 +26,7 @@ exec --no-startup-id waybar
 exec_always --no-startup-id autotiling
 
 # RGB
-exec --no-startup-id /usr/bin/openrgb --startminimized --profile "Duncan"
+exec --no-startup-id /usr/bin/openrgb --startminimized --profile "white"
 
 # nm-applet
 exec --no-startup-id nm-applet
@@ -207,7 +207,7 @@ bindsym --locked XF86MonBrightnessUp exec brightnessctl set 5%+
 # Colours
 
 # class                 border  backgr. text    indicator child_border
-client.focused          #a9a1e1 #a9a1e1 #a9a1e1  #a9a1e1   #a9a1e1
+# client.focused          #a9a1e1 #a9a1e1 #a9a1e1  #a9a1e1   #a9a1e1
 client.focused_inactive #3c3836 #3c3836 #3c3836 #3c3836   #3c3836
 client.unfocused        #3c3836 #3c3836 #3c3836 #3c3836   #3c3836
 client.urgent           #2f343a #900000 #c678dd #900000   #900000
@@ -216,10 +216,10 @@ client.placeholder      #000000 #0c0c0c #c678dd #000000   #0c0c0c
 client.background       #a9a1e1
 
 # Gaps
-gaps inner 13
+gaps inner 7
 
 # No Window Titles
-for_window [class="^.*"] border pixel 2
+for_window [class="^.*"] border none
 
 #default_dim_inactive 0.1
 #for_window [app_id=".*"] opacity 0.9

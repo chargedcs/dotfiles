@@ -8,7 +8,7 @@
   '(font-lock-comment-face :slant italic)
   '(font-lock-keyword-face :slant italic))
 
-(setq doom-theme 'doom-dracula)
+(setq doom-theme 'doom-material-dark)
 
 (add-hook 'doom-init-ui-hook #'doom/reload-theme)
 
