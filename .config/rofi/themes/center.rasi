@@ -6,17 +6,17 @@
  */
 
 * {
-    background-color:            #282a36;
+    background-color:            #0d0d0d;
     border-color:                @active-background;
     text-color:                  #f8f8f2;
     font:                        "Ubuntu Mono Bold 12";
     prompt-font:                 "Ubuntu Bold 12";
-    prompt-background:           #da89e8;
-    prompt-foreground:           #282c34;
+    prompt-background:           #c5c8c6;
+    prompt-foreground:           #0d0d0d;
     prompt-padding:              4px;
     alternate-normal-background: #1c1f24;
     alternate-normal-foreground: @text-color;
-    selected-normal-background:  #da89e8;
+    selected-normal-background:  #c5c8c6;
     selected-normal-foreground:  #000000;
     spacing:                     3;
 }
