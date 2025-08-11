@@ -411,3 +411,5 @@ fish_add_path /home/sougato/.spicetify
 
 set -gx XCURSOR_THEME DMZ-White
 set -gx XCURSOR_SIZE 24
+
+set -x LANG en_US.UTF-8
