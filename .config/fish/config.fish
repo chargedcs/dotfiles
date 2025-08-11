@@ -350,8 +350,8 @@ alias doom="~/.emacs.d/bin/doom"
 alias ecli="emacs -nw"
 
 # List
-alias ls="lsd -l"
-alias ll="lsd -Alh"
+alias ls="exa -l"
+alias ll="exa -Alh"
 
 # XMonad
 alias xrc="xmonad --recompile; xmonad --restart"
