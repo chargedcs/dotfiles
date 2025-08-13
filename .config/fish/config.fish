@@ -336,7 +336,7 @@ alias startyacy="/home/charged/Downloads/keep/yacy_search_server/startYACY.sh"
 alias stopyacy="/home/charged/Downloads/keep/yacy_search_server/stopYACY.sh"
 
 # System
-alias sp="systemctl suspend"
+# alias sp="systemctl suspend"
 alias rb="sudo reboot"
 
 # Suckless
