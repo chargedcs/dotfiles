@@ -358,7 +358,7 @@ alias xrc="xmonad --recompile; xmonad --restart"
 
 # Devour
 alias dv="devour"
-alias mpv="devour mpv"
+# alias mpv="devour mpv"
 alias librewolf="devour librewolf"
 alias vlc="devour vlc"
 
