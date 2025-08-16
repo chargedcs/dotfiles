@@ -11,33 +11,34 @@
 ;; Set up the visible bell
 (setq visible-bell t)
 
-(defun my/setup-gui ()
-  (set-face-attribute 'default nil :font "JetBrains Mono Nerd Font" :height 120)
-  (set-face-attribute 'variable-pitch nil :font "Ubuntu" :height 120 :weight 'regular)
-  (set-face-attribute 'fixed-pitch nil :font "JetBrainsMono Nerd Font" :height 120)
+(defun my/setup-emacs-ui (frame)
+  (with-selected-frame frame
+    (set-face-attribute 'default nil :font "JetBrains Mono Nerd Font" :height 120)
+    (set-face-attribute 'variable-pitch nil :font "Ubuntu" :height 120 :weight 'regular)
+    (set-face-attribute 'fixed-pitch nil :font "JetBrains Mono Nerd Font" :height 120)
 
-  (load-theme 'doom-tokyo-night t)
+    (load-theme 'doom-tokyo-night t)
 
-  (doom-modeline-mode 1)
+    (doom-modeline-mode 1)
 
-  (with-eval-after-load 'org
-    (set-face-attribute 'org-block nil    :foreground nil :inherit 'fixed-pitch)
-    (set-face-attribute 'org-table nil    :inherit 'fixed-pitch)
-    (set-face-attribute 'org-formula nil  :inherit 'fixed-pitch)
-    (set-face-attribute 'org-code nil     :inherit '(shadow fixed-pitch))
-    (set-face-attribute 'org-verbatim nil :inherit '(shadow fixed-pitch))
-    (set-face-attribute 'org-special-keyword nil :inherit '(font-lock-comment-face fixed-pitch))
-    (set-face-attribute 'org-meta-line nil :inherit '(font-lock-comment-face fixed-pitch))
-    (set-face-attribute 'org-checkbox nil  :inherit 'fixed-pitch)))
+    (with-eval-after-load 'org
+      (set-face-attribute 'org-block nil    :foreground nil :inherit 'fixed-pitch)
+      (set-face-attribute 'org-table nil    :inherit 'fixed-pitch)
+      (set-face-attribute 'org-formula nil  :inherit 'fixed-pitch)
+      (set-face-attribute 'org-code nil     :inherit '(shadow fixed-pitch))
+      (set-face-attribute 'org-verbatim nil :inherit '(shadow fixed-pitch))
+      (set-face-attribute 'org-special-keyword nil :inherit '(font-lock-comment-face fixed-pitch))
+      (set-face-attribute 'org-meta-line nil :inherit '(font-lock-comment-face fixed-pitch))
+      (set-face-attribute 'org-checkbox nil  :inherit 'fixed-pitch))))
 
-(add-hook 'after-make-frame-functions
-          (lambda (frame)
-            (with-selected-frame frame
-              (my/setup-gui))))
+(my/setup-emacs-ui (selected-frame))
 
-(when (display-graphic-p)
-  (my/setup-gui))
- 
+(add-hook 'after-make-frame-functions #'my/setup-emacs-ui)
+
+(unless (display-graphic-p)
+  (xterm-mouse-mode 1)
+  (global-set-key [mouse-1] 'mouse-set-point))
+
 ;; PKG MANAGER
 (require 'package)
 

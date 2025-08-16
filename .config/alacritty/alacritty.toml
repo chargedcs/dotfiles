@@ -63,3 +63,6 @@ normal = { family = "JetbrainsMono Nerd Font", style = "Regular" }
 bold = { family = "JetbrainsMono Nerd Font", style = "Bold" }
 italic = { family = "JetbrainsMono Nerd Font", style = "Italic" }
 size = 11  # adjust to your preferred font size
+
+[cursor]
+style = {blinking = "Never"}
