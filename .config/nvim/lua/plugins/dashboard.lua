@@ -5,33 +5,16 @@ return {
 	config = function()
 	    require('dashboard').setup {
 		-- config
-		theme = 'doom',
+		theme = 'hyper',
 		config = {
-		    header = {"eVim"},
-		    center = {
-			{
-			    icon = ' ',
-			    icon_hl = 'Title',
-			    desc = 'Find File           ',
-			    desc_hl = 'String',
-			    key = 'f',
-			    keymap = 'SPC',
-			    key_hl = 'Number',
-			    key_format = ' %s', -- remove default surrounding `[]`
-			    action = 'lua print(2)'
-			},
-			{
-			    icon = ' ',
-			    desc = 'Nvim config',
-			    key = 'n c',
-			    keymap = 'SPC',
-			    key_format = ' %s', -- remove default surrounding `[]`
-			    action = 'lua print(3)'
-			},
-		    },
-		    footer = {"Do I go back to Emacs?"}  --your footer
-		}
-
+		    packages = { enable = true }, -- show how many plugins neovim loaded
+		    -- limit how many projects list, action when you press key or enter it will run this action.
+		    -- action can be a function type, e.g.
+		    -- action = func(path) vim.cmd('Telescope find_files cwd=' .. path) end
+		    project = { enable = true, limit = 8, label = '', action = 'Telescope find_files cwd=' },
+		    mru = { enable = true, limit = 10, label = '', cwd_only = false },
+		    footer = {}, -- footer
+		},
 	    }
 	end,
 	dependencies = { {'nvim-tree/nvim-web-devicons'}}

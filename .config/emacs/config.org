@@ -54,7 +54,7 @@ This makes fonts and all work everywhere EXCEPT `emacsclient -t`, which I'm tryi
       (set-face-attribute 'fixed-pitch nil :font "JetBrains Mono Nerd Font" :height 120)
 
       ;; DOOM THEMES INSTALL LATER, THIS MAY CAUSE AN ERROR IF IT'S NOT INSTALLED AT FIRST, BUT SHOULD FIX.
-      (load-theme 'doom-tokyo-night t)
+      (load-theme 'doom-one t)
 
       (doom-modeline-mode 1)
 

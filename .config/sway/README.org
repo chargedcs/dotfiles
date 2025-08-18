@@ -100,50 +100,52 @@ exec_always /usr/bin/emacs --daemon
 ** Useful keybinds
 These are the keybinds I genuinely use, mostly set by myself.
 #+begin_src bash
-### Key bindings
-#
-# Basics:
-#
-    # Start a terminal
-    bindsym $mod+Return exec $term
+  ### Key bindings
+  #
+  # Basics:
+  #
+      # Start a terminal
+      bindsym $mod+Return exec $term
 
-    # Kill focused window
-    bindsym $mod+q kill
+      # Kill focused window
+      bindsym $mod+q kill
 
-    # Screenshot (Grimshot with rofi script)
-    bindsym $mod+Shift+s exec ~/.config/rofi/rofi-grimshot.sh
+      # Screenshot (Grimshot with rofi script)
+      bindsym $mod+Shift+s exec ~/.config/rofi/rofi-grimshot.sh
 
-    # CS2 Stretched Res
-    bindsym $mod+c output DP-1 mode --custom 1280x960@144Hz
+      # CS2 Stretched Res
+      bindsym $mod+c output DP-1 mode --custom 1280x960@144Hz
 
-    # Start your launcher
-    bindsym $mod+d exec $menu
-    bindsym $mod+Shift+d exec rofi -show run
-    bindsym $mod+w exec rofi -show window
+      # Start your launcher
+      bindsym $mod+d exec $menu
+      bindsym $mod+Shift+d exec rofi -show run
+      bindsym $mod+w exec rofi -show window
 
-    # Drag floating windows by holding down $mod and left mouse button.
-    # Resize them with right mouse button + $mod.
-    # Despite the name, also works for non-floating windows.
-    # Change normal to inverse to use left mouse button for resizing and right
-    # mouse button for dragging.
-    floating_modifier $mod normal
+      # Drag floating windows by holding down $mod and left mouse button.
+      # Resize them with right mouse button + $mod.
+      # Despite the name, also works for non-floating windows.
+      # Change normal to inverse to use left mouse button for resizing and right
+      # mouse button for dragging.
+      floating_modifier $mod normal
 
-    # Reload the configuration file
-    bindsym $mod+Shift+r reload
+      # Reload the configuration file
+      bindsym $mod+Shift+r reload
 
-    # Launch the emacs client
-    bindsym $mod+e exec --no-startup-id "emacsclient --create-frame --alternate-editor="
+      # Launch the emacs client
+      bindsym $mod+e exec --no-startup-id "emacsclient --create-frame --alternate-editor="
+      bindsym $mod+Shift+e exec --no-startup-id "neovide"
+      # Neovide
+      
+      # Launch Zen Browser
+      bindsym $mod+v exec firefox
+      #bindsym $mod+Shift+v exec zen-browser -P School
 
-    # Launch Zen Browser
-    bindsym $mod+v exec firefox
-    #bindsym $mod+Shift+v exec zen-browser -P School
+      # Lock screen
+      bindsym $mod+l exec hyprlock
 
-    # Lock screen
-    bindsym $mod+l exec hyprlock
-
-    # Exit sway (logs you out of your Wayland session)
-    # bindsym $mod+Shift+q exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
-    bindsym $mod+Shift+q exec ~/.config/rofi/rofi-sleep.sh
+      # Exit sway (logs you out of your Wayland session)
+      # bindsym $mod+Shift+q exec swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your Wayland session.' -B 'Yes, exit sway' 'swaymsg exit'
+      bindsym $mod+Shift+q exec ~/.config/rofi/rofi-sleep.sh
 
 #+end_src
 

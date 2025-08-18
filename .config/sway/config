@@ -70,7 +70,9 @@ exec_always /usr/bin/emacs --daemon
 
     # Launch the emacs client
     bindsym $mod+e exec --no-startup-id "emacsclient --create-frame --alternate-editor="
-
+    bindsym $mod+Shift+e exec --no-startup-id "neovide"
+    # Neovide
+    
     # Launch Zen Browser
     bindsym $mod+v exec firefox
     #bindsym $mod+Shift+v exec zen-browser -P School
