@@ -1,4 +1,3 @@
-# Main file for fish command completions. This file contains various
 # common helper functions for the command completions. All actual
 # completions are located in the completions subdirectory.
 #
@@ -413,3 +412,5 @@ set -gx XCURSOR_THEME DMZ-White
 set -gx XCURSOR_SIZE 24
 
 set -x LANG en_US.UTF-8
+
+set -x EDITOR nvim
