@@ -1,7 +1,12 @@
 -- Leader
 vim.g.mapleader = " "
 -- cd
-vim.keymap.set("n", "<leader>.", vim.cmd.Ex)
+vim.keymap.set("n", "<leader>.", vim.cmd.Dired)
 -- cfg
-vim.keymap.set("n", "<leader>nc", ":Ex /home/sougato/.config/nvim/<CR>")
+vim.keymap.set("n", "<leader>nc", ":Dired /home/sougato/.config/nvim/<CR>")
+-- bi
+vim.keymap.set("n", "<leader>bi", ":Telescope buffers<CR>")
+
+
+
 
