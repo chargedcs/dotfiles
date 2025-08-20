@@ -232,10 +232,11 @@ Launch screen
 * Discord Rich Presence
 This package shows off the fact that I'm an attention-seeking Emacs elitist editing a text file :)
 #+begin_src elisp
-  (add-to-list 'load-path "/home/sougato/Downloads/emacs-presence")
-  (with-eval-after-load 'presence
-    (require 'presence)
-    (presence-mode 1))
+  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+  ;; (add-to-list 'load-path "/home/sougato/Downloads/emacs-presence") ;;
+  ;; (require 'presence)						     ;;
+  ;; (presence-mode)						     ;;
+  ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 #+end_src
 
 * Native Compilation

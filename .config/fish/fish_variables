@@ -2,7 +2,7 @@
 # VERSION: 3.0
 SETUVAR --export XDG_CACHE_HOME:/home/sougato/\x2ecache
 SETUVAR --export XDG_CONFIG_HOME:/home/sougato/\x2econfig
-SETUVAR --export XDG_DATA_DIRS:/usr/share\x3a/usr/local/share\x3a/usr/share/applications
+SETUVAR --export XDG_DATA_DIRS:/usr/share\x3a/usr/local/share\x3a/usr/share/applications/\x3a/var/lib/flatpak/exports/share
 SETUVAR --export XDG_DATA_HOME:/home/sougato/\x2elocal/share
 SETUVAR --export XDG_STATE_HOME:/home/sougato/\x2elocal/state
 SETUVAR __fish_initialized:3800

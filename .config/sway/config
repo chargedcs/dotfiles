@@ -48,8 +48,9 @@ exec_always /usr/bin/emacs --daemon
     bindsym $mod+q kill
 
     # Screenshot (Grimshot with rofi script)
-    bindsym $mod+Shift+s exec ~/.config/rofi/rofi-grimshot.sh
-
+    bindsym $mod+Shift+s exec gscreenshot 
+    for_window [app_id="gscreenshot"] floating enable
+    
     # CS2 Stretched Res
     bindsym $mod+c output DP-1 mode --custom 1280x960@144Hz
 

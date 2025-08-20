@@ -414,3 +414,8 @@ set -gx XCURSOR_SIZE 24
 set -x LANG en_US.UTF-8
 
 set -x EDITOR nvim
+
+set -x XDG_DATA_DIRS /usr/share:/usr/local/share:/usr/share/applications/:/var/lib/flatpak/exports/share
+
+set -x DBUS_SESSION_BUS_ADDRESS (dbus-launch | grep -oP 'unix:path=\S+')
+set -x DBUS_SESSION_BUS_PID (pgrep -n dbus-daemon)
