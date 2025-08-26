@@ -245,7 +245,7 @@ bind = $mainMod SHIFT, SPACE, togglefloating,
 bind = $mainMod, D, exec, $menu
 bind = $mainMod, W, exec, rofi -show window
 bind = $mainMod SHIFT, D, exec, $menur
-bind = $mainMod SHIFT, S, exec, ~/.config/rofi/rofi-grimshot.sh
+bind = $mainMod SHIFT, S, exec, ~/.config/rofi/rofi-gscreenshot.sh
 bind = $mainMod SHIFT, Q, exec, ~/.config/rofi/rofi-sleep.sh
 
 bind = $mainMod, F, fullscreen

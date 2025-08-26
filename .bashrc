@@ -62,7 +62,7 @@ alias d="git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
 alias dls="config ls-tree --full-tree -r --name-only HEAD"
 alias da="d add -u"
 alias dc="d commit -m"
-alias dp="d push; d push codeberg; d push github"
+alias dp="d push"
 alias ds="d status"
 alias drm="d restore --staged"
 alias cysinfoo=cysinfo
