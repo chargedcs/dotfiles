@@ -50,7 +50,7 @@ This makes fonts and all work everywhere EXCEPT `emacsclient -t`, which I'm tryi
   (defun my/setup-emacs-ui (frame)
     (with-selected-frame frame
       (set-face-attribute 'default nil :font "JetBrains Mono Nerd Font" :height 120)
-      (set-face-attribute 'variable-pitch nil :font "Ubuntu" :height 120 :weight 'regular)
+      (set-face-attribute 'variable-pitch nil :font "Ubuntu Sans" :height 120 :weight 'regular)
       (set-face-attribute 'fixed-pitch nil :font "JetBrains Mono Nerd Font" :height 120)
 
       ;; DOOM THEMES INSTALL LATER, THIS MAY CAUSE AN ERROR IF IT'S NOT INSTALLED AT FIRST, BUT SHOULD FIX.
@@ -131,6 +131,7 @@ Essentially adds a menu listing possible options for certain functions, e.g. M-x
 Line numbers and theme install. Adds exceptions for certain modes that don't need line numbers.
 #+begin_src elisp
   (use-package doom-themes)
+  (use-package doom-modeline)
 
   (column-number-mode)
   (global-display-line-numbers-mode t)

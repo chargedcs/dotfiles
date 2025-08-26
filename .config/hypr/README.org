@@ -57,8 +57,9 @@ $menur = rofi -show run
 ** Environment Variables
 Defaults
 #+begin_src conf
+env = XCURSOR_THEME,capitaine-cursors-white
 env = XCURSOR_SIZE,24
-env = HYPRCURSOR_THEME,capitaine-cursors-light
+env = HYPRCURSOR_THEME,capitaine-cursors-white
 env = HYPRCURSOR_SIZE,24
 #+end_src
 
@@ -66,11 +67,10 @@ env = HYPRCURSOR_SIZE,24
 Exec-once to not rerun it on refresh
 #+begin_src conf
 exec-once = waybar --config /home/sougato/.config/waybar-hypr/config.jsonc &
-exec-once = swaybg -i /home/sougato/Pictures/wallpapers/0133.jpg &
+exec-once = swaybg -i /home/sougato/Pictures/mwall.jpg &
 exec-once = nm-applet &
 exec-once = emacs --daemon &
-exec-once = /usr/bin/openrgb --startminimized --profile "Duncan"
-exec-once = /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec-once = openrgb --profile "Duncan" &
 #+end_src
 
 * Look & Feel
@@ -80,14 +80,14 @@ The best part of Hyprland! Mostly default with colour changes.
 Slightly modified with colour changes.
 #+begin_src conf
 general {
-    gaps_in = 6.5
-    gaps_out = 13
+    gaps_in = 5
+    gaps_out = 10
 
     border_size = 2
 
     # https://wiki.hyprland.org/Configuring/Variables/#variable-types for info about colors
     # col.active_border = rgba(33ccffee) rgba(800080ee) 45deg
-    col.active_border = rgba(a9a1e1ee)
+    col.active_border = rgba(ffffffee)
     col.inactive_border = rgba(595959aa)
 
     # Set to true enable resizing windows by clicking and dragging on borders and gaps
@@ -220,7 +220,7 @@ Edit: Here it is!
 | Keybinding             | Action                  |
 |------------------------+-------------------------|
 | Modkey + D             | Launches Rofi           |
-| Modkey + V             | Launches browser (Zen)  |
+| Modkey + V             | Launches browser (Firefox) |
 | Modkey + Shift + S     | Take screenshot         |
 | Modkey + Shift + Space | Toggles floating mode   |
 | Modkey + Shift + R     | Restarts SwayFX config  |
@@ -237,8 +237,7 @@ bind = $mainMod, RETURN, exec, $terminal
 bind = $mainMod, Q, killactive,
 bind = $mainMod, L, exec, hyprlock
 
-bind = $mainMod, V, exec, zen-browser -P Personal
-bind = $mainMod SHIFT, V, exec, zen-browser -P School
+bind = $mainMod, V, exec, firefox 
 
 bind = $mainMod SHIFT, SPACE, togglefloating,
 
@@ -317,34 +316,40 @@ bindel = ,XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
 * CS2 Vulkan Fix
 Counter-Strike 2 has an issue with resolutions with tiling WMs, so I am using a plugin to fix it. This isn't a problem if you play native 16:9.
 #+begin_src conf
-plugin {
-    csgo-vulkan-fix {
-        res_w = 1400
-        res_h = 1050
-
-        class = cs2
-
-        # Whether to fix the mouse position. A select few apps might be wonky with this.
-        fix_mouse = true
-    }
-}
+  ############################################################################################
+  # plugin {										   #
+  #     csgo-vulkan-fix {									   #
+  #         res_w = 1400									   #
+  #         res_h = 1050									   #
+  # 											   #
+  #         class = cs2									   #
+  # 											   #
+  #         # Whether to fix the mouse position. A select few apps might be wonky with this. #
+  #         fix_mouse = true								   #
+  #     }											   #
+  # }											   #
+  ############################################################################################
 #+end_src
 
 * Windows & Workspaces
 Just some defaults I'm not touching at the moment.
 #+begin_src conf
-# See https://wiki.hyprland.org/Configuring/Window-Rules/ for more
-# See https://wiki.hyprland.org/Configuring/Workspace-Rules/ for workspace rules
+  # See https://wiki.hyprland.org/Configuring/Window-Rules/ for more
+  # See https://wiki.hyprland.org/Configuring/Workspace-Rules/ for workspace rules
 
-# Example windowrule v1
-# windowrule = float, ^(kitty)$
+  # Example windowrule v1
+  # windowrule = float, ^(kitty)$
 
-# Example windowrule v2
-# windowrulev2 = float,class:^(kitty)$,title:^(kitty)$
+  # Example windowrule v2
+  # windowrulev2 = float,class:^(kitty)$,title:^(kitty)$
 
-# Ignore maximize requests from apps. You'll probably like this.
-windowrulev2 = suppressevent maximize, class:.*
+  debug {
+     full_cm_proto=true
+  }
 
-# Fix some dragging issues with XWayland
-windowrulev2 = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0
+  # Ignore maximize requests from apps. You'll probably like this.
+  windowrulev2 = suppressevent maximize, class:.*
+
+  # Fix some dragging issues with XWayland
+  windowrulev2 = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0
 #+end_src

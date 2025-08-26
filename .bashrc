@@ -1,4 +1,3 @@
-# This is a modified .bashrc file from Charged as a part of Charged3-Gaps.
 # If you face any issues, contact us on GitLab!
 
 # ~/.bashrc
@@ -8,28 +7,19 @@
 
 alias ls='lsd -l'
 alias ll='lsd -la'
-PS1='[\u@\h \W]\$ '
 
-export XDG_DATA_HOME="/home/charged/.local/share"
-export XDG_CONFIG_HOME="/home/charged/.config"
-export XDG_STATE_HOME="/home/charged/.local/state"
-export XDG_CACHE_HOME="/home/charged/.cache"
+export XCURSOR_THEME=capitaine-cursors-white
+export XCURSOR_SIZE=24
+
+export XDG_DATA_HOME="/home/sougato/.local/share"
+export XDG_CONFIG_HOME="/home/sougato/.config"
+export XDG_STATE_HOME="/home/sougato/.local/state"
+export XDG_CACHE_HOME="/home/sougato/.cache"
+export EDITOR="nvim"
 
 eval "$(starship init bash)"
 
-# XDG
-export HISTFILE="$XDG_STATE_HOME"/bash/history
-export CUDA_CACHE_PATH="$XDG_CACHE_HOME"/nv
-export GNUPGHOME="$XDG_DATA_HOME"/gnupg
-export SCREENRC="$XDG_CONFIG_HOME"/screen/screenrc
-export GTK2_RC_FILES="$XDG_CONFIG_HOME"/gtk-2.0/gtkrc
-export LESSHISTFILE="$XDG_CACHE_HOME"/less/history
-# export XAUTHORITY="$XDG_RUNTIME_DIR"/Xauthority
-export ZDOTDIR="$HOME"/.config/zsh
-
-export QT_QPA_PLATFORMTHEME=qt6ct
-
-colorscript random
+#colorscript random
 # neofetch
 # cowsay putsomethinghere
 
@@ -56,33 +46,6 @@ alias ecli="emacs -nw"
 alias ls="lsd -l"
 alias ll="lsd -Alh"
 
-# XMonad
-alias xrc="xmonad --recompile; xmonad --restart"
-
-# Devour
-alias dv="devour"
-alias mpv="devour mpv"
-alias librewolf="devour librewolf"
-alias vlc="devour vlc"
-
-# Server Aliases
-alias server="sh ~/server"
-# alias nug = "sh ~/nugserver"
-
-# Package aliases
-alias install="paru -S"
-alias uninstall="paru -Rsn"
-alias remove="paru -Rsn"
-alias update="paru && flatpak update"
-alias fixkey="paru -Sy archlinux-keyring && paru"
-alias lspkg="LC_ALL=C pacman -Qi | awk '/^Name/{name=$3} /^Installed Size/{print $4$5, name}' | sort -h"
-
-# Nvim configs
-alias i3config="nvim ~/.config/i3/config"
-alias fish-config="nvim ~/.config/fish/config.fish"
-alias qtc="emacs ~/.config/qtile/config.py"
-alias qtileconf="nvim ~/.config/qtile/config.py"
-
 # Git
 alias addall="git add ."
 alias gitrm="git restore --staged"
@@ -90,12 +53,12 @@ alias commit="git commit -m"
 alias push="git push"
 
 # Packaging
-alias update-repo="repo-add chde-repo.db.tar.gz *.pkg.tar.zst"
-alias clean="rm -rf chde-configs/ pkg src"
-alias rn="rm chde-repo.db chde-repo.files;mv chde-repo.db.tar.gz chde-repo.db; mv chde-repo.files.tar.gz chde-repo.files"
+#alias update-repo="repo-add chde-repo.db.tar.gz *.pkg.tar.zst"
+#alias clean="rm -rf chde-configs/ pkg src"
+#alias rn="rm chde-repo.db chde-repo.files;mv chde-repo.db.tar.gz chde-repo.db; mv chde-repo.files.tar.gz chde-repo.files"
 
 # Dotfiles
-alias d="/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
+alias d="git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME"
 alias dls="config ls-tree --full-tree -r --name-only HEAD"
 alias da="d add -u"
 alias dc="d commit -m"
@@ -105,3 +68,8 @@ alias drm="d restore --staged"
 alias cysinfoo=cysinfo
 alias cysinfooo="cysinfo"
 alias cysinfo_online="curl -s https://gitlab.com/charged1/cysinfo/-/raw/main/cysinfo.sh | bash"
+
+alias se="sudoedit"
+alias sen="sudoedit /etc/nixos/configuration.nix"
+alias nrs="sudo nixos-rebuild switch"
+alias nrb="sudo nixos-rebuild boot"

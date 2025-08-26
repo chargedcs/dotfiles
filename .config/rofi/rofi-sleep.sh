@@ -25,16 +25,16 @@ if [[ ! -z "$menu_option" ]]
 then
 	case $menu_option in 
 		$poweroff)
-		sudo poweroff
+		poweroff
 			;;
 		$reboot)
-		sudo reboot
+		reboot
 			;;
 		$suspend)
 		suspend
 			;;
 		$logout)
-		killall sway
+		killall hyprland
 			;;
 	esac
 fi
