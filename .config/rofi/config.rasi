@@ -1,6 +1,0 @@
-configuration {
- modi: "drun,ssh,combi,run,keys,filebrowser";
- font: "Hack 10";
- combi-modi: "window,drun,ssh";
-}
-@theme "~/.config/rofi/themes/center.rasi"

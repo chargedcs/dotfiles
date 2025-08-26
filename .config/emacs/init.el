@@ -13,7 +13,7 @@
  '(package-selected-packages
    '(beacon counsel dashboard doom-modeline doom-themes evil
 	    find-file-in-project general ivy-rich lua-mode
-	    markdown-mode neotree org-bullets python-mode
+	    markdown-mode neotree nix-mode org-bullets python-mode
 	    rainbow-delimiters toc-org vterm)))
 (custom-set-faces
  ;; custom-set-faces was added by Custom.

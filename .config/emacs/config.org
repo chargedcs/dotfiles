@@ -212,6 +212,7 @@ Modes, Neotree & Vterm
   (use-package python-mode)
   (use-package lua-mode)
   (use-package markdown-mode)
+  (use-package nix-mode)
 #+end_src
 
 * Dashboard
