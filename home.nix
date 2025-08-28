@@ -76,6 +76,7 @@ in
 	  package = pkgs.tela-icon-theme;
 	  name = "Tela-black-dark";
       };
+      font.name = "Ubuntu Sans";
   };
 
   # Let Home Manager install and manage itself.
