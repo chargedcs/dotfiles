@@ -8,13 +8,23 @@ return {
 		enable = true,
 	    },
 	    indent = {enable = true},
-	    autotage = {enable = true},
+	    autotag = {enable = true},
 	    ensure_installed = {
 		"lua",
 		"python",
+		"html",
+		"javascript",
+		"css",
 	    },
 	    auto_install = false,
 	})
 
+    end,
+
+    "windwp/nvim-ts-autotag",
+    event = "InsertEnter",
+    dependencies = "nvim-treesitter/nvim-treesitter",
+    config = function()
+	require("nvim-ts-autotag").setup()
     end
 }
