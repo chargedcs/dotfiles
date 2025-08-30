@@ -106,7 +106,7 @@ in
 	    xdg-ninja
 	    pavucontrol
 	    obs-studio
-	    hyprpanel
+	    sxiv
 	    ];
 
     hardware.graphics.enable32Bit = true;
