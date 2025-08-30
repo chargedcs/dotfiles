@@ -38,7 +38,7 @@
 			yellow = "#f1fa8c";
 		    };
 		    primary = {
-			background = "#0d0d0d";
+			background = "#191724";
 			bright_foreground = "#ffffff";
 			foreground = "#f8f8f2";
 		    };

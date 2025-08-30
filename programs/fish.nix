@@ -36,6 +36,11 @@
       seh = "nvim ${nixDotsDirectory}/home.nix";
       nrs = "sudo nixos-rebuild switch --flake ${nixDotsDirectory}#$(hostname) --impure";
       nrb = "sudo nixos-rebuild boot --flake ${nixDotsDirectory}#$(hostname) --impure";
+      cn = "cd ${nixDotsDirectory}";
+
+      # Feeding old habits ;)
+      neofetch = "fastfetch";
+      ff = "fastfetch";
     };
   };
 }

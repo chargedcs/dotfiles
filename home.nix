@@ -32,6 +32,7 @@ in
     "${config.home.homeDirectory}/.config/waybar-hypr".source = ./configs/waybar-hypr;
     "${config.home.homeDirectory}/Pictures/mwall.jpg".source = ./configs/mwall.jpg;
     "${config.home.homeDirectory}/.config/hypr/hyprland.conf".source = ./configs/hypr/hyprland.conf;
+    "${config.home.homeDirectory}/.config/hyprpanel/config.json".source = ./configs/hyprpanel/config.json;
   };
 
   imports = [
@@ -64,17 +65,19 @@ in
       NPM_CONFIG_INIT_MODULE = "$XDG_CONFIG_HOME/npm/config/npm-init.js";
       NPM_CONFIG_CACHE = "$XDG_CACHE_HOME/npm";
       NPM_CONFIG_TMP="$XDG_RUNTIME_DIR/npm";
+
+      HYPRLAND_DEBUG="full_cm_pronto=true";
   };
 
   gtk = {
       enable = true;
       theme = {
 	  package = pkgs.orchis-theme;
-	  name = "Orchis-Grey-Dark";
+	  name = "Orchis-Purple-Dark";
       };
       iconTheme = {
 	  package = pkgs.tela-icon-theme;
-	  name = "Tela-black-dark";
+	  name = "Tela-purple-dark";
       };
       font.name = "Ubuntu Sans";
   };

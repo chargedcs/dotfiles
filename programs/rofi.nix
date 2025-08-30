@@ -18,14 +18,14 @@
 	    inherit (config.lib.formats.rasi) mkLiteral;
 	in {
 	    "*" = {
-		background-color = mkLiteral "#0d0d0d";
+		background-color = mkLiteral "#191724";
 		border-color     = mkLiteral "@active-background";
 		text-color       = mkLiteral "#f8f8f2";
 		spacing          = 3;
 	    };
 	    "#prompt" = {
 		padding          = mkLiteral "4px";
-		background-color = mkLiteral "#c5c8c6";
+		background-color = mkLiteral "#c4a7e7";
 		text-color       = mkLiteral "#0d0d0d";
 		border-radius    = mkLiteral "2px";
 	    };
@@ -41,7 +41,7 @@
 		width   = mkLiteral "10em";
 	    };
 	    "#element.selected.normal" = {
-		background-color = mkLiteral "#c5c8c6";
+		background-color = mkLiteral "#c4a7e7";
 		text-color       = mkLiteral "#000000";
 	    };
 

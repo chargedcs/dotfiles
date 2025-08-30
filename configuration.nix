@@ -84,6 +84,7 @@ in
     environment.systemPackages = with pkgs; [
 	emacs-pgtk # Read comment on line below
 	    neovim # REQUIRED BY HOME MANAGER 
+	    neovide
 	    wget
 	    git
 	    swaybg
@@ -96,9 +97,6 @@ in
 	    cmake # initally needed by emacs
 	    capitaine-cursors
 	    gamescope
-	    vulkan-tools
-	    vulkan-loader
-	    mesa
 	    xorg.xlsclients
 	    discord
 	    spotify
@@ -106,7 +104,12 @@ in
 	    cpu-x
 	    sddm-astronaut # needed by sddm conf
 	    xdg-ninja
+	    pavucontrol
+	    obs-studio
+	    hyprpanel
 	    ];
+
+    hardware.graphics.enable32Bit = true;
 
     fonts.packages = with pkgs; [ 
 	noto-fonts-emoji
