@@ -28,11 +28,9 @@ in
     "${config.home.homeDirectory}/.config/emacs/config.org".source = ./configs/emacs/config.org;
     "${config.home.homeDirectory}/.config/emacs/init.el".source = ./configs/emacs/init.el;
     "${config.home.homeDirectory}/.config/nvim/init.lua".source = ./configs/nvim/init.lua;
-    "${config.home.homeDirectory}/.config/nvim/lua".source = ./configs/nvim/lua;
-    "${config.home.homeDirectory}/.config/waybar-hypr".source = ./configs/waybar-hypr;
-    "${config.home.homeDirectory}/Pictures/mwall.jpg".source = ./configs/mwall.jpg;
+    "${config.home.homeDirectory}/.config/nvim/lua".source = ./configs/nvim/lua; 
+    "${config.home.homeDirectory}/Pictures/mwall.jpg".source = ./configs/mwall.jpg; # wallpaper
     "${config.home.homeDirectory}/.config/hypr/hyprland.conf".source = ./configs/hypr/hyprland.conf;
-    "${config.home.homeDirectory}/.config/hyprpanel/config.json".source = ./configs/hyprpanel/config.json;
   };
 
   imports = [
@@ -44,6 +42,7 @@ in
      ./programs/alacritty.nix
      ./programs/waybar.nix
      ./programs/hyprlock.nix
+     ./programs/hyprpanel.nix
   ];
 
   home.sessionVariables = {
