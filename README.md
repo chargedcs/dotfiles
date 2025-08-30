@@ -12,6 +12,7 @@ WIP, lots coming here.
 * I'm unsure as to how my swap config will work on other systems, I'd recommend you cut that part out or change it.
 * Wallpaper from https://github.com/dharmx/walls/tree/main.
 
-## TODO
-- Add Hyprland config
-- Add Waybar config
+## Configs not in Nix
+- Neovim
+- Emacs
+- Hyprland
