@@ -41,12 +41,6 @@
 	    bar.workspaces.workspaceMask = false;
 	    bar.workspaces.showWsIcons = false;
 
-	    wallpaper = {
-		enable = true;
-		image = "/home/sougato/Downloads/291751.jpg";
-		pywal = false;
-	    };
-
 	    menus.clock.weather = {
 		location = "Toronto";
 		unit = "metric";
