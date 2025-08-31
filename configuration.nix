@@ -108,6 +108,7 @@ in
 	    pavucontrol
 	    obs-studio
 	    sxiv
+	    wdisplays
 	    ];
 
     hardware.graphics.enable32Bit = true;

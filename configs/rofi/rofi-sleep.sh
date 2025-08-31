@@ -34,7 +34,7 @@ then
 		suspend
 			;;
 		$logout)
-		killall hyprland
+		hyprctl dispatch exit
 			;;
 	esac
 fi
