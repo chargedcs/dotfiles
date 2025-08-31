@@ -13,6 +13,12 @@
 		worldclock.showIcon = true;
 	    };
 
+	    wallpaper = {
+		enable = false;
+		image = "$HOME/Pictures/mwall.jpg";
+		pywal = false;
+	    };
+
 	    bar.battery.label = true;
 	    bar.bluetooth.label = false;
 	    bar.clock.format = "%H:%M";
@@ -33,6 +39,10 @@
 		    right = [ "volume" "clock" "notifications" ];
 		};
 	    };
+
+	    menus.dashboard.shortcuts.enabled = false;
+	    menus.dashboard.stats.enabled = false;
+	    menus.dashboard.directories.enabled = false;
 
 	    bar.launcher.icon = "";
 	    bar.workspaces.monitorSpecific = true;
