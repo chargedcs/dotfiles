@@ -61,6 +61,7 @@ in
     services.hardware.openrgb.enable = true;
     services.auto-cpufreq.enable = true;
 
+    programs.gamemode.enable = true;
     programs.hyprland.enable = true; # REQUIRED BY HOME MANAGER
 
     users.users.${userVar} = {
