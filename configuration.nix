@@ -110,6 +110,9 @@ in
 	    obs-studio
 	    sxiv
 	    wdisplays
+	    ruby
+	    bundler
+	    jekyll
 	    ];
 
     hardware.graphics.enable32Bit = true;
