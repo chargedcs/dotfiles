@@ -86,7 +86,6 @@ in
     environment.systemPackages = with pkgs; [
 	emacs-pgtk # Read comment on line below
 	    neovim # REQUIRED BY HOME MANAGER 
-	    neovide
 	    wget
 	    git
 	    swaybg
@@ -100,8 +99,8 @@ in
 	    capitaine-cursors
 	    gamescope
 	    xorg.xlsclients
-	    discord
-	    spotify
+	    discord #NONFREE
+	    spotify # NONFREE
 	    networkmanagerapplet
 	    cpu-x
 	    sddm-astronaut # needed by sddm conf
@@ -110,8 +109,8 @@ in
 	    obs-studio
 	    sxiv
 	    wdisplays
-	    ruby
-	    bundler
+	    ruby # NEEDED BY JEKYLL
+	    bundler # ^^^^
 	    jekyll
 	    ];
 
