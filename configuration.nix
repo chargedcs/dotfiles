@@ -81,7 +81,6 @@ in
     programs.virt-manager.enable = true;
     virtualisation.libvirtd.enable = true;
     virtualisation.spiceUSBRedirection.enable = true;
-    virtualisation.libvirtd.qemu.ovmf.enable = true;
 
     environment.systemPackages = with pkgs; [
 	emacs-pgtk # Read comment on line below
@@ -112,6 +111,7 @@ in
 	    ruby # NEEDED BY JEKYLL
 	    bundler # ^^^^
 	    jekyll
+	    telegram-desktop
 	    ];
 
     hardware.graphics.enable32Bit = true;
