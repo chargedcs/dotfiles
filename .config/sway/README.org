@@ -50,7 +50,7 @@ set $menu "rofi -show drun"
 ** Displays, Cursor and Variables
 Setting wallpaper here as well as my refresh rate. I am also setting variables for cursors and QT themes.
 #+begin_src bash
-output * bg /home/sougato/Pictures/wally.jpg stretch
+output * bg /home/sougato/Pictures/mwall.jpg stretch
 output DP-1 mode 1920x1080@144Hz
 
 seat seat0 xcursor_theme DMZ-White 24

@@ -1,0 +1,85 @@
+#+title: Les Dotfiles de charged
+#+description: Un fichier << LIREMOI >> pour les << Dotfiles >> de charged.
+Ce dépôt a tous mes fichiers personnels. Il n'y a pas de garantie que tous ces fichiers vont marcher car les ordinateurs sont différents.
+
+NOTE: Mon français n'est pas parfait, alors si vous trouvez des erreurs, contactez moi.
+
+English version [[./README.org][here]].
+
+* Table des matières                                                    :toc:
+- [[#lire-moi-une-note][LIRE MOI: Une Note]]
+- [[#cest-quoi-les--dotfiles-][C'est quoi les << dotfiles >>?]]
+  - [[#utiliser-mes-dotfiles][Utiliser mes dotfiles]]
+  - [[#la-gestion][La gestion]]
+- [[#mes-configurations][Mes configurations]]
+  - [[#environnements-de-bureau][Environnements de bureau]]
+  - [[#terminaux][Terminaux]]
+  - [[#shells][Shells]]
+  - [[#éditeurs-de-texte][Éditeurs de texte]]
+  - [[#autres-configurations][Autres configurations]]
+- [[#license][License]]
+
+* LIRE MOI: Une Note
+J'utilise NixOS maintenant, et j'utilise << flakes >> et << home manager >> pour gérer mes dotfiles. Pour l'instant, j'ai déplacé seulement les programmes que j'utilise. Si tu ne trouves pas certaines configurations ici, c'est pour ça.
+
+Toutes mes configurations Nix sont ajoutées à la nouvelle branche [[https://gitlab.com/charged1/dotfiles/-/tree/nix][nix]].
+
+* C'est quoi les << dotfiles >>?
+Les << Dotfiles >> sont des fichiers ou des dossiers de configuration. Ils restent dans le répertoire `/home/` de votre système GNU/Linux. Ces fichiers ou dossiers commencent normalement par un point. C'est une bonne façon de sauvegarder vos configurations si votre système recontre un problème ou si vous devez le réinstaller.
+
+#+CAPTION: SwayFX Term Scrot
+#+ATTR_HTML: :alt Doom Scrot :title Doom Scrot :align left
+[[https://gitlab.com/charged1/dotfiles/-/raw/master/.screenshots/hyprland-terminal.png]]
+Au-dessus: Ma configuration SwayFX.
+
+** Utiliser mes dotfiles
+Cloner le dépôt:
+#+begin_src bash
+git clone https://gitlab.com/charged1/dotfiles
+#+end_src
+Puis, allez dans le dossier du clone et déplacez le fichier de configuration de votre choix vers votre répertoire.
+Sauvegardez les anciennes configurations si nécessaire.
+
+** La gestion 
+Pour gérer mes dotfiles, j'utilise la méthode << Git Bare >>. Vous pouvez en apprendre plus [[https://www.atlassian.com/git/tutorials/dotfiles][ici]].
+
+* Mes configurations
+Voici quelques configurations que j'ai dans ce dépôt.
+
+La légende
++ En pause - Le logiciel n'est pas installé sur mon ordinateur, mais si je le réinstalle, je continuerai à mettre cette configuration à jour.
++ Inactif - Le logiciel est installé, mais je ne l'utilise pas.
++ Abandonné - Je ne prévois pas d'utiliser ce logiciel ni de mettre à jour sa configuration à l'avenir.
+  
+Si aucune parenthèse n'indique l'état, je l'utlise régulièrement, et continuerai à mettre cette configuration à jour.
+
+** Environnements de bureau
++ [[.config/qtile][Qtile]]
++ [[.config/i3/][i3]]
++ [[.config/sway/][SwayFX]]
++ [[.config/hypr/][Hyprland]]
++ [[.config/openbox/][Openbox]] (En pause)
++ [[.extra/Windows\ Rice/config.yaml][GlazeWM]] | Windows 11
+  
+** Terminaux
++ [[.config/alacritty][Alacritty]]
++ [[.config/kitty][Kitty]] (Inactif)
+
+** Shells
++ [[.bashrc][Bash]] (Inactif)
++ [[.config/fish/][Fish]]
++ [[.config/zsh/][Zsh]] (En pause)
++ [[.config/starship.toml][Starship]] | Invite de commande
+
+** Éditeurs de texte
++ [[.config/doom/][Doom Emacs]] (En pause)
++ [[.config/emacs/][GNU Emacs]]
++ [[.config/nvim/][Neovim]]
+
+** Autres configurations
++ [[.config/neofetch/][Neofetch]]
++ [[.config/rofi/][Rofi]]
++ [[.config/picom.conf][Picom]]
+
+* License
+Ce dépôt utilise la licence MIT. La licence est disponible [[https://gitlab.com/charged1/dotfiles/-/blob/master/LICENSE][ici]].

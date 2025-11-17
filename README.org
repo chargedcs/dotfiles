@@ -2,6 +2,8 @@
 #+description: README file for Charged's Dotfiles.
 This repository contains my personal dotfiles. There is no guarantee all these config files will work as systems may vary.
 
+Version française [[./LIREMOI.org][ici]].
+
 * Table of Contents :toc:
 - [[#read-me-note][READ ME: Note]]
 - [[#what-are-dotfiles][What are dotfiles?]]

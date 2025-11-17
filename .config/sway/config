@@ -10,7 +10,7 @@ set $term alacritty
 # Your preferred application launcher
 set $menu "rofi -show drun"
 
-output * bg /home/sougato/Pictures/wally.jpg stretch
+output * bg /home/sougato/Pictures/mwall.jpg stretch
 output DP-1 mode 1920x1080@144Hz
 
 seat seat0 xcursor_theme DMZ-White 24
