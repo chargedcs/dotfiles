@@ -60,6 +60,9 @@ in
 
     services.hardware.openrgb.enable = true;
     services.auto-cpufreq.enable = true;
+    # SO FILE MANAGER CAN ACCESS PHONE:
+    services.gvfs.enable = true;
+    services.udisks2.enable = true;
 
     programs.gamemode.enable = true;
     programs.hyprland.enable = true; # REQUIRED BY HOME MANAGER
@@ -107,17 +110,23 @@ in
 	    pavucontrol
 	    obs-studio
 	    sxiv
+	    mpv
 	    wdisplays
 	    ruby # NEEDED BY JEKYLL
 	    bundler # ^^^^
 	    jekyll
 	    telegram-desktop
+	    kdePackages.ark 
+	    easytag # mp3 info editor
+	    # FOR PHONE
+	    simple-mtpfs
+	    jmtpfs
 	    ];
 
     hardware.graphics.enable32Bit = true;
 
     fonts.packages = with pkgs; [ 
-	noto-fonts-emoji
+	noto-fonts-color-emoji
 	ubuntu-sans
 	ubuntu-sans-mono
 	nerd-fonts.ubuntu
