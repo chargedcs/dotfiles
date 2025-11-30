@@ -81,6 +81,22 @@ in
       font.name = "Ubuntu Sans";
   };
 
-  # Let Home Manager install and manage itself.
+  # fcitx5 is a method of managing keyboards, an alternative to ibus. Allows me to use openbangla (Bangla) keyboard.
+  i18n.inputMethod = {
+      enable = true;
+      type = "fcitx5";
+
+      fcitx5 = {
+	  addons = with pkgs; [
+	      fcitx5-gtk
+		  qt6Packages.fcitx5-configtool
+		  fcitx5-openbangla-keyboard
+		  fcitx5-m17n
+	  ];
+	  waylandFrontend = true;
+      };
+  };
+
+# Let Home Manager install and manage itself.
   programs.home-manager.enable = true;
 }
