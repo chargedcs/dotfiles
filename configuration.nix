@@ -1,31 +1,44 @@
+###############################################
+#      /  /       charged                     #
+#   /        /    --------                    #
+#  /          /   Find me through my website: #
+#  /          /   charged1.ca 		      #
+#   /        /    --------                    #
+#      /  /       Please read before you use. #
+###############################################
+
 { config, lib, pkgs, inputs, ... }:
 
 let
-userVar = "sougato"; # SETUP USERNAME
+userVar = "sougato"; # username, set as a variable for easy access later 
 in
 
 {
     imports =
 	[ 
-	/etc/nixos/hardware-configuration.nix
+	/etc/nixos/hardware-configuration.nix # hardcoded, but hardware configuration is usually here anyway
 	    inputs.home-manager.nixosModules.default
 	];
 
+# systemd-boot
     boot = {
 	loader = {
 	    systemd-boot.enable = true;
 	    efi.canTouchEfiVariables = true;
-	    systemd-boot.consoleMode = "max";
-	    timeout = 0;
+	    systemd-boot.consoleMode = "max"; # fix resolution for systemd-boot
+		timeout = 0; # skip systemd-boot and go straight to splash
 	};
 
+# Splash screen boot
 	plymouth = {
 	    enable = true;
-	    theme = "bgrt";
+	    theme = "bgrt"; # motherboard logo
 	};
 
 	consoleLogLevel = 3;
 	initrd.verbose = false;
+
+# Parameters, such as quiet and splash
 	kernelParams = [
 	    "quiet"
 		"splash"
@@ -38,93 +51,118 @@ in
     networking.hostName = "surge"; 
     networking.networkmanager.enable = true;  
 
+# Enable flakes
     nix.settings.experimental-features = ["nix-command" "flakes"];
 
 # Set your time zone.
     time.timeZone = "America/Toronto";
 
+# X11, I think this is used only for xwayland right now
     services.xserver.enable = true;
+
+# Setup SDDM
     services.displayManager.sddm = {
 	enable = true;
 	wayland = {
-	    enable = true;
+	    enable = true; # force wayland version of SDDM
 	};
-	package = pkgs.kdePackages.sddm;
-	extraPackages = with pkgs; [
+	package = pkgs.kdePackages.sddm; # specify which package to use as SDDM
+
+# Dependencies for SDDM
+	    extraPackages = with pkgs; [
 	    kdePackages.qtsvg
 		kdePackages.qtmultimedia
 		kdePackages.qtvirtualkeyboard
-	];
-	theme = "sddm-astronaut-theme";
+	    ];
+	theme = "sddm-astronaut-theme"; # SDDM theme, this is a package
     };
 
-    services.hardware.openrgb.enable = true;
-    services.auto-cpufreq.enable = true;
-    # SO FILE MANAGER CAN ACCESS PHONE:
-    services.gvfs.enable = true;
-    services.udisks2.enable = true;
+    services.hardware.openrgb.enable = true; # RGB software, I use this for my CPU cooler fans' RGB
+	services.auto-cpufreq.enable = true; # software to automatically optimise CPU performance
 
-    programs.gamemode.enable = true;
-    programs.hyprland.enable = true; # REQUIRED BY HOME MANAGER
 
-    users.users.${userVar} = {
-	isNormalUser = true;
-	extraGroups = [ "wheel" "networkmanager" "input" "libvirtd"]; 
-	packages = with pkgs; [
-	    tree
-	];
-    };
+	programs.gamemode.enable = true; # game optimization software for steam
+	programs.hyprland.enable = true; # required by home manager, as it is not configured in Nix 
+
+	users.users.${userVar} = {
+	    isNormalUser = true;
+	    extraGroups = [ "wheel" "networkmanager" "input" "libvirtd"]; # user groups 
+		packages = with pkgs; [ # unused part, but kept anyway for future use
+		tree
+		];
+	};
 
     programs.fish.enable = true; # Fish is also enabled in home manager, but is listed here as the line below requires it.
-    users.defaultUserShell = pkgs.fish;
+	users.defaultUserShell = pkgs.fish;
 
     programs.firefox.enable = true;
 
-    # VIRT MANAGER
+# virt-manager and required services with it
     programs.virt-manager.enable = true;
     virtualisation.libvirtd.enable = true;
     virtualisation.spiceUSBRedirection.enable = true;
 
+# A service used to make file transfer with iOS and Android, see below for more packages on this subject.
+    services.usbmuxd.enable = true;
+    services.gvfs.enable = true;
+    services.udisks2.enable = true;
+
     environment.systemPackages = with pkgs; [
-	emacs-pgtk # Read comment on line below
-	    neovim # REQUIRED BY HOME MANAGER 
-	    wget
-	    git
-	    swaybg
-	    pcmanfm
-	    btop
-	    lsd
-	    gcc # initially needed by nvim
-	    gscreenshot
-	    wl-clipboard
-	    cmake # initally needed by emacs
-	    capitaine-cursors
-	    gamescope
-	    xorg.xlsclients
-	    discord #NONFREE
-	    spotify # NONFREE
-	    networkmanagerapplet
-	    cpu-x
-	    sddm-astronaut # needed by sddm conf
-	    xdg-ninja
-	    pavucontrol
-	    obs-studio
-	    sxiv
-	    mpv
-	    wdisplays
-	    ruby # NEEDED BY JEKYLL
-	    bundler # ^^^^
-	    jekyll
-	    telegram-desktop
-	    kdePackages.ark 
-	    easytag # mp3 info editor
-	    # FOR PHONE
+# Packages for seamless file transfer with Android and iOS:
+	ifuse 
+	    libimobiledevice 
 	    simple-mtpfs
-	    jmtpfs
+	    jmtpfsOR 
+
+# Required for home manager, since these programs are not configured in Nix:
+	    emacs-pgtk # wayland version of emacs
+	    neovim  
+
+# Packages to get Jekyll: a markdown to HTML site maker working:
+	    ruby
+	    bundler
+	    jekyll
+
+# Proprietary (nonfree) software:
+	    discord 
+	    spotify 
+
+# Wayland screenshot software:
+	    gscreenshot # GUI 
+	    wl-clipboard # required for gscreenshot to copy screenshot
+
+# Compilers:
+	    gcc # initially needed by nvim, but I'd assume this is useful for other compilation
+	    cmake # initally needed by emacs, but I'd assume this is useful for other compilation
+
+# Misc Packages:
+	    wget # downloads files from specified URLs
+	    git # version control software
+	    swaybg # background setting tool for wayland
+	    pcmanfm # minimal file manager that isn't affiliated with any desktop environment
+	    btop # fancy htop replacement
+	    lsd # fancy ls replacement with colours and stuff
+	    capitaine-cursors # cursor theme
+	    gamescope # used with steam for custom resolutions
+	    xorg.xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
+	    networkmanagerapplet # tray icon for wifi, etc.
+	    cpu-x # system info via GUI, but mainly used by me for CPU temp
+	    sddm-astronaut # needed by SDDM conf
+	    xdg-ninja # CLI tool used to help me see how XDG compliant my configs are
+	    pavucontrol # GUI pulseaudio volume control
+	    obs-studio # screen recording software
+	    sxiv # photo viewer
+	    mpv # video player
+	    wdisplays # GUI display software for wayland
+	    telegram-desktop
+	    kdePackages.ark # KDE's archive tool 
+	    easytag # MP3 info editor
 	    ];
 
+# Steam required
     hardware.graphics.enable32Bit = true;
 
+# All fonts
     fonts.packages = with pkgs; [ 
 	noto-fonts-color-emoji
 	ubuntu-sans
@@ -134,27 +172,30 @@ in
 	hack-font
     ];
 
-    nixpkgs.config.allowUnfree = true;
+# Allow proprietary software :(
+	nixpkgs.config.allowUnfree = true;
 
-    programs.steam = {
-	enable = true;
-    };
+# Steam
+	programs.steam.enable = true;
 
-    home-manager = {
+# Home manager setup
+	home-manager = {
 	extraSpecialArgs = {inherit inputs;usernameGiven = "${userVar}";};
 	users = {
-	    "${userVar}" = import ./home.nix;
+	"${userVar}" = import ./home.nix;
 	};
 	useGlobalPkgs = true;
 	useUserPackages = true;
 	backupFileExtension = "old";
-    };
+	};
 
-    swapDevices = [ {
+# 16 GB swapfile
+	swapDevices = [ {
 	device = "/var/lib/swapfile";
 	size = 16*1024;
-    } ];
+	} ];
 
-    system.stateVersion = "25.05"; 
+# Do not change, need to find out why, though
+	system.stateVersion = "25.05"; 
 }
 

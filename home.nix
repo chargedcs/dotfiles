@@ -1,102 +1,135 @@
+###############################################
+#      /  /       charged                     #
+#   /        /    --------                    #
+#  /          /   Find me through my website: #
+#  /          /   charged1.ca 		      #
+#   /        /    --------                    #
+#      /  /       Please read before you use. #
+###############################################
+
 { config, pkgs, usernameGiven, ... }:
 
 let
-  nixDotsDirectory = "${config.home.homeDirectory}/.nixdots";
+nixDotsDirectory = "${config.home.homeDirectory}/.nixdots"; # define variable for dotfile directory, easy access later
 in
 
 {
-  home.username = "${usernameGiven}";
-  home.homeDirectory = "/home/${config.home.username}";
-  home.stateVersion = "25.05"; # Please read the comment before changing.
-  
-  # The home.packages option allows you to install Nix packages into your
-  # environment.
-      home.packages = with pkgs; [
-      # These packages are needed for language servers on neovim.
-      python3
-	  python311Packages.pip
-	  nodejs
-	  rustc
-	  cargo
-	  gnumake # needed for emacs vterm
-	  libtool # read above
-      ];
+# Defining variables for later use
+    home.username = "${usernameGiven}";
+    home.homeDirectory = "/home/${config.home.username}";
+    home.stateVersion = "25.05"; # I'm pretty sure I'm not supposed to change this, but not sure 
 
-  # Home Manager is pretty good at managing dotfiles. The primary way to manage
-  # plain files is through 'home.file'.
-  home.file = {
-    "${config.home.homeDirectory}/.config/emacs/config.org".source = ./configs/emacs/config.org;
-    "${config.home.homeDirectory}/.config/emacs/init.el".source = ./configs/emacs/init.el;
-    "${config.home.homeDirectory}/.config/nvim/init.lua".source = ./configs/nvim/init.lua;
-    "${config.home.homeDirectory}/.config/nvim/lua".source = ./configs/nvim/lua; 
-    "${config.home.homeDirectory}/Pictures/mwall.jpg".source = ./configs/mwall.jpg; # wallpaper
-    "${config.home.homeDirectory}/.config/hypr/hyprland.conf".source = ./configs/hypr/hyprland.conf;
-  };
 
-  imports = [
-     ./programs/starship.nix
-     (import ./programs/fish.nix { inherit config pkgs nixDotsDirectory; }) # Programs that need access to the dotfiles directory will need this.
-     ./programs/fastfetch.nix
-     ./programs/dunst.nix
-     ./programs/rofi.nix
-     ./programs/alacritty.nix
-     ./programs/waybar.nix
-     ./programs/hyprlock.nix
-     ./programs/hyprpanel.nix
-  ];
+	home.packages = with pkgs; [
+# These packages are needed for language servers on neovim:
+	python3
+	    python311Packages.pip
+	    nodejs
+	    rustc
+	    cargo
 
-  home.sessionVariables = {
-      EDITOR = "nvim";
-      XDG_DATA_HOME = "${config.home.homeDirectory}/.local/share";
-      XDG_CONFIG_HOME = "${config.home.homeDirectory}/.config";
-      XDG_STATE_HOME = "${config.home.homeDirectory}/.local/state";
-      XDG_CACHE_HOME = "${config.home.homeDirectory}/.cache";
-      XCURSOR_THEME = "capitaine-cursors-white";
-      XCURSOR_SIZE = "24";
-      NIX_CONFIG_HOME = "${nixDotsDirectory}";
+# Packages needed for Emacs' vterm
+	    gnumake
+	    libtool
+	];
 
-      # XDG NINJA
-      # Bash
-      HISTFILE = "$XDG_STATE_HOME/bash/history";
-      # Cargo
-      CARGO_HOME = "$XDG_DATA_HOME/cargo";
-      # NPM
-      NPM_CONFIG_INIT_MODULE = "$XDG_CONFIG_HOME/npm/config/npm-init.js";
-      NPM_CONFIG_CACHE = "$XDG_CACHE_HOME/npm";
-      NPM_CONFIG_TMP="$XDG_RUNTIME_DIR/npm";
+# xdg.configFile & mkOutOfStoreSymlink allow me to link files that I haven't converted to Nix. It also allows me to edit my configs and have them live update.
+# FOR THE FUTURE, NOTE TO SELF: Try not to hardcode .config/hypr/hyprland.conf for example. I should just specify hyprland instead and have XDG handle the rest. Not sure how to do that for now.
+# IMPORTANT: The config auto syncs from dotfiles --> config location and NOT the other way around.
+    xdg.configFile = {
+	"${config.home.homeDirectory}/.config/hypr/hyprland.conf" = {
+	    source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/hypr/hyprland.conf";
+	    recursive = true;
+	};
+	"${config.home.homeDirectory}/Pictures/mwall.jpg" = {
+	    source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/mwall.jpg"; # wallpaper
+		recursive = true;
+	};
+	"${config.home.homeDirectory}/.config/nvim/lua" = {
+	    source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/nvim/lua";
+	    recursive = true;
+	};
+	"${config.home.homeDirectory}/.config/nvim/init.lua" = {
+	    source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/nvim/init.lua";
+	    recursive = true;
+	};
+	"${config.home.homeDirectory}/.config/emacs/config.org" = {
+	    source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/emacs/config.org";
+	    recursive = true;
+	};
+	"${config.home.homeDirectory}/.config/emacs/init.el" = {
+	    source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/emacs/init.el";
+	    recursive = true;
+	};
+    };
 
-      HYPRLAND_DEBUG="full_cm_pronto=true";
-  };
+# All config files that are configured in Nix.
+    imports = [
+	./programs/starship.nix
+	    (import ./programs/fish.nix { inherit config pkgs nixDotsDirectory; }) # Programs that need access to the dotfiles directory will need this.
+	    ./programs/fastfetch.nix
+	    ./programs/dunst.nix
+	    ./programs/rofi.nix
+	    ./programs/alacritty.nix
+	    ./programs/waybar.nix
+	    ./programs/hyprlock.nix
+	    ./programs/hyprpanel.nix
+    ];
 
-  gtk = {
-      enable = true;
-      theme = {
-	  package = pkgs.orchis-theme;
-	  name = "Orchis-Purple-Dark";
-      };
-      iconTheme = {
-	  package = pkgs.tela-icon-theme;
-	  name = "Tela-purple-dark";
-      };
-      font.name = "Ubuntu Sans";
-  };
+# Rather than using fish or another shell's config to define environment variables, home manager can handle it.
+    home.sessionVariables = {
+	EDITOR = "nvim";
+	XDG_DATA_HOME = "${config.home.homeDirectory}/.local/share";
+	XDG_CONFIG_HOME = "${config.home.homeDirectory}/.config";
+	XDG_STATE_HOME = "${config.home.homeDirectory}/.local/state";
+	XDG_CACHE_HOME = "${config.home.homeDirectory}/.cache";
+	XCURSOR_THEME = "capitaine-cursors-white";
+	XCURSOR_SIZE = "24";
+	NIX_CONFIG_HOME = "${nixDotsDirectory}";
 
-  # fcitx5 is a method of managing keyboards, an alternative to ibus. Allows me to use openbangla (Bangla) keyboard.
-  i18n.inputMethod = {
-      enable = true;
-      type = "fcitx5";
+# XDG NINJA
+# Bash
+	HISTFILE = "$XDG_STATE_HOME/bash/history";
+# Cargo
+	CARGO_HOME = "$XDG_DATA_HOME/cargo";
+# NPM
+	NPM_CONFIG_INIT_MODULE = "$XDG_CONFIG_HOME/npm/config/npm-init.js";
+	NPM_CONFIG_CACHE = "$XDG_CACHE_HOME/npm";
+	NPM_CONFIG_TMP="$XDG_RUNTIME_DIR/npm";
 
-      fcitx5 = {
-	  addons = with pkgs; [
-	      fcitx5-gtk
-		  qt6Packages.fcitx5-configtool
-		  fcitx5-openbangla-keyboard
-		  fcitx5-m17n
-	  ];
-	  waylandFrontend = true;
-      };
-  };
+	HYPRLAND_DEBUG="full_cm_pronto=true";
+    };
 
-# Let Home Manager install and manage itself.
-  programs.home-manager.enable = true;
+# GTK theme, cursor and font set all from Nix :)
+    gtk = {
+	enable = true;
+	theme = {
+	    package = pkgs.orchis-theme;
+	    name = "Orchis-Purple-Dark";
+	};
+	iconTheme = {
+	    package = pkgs.tela-icon-theme;
+	    name = "Tela-purple-dark";
+	};
+	font.name = "Ubuntu Sans";
+    };
+
+# fcitx5 is a method of managing keyboards, an alternative to ibus. Allows me to use openbangla (Bangla) keyboard.
+    i18n.inputMethod = {
+	enable = true;
+	type = "fcitx5";
+
+	fcitx5 = {
+	    addons = with pkgs; [
+		fcitx5-gtk
+		    qt6Packages.fcitx5-configtool
+		    fcitx5-openbangla-keyboard
+		    fcitx5-m17n
+	    ];
+	    waylandFrontend = true; # use wayland
+	};
+    };
+
+# Let Home Manager install and manage itself
+    programs.home-manager.enable = true;
 }
