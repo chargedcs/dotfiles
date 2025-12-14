@@ -112,7 +112,7 @@ in
 	ifuse 
 	    libimobiledevice 
 	    simple-mtpfs
-	    jmtpfsOR 
+	    jmtpfs 
 
 # Required for home manager, since these programs are not configured in Nix:
 	    emacs-pgtk # wayland version of emacs
