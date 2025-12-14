@@ -7,7 +7,7 @@
 #      /  /       Please read before you use. #
 # ------------------------------------------- #
 # This configuration is originally based off  #
-# Vimjoyer on YouTube. 			      #
+# Vimjoyer on YouTube. 	                      #
 ###############################################
 
 {
