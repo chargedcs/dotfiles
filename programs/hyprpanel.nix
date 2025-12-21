@@ -2,7 +2,7 @@
 
 {
     programs.hyprpanel = {
-	enable = true;
+	enable = false;
 	settings = {
 	    bar.customModules = {
 		storage.paths = [ "/" ];

@@ -1,112 +1,112 @@
 { config, pkgs, nixDotsDirectory, ... }:
 
 {
-    programs.waybar = {
-	enable = true;
-	settings = {
+  programs.waybar = {
+	  enable = true;
+	  settings = {
 	    mainBar = {
-		height = 32;
-		spacing = 4;
+		    height = 36;
+		    spacing = 4;
 
-		modules-left = [
-		    "sway/workspaces"
-			"custom/divider"
-			"sway/window"
-		];
+		    modules-left = [
+		      "hyprland/workspaces"
+			    "custom/divider"
+			    "hyprland/window"
+		    ];
 
-		modules-center = [ ];
+		    modules-center = [ ];
 
-		modules-right = [
-		    "tray"
-			"custom/divider"
-			"cpu"
-			"custom/divider"
-			"memory"
-			"custom/divider"
-			"pulseaudio"
-			"custom/divider"
-			"clock"
-		];
+		    modules-right = [
+		      "tray"
+			    "custom/divider"
+			    "cpu"
+			    "custom/divider"
+			    "memory"
+			    "custom/divider"
+			    "pulseaudio"
+			    "custom/divider"
+			    "clock"
+		    ];
 
-		"sway/workspaces" = {
-		    disable-scroll = true;
-		    all-outputs = true;
-		    warp-on-scroll = false;
-		    format = "{icon}";
-		    format-icons = {
-			"1" = "";
-			"2" = "";
-			"3" = "";
-			"4" = "";
-			"5" = "";
+		    # "hyprland/workspaces" = {
+		    #     disable-scroll = true;
+		    #     all-outputs = true;
+		    #     warp-on-scroll = false;
+		    #     format = "{icon}";
+		    #     format-icons = {
+		    # 	"1" = "";
+		    # 	"2" = "";
+		    # 	"3" = "";
+		    # 	"4" = "";
+		    # 	"5" = "";
+		    #     };
+		    # };
+
+		    idle_inhibitor = {
+		      format = "{icon}";
+		      format-icons = {
+			      activated = "";
+			      deactivated = "";
+		      };
 		    };
-		};
 
-		idle_inhibitor = {
-		    format = "{icon}";
-		    format-icons = {
-			activated = "";
-			deactivated = "";
+		    tray = {
+		      spacing = 10;
 		    };
-		};
 
-		tray = {
-		    spacing = 10;
-		};
-
-		clock = {
-		    tooltip-format = "<big>{:%A, %B %d}</big>\n<tt><small>{calendar}</small></tt>";
-		    format = "{:%d/%m/%y - %H:%M}";
-		};
-
-		cpu = {
-		    format = "CPU {usage}%";
-		    tooltip = false;
-		};
-
-		memory = {
-		    format = "Mem {used}G/{total}G";
-		};
-
-		pulseaudio = {
-		    format = "Vol {volume}%";
-		    on-click = "pavucontrol";
-		};
-
-		"custom/divider" = {
-		    format = "|";
-		};
-
-		"custom/invisdivider" = {
-		    format = " ";
-		};
-
-		"sway/window" = {
-		    format = "{title}";
-		    max-length = 50;
-		    rewrite = {
-			"(.*) — Zen Browser" = "Zen";
-			"Zen Browser" = "Zen";
-			"(.*) Emacs" = "Doom";
-			"(.*) ~" = "Alacritty";
-			"~" = "Alacritty";
+		    clock = {
+		      tooltip-format = "<big>{:%A, %B %d}</big>\n<tt><small>{calendar}</small></tt>";
+		      format = "{:%d/%m/%y - %H:%M}";
 		    };
-		};
+
+		    cpu = {
+		      format = "CPU {usage}%";
+		      tooltip = false;
+		    };
+
+		    memory = {
+		      format = "{used}/{total}";
+		    };
+
+		    pulseaudio = {
+		      format = "{volume}%";
+		      on-click = "pavucontrol";
+		    };
+
+		    "custom/divider" = {
+		      format = "|";
+		    };
+
+		    "custom/invisdivider" = {
+		      format = " ";
+		    };
+
+		    "hyprland/window" = {
+		      format = "{title}";
+		      max-length = 50;
+		      rewrite = {
+			      "(.*) — Zen Browser" = "Zen";
+			      "Zen Browser" = "Zen";
+			      "(.*) Emacs" = "Doom";
+			      "(.*) ~" = "Alacritty";
+			      "~" = "Alacritty";
+		      };
+		    };
 	    };
-	};
-	style = ''
+	  };
+	  style = ''
 		    * {
 	    border: none;
 		    border-radius: 0;
 		    min-height: 0;
-		    font-family: JetBrains Mono Nerd Font;
-		    font-size: 13px;
+		    font-family: Ubuntu Nerd Font Propo Light;
+		    font-size: 14px;
 		    font-weight: bold;
-			}
+			  }
 
 		    window#waybar {
-			background-color: #0d0d0d;
-	    color: #c5c8c6;
+			background-color: #12121c;
+	    color: #a2abe6;
 		   transition-property: background-color;
 		   transition-duration: 0.5s;
 		    }
@@ -117,28 +117,32 @@
 
 	    #workspaces {
 		background-color: transparent;
+       color: #a2abe6;
 	    }
 
-	    #workspaces button {
-	    all: initial;
-		 /* Remove GTK theme values (waybar #1351) */
-		 min-width: 0;
-		 /* Fix weird spacing in materia (waybar #450) */
-		 box-shadow: inset 0 -3px transparent;
-		 /* Use box-shadow instead of border so the text isn't offset */
-	    padding: 2px 8px;
-	    margin: 4px 3px;
-		    border-radius: 0px;
-	    }
+      #workspaces button {
+    all: initial;
+    min-width: 0;
+    box-shadow: inset 0 -3px transparent;
+    padding: 2px 4px;
+    margin: 4px 3px;
+    border-radius: 0px;
+    color: #a2abe6; 
+    }
 
 	    #workspaces button:hover {
 		box-shadow: inherit;
 		text-shadow: inherit;
-	    }
+      }
 
 	    #workspaces button.urgent {
 		background-color: #f38ba8;
 	    }
+
+      #workspaces button.active {
+    color: #c4caf5;
+}
+
 
 	    #tray {
 		border-radius: 4px;
@@ -157,17 +161,7 @@
 		   /* font-weight: bold; */
 	    }
 
-	    tooltip {
-		border-radius: 8px;
-	    padding: 15px;
-		     background-color: #131822;
-	    }
-
-	    tooltip label {
-	    padding: 5px;
-		     background-color: #131822;
-	    }
 '';
-};
+  };
 }
 

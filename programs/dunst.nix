@@ -2,7 +2,7 @@
 
 {
     services.dunst = {
-	enable = false;
+	enable = true;
 	settings = {
 	    global = {
 		monitor = 0;
@@ -15,7 +15,7 @@
 		notification_limit = 0;
 		transparency = 5;
 		separator_height = 2;
-		padding = 6;
+		padding = 2;
 		horizontal_padding = 6;
 		text_icon_padding = 0;
 		frame_width = 3;
@@ -45,23 +45,23 @@
 	    };
 
 	    urgency_low = {
-		frame_color = "#ffffff";
-		foreground = "#ffffff";
-		background = "#3c3836";
+		frame_color = "#c4caf5";
+		foreground = "#c4caf5";
+		background = "#12121c";
 		timeout = 4;
 	    };
 
 	    urgency_normal = {
-		frame_color = "#c678dd";
-		foreground = "#ffffff";
-		background = "#3c3836";
+		frame_color = "#a2abe6";
+		foreground = "#a2abe6";
+		background = "12121c";
 		timeout = 6;
 	    };
 
 	    urgency_critical = {
-		frame_color = "#B7472A";
-		foreground = "#B7472A";
-		background = "#3c3836";
+		frame_color = "#7a81ad";
+		foreground = "#7a81ad";
+		background = "#12121c";
 		timeout = 8;
 	    };
 	};
