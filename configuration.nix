@@ -79,14 +79,19 @@ in
 
     services.hardware.openrgb.enable = true; # RGB software, I use this for my CPU cooler fans' RGB
 	services.auto-cpufreq.enable = true; # software to automatically optimise CPU performance
+	hardware.openrazer.enable = true; # Service to manage Razer hardware
 
 
-	programs.gamemode.enable = true; # game optimization software for steam
+    programs.gamemode.enable = true; # game optimization software for steam
 	programs.hyprland.enable = true; # required by home manager, as it is not configured in Nix 
 
 	users.users.${userVar} = {
 	    isNormalUser = true;
-	    extraGroups = [ "wheel" "networkmanager" "input" "libvirtd"]; # user groups 
+	    extraGroups = [ "wheel" "networkmanager" "input" "libvirtd" "openrazer"]; # user groups
+	    # - wheel: sudo permissions
+	    # - networkmanager: internet access
+	    # - libvirtd: virt manager
+	    # - openrazer: Razer support
 		packages = with pkgs; [ # unused part, but kept anyway for future use
 		tree
 		];
@@ -95,7 +100,19 @@ in
     programs.fish.enable = true; # Fish is also enabled in home manager, but is listed here as the line below requires it.
 	users.defaultUserShell = pkgs.fish;
 
+# Browsers, I mainly use Firefox, however Brave is there as a Chromium based fallback.
     programs.firefox.enable = true;
+
+# Functionality with packages to make my keyboard software work:
+    services.udev = {
+	packages = with pkgs; [
+	    qmk
+		qmk-udev-rules 
+		qmk_hid
+		via
+		vial
+	];
+    };
 
 # virt-manager and required services with it
     programs.virt-manager.enable = true;
@@ -135,6 +152,10 @@ in
 	    gcc # initially needed by nvim, but I'd assume this is useful for other compilation
 	    cmake # initally needed by emacs, but I'd assume this is useful for other compilation
 
+# Razer:
+	    openrazer-daemon # backend daemon
+	    polychromatic # frontend application
+
 # Misc Packages:
 	    wget # downloads files from specified URLs
 	    git # version control software
@@ -157,6 +178,7 @@ in
 	    telegram-desktop
 	    kdePackages.ark # KDE's archive tool 
 	    easytag # MP3 info editor
+	    brave # Chromium based fallback browser
 	    ];
 
 # Steam required
