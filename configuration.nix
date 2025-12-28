@@ -156,33 +156,47 @@ in
 	    openrazer-daemon # backend daemon
 	    polychromatic # frontend application
 
+# FOSS clients for proprietary software
+	    telegram-desktop # application is open source, it connects to Telegram however, which is proprietary
+	    prismlauncher # the launcher itself is free software, but it manages Minecraft, which isnt
+
+# Media
+	    sxiv # photo viewer
+	    mpv # video player
+
+# Themes
+	    sddm-astronaut # needed by SDDM conf
+	    capitaine-cursors # cursor theme
+
+# File Management
+	    pcmanfm # minimal file manager that isn't affiliated with any desktop environment
+	    easytag # MP3 info editor
+	    lsd # fancy ls replacement with colours and stuff
+	    kdePackages.ark # KDE's archive tool 
+
 # Misc Packages:
 	    wget # downloads files from specified URLs
 	    git # version control software
 	    swaybg # background setting tool for wayland
-	    pcmanfm # minimal file manager that isn't affiliated with any desktop environment
-	    btop # fancy htop replacement
-	    lsd # fancy ls replacement with colours and stuff
-	    capitaine-cursors # cursor theme
+	    htop # fancy htop replacement
 	    gamescope # used with steam for custom resolutions
 	    xorg.xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
 	    networkmanagerapplet # tray icon for wifi, etc.
 	    cpu-x # system info via GUI, but mainly used by me for CPU temp
-	    sddm-astronaut # needed by SDDM conf
 	    xdg-ninja # CLI tool used to help me see how XDG compliant my configs are
 	    pavucontrol # GUI pulseaudio volume control
 	    obs-studio # screen recording software
-	    sxiv # photo viewer
-	    mpv # video player
 	    wdisplays # GUI display software for wayland
-	    telegram-desktop
-	    kdePackages.ark # KDE's archive tool 
-	    easytag # MP3 info editor
 	    brave # Chromium based fallback browser
+	    efibootmgr # EFI boot manager
 	    ];
 
-# Steam required
-    hardware.graphics.enable32Bit = true;
+# Graphics settings
+    hardware.graphics = {
+	enable = true; # graphics acceleration
+	enable32Bit = true; # needed for Steam
+    };
+
 
 # All fonts
     fonts.packages = with pkgs; [ 
@@ -197,7 +211,7 @@ in
 # Allow proprietary software :(
 	nixpkgs.config.allowUnfree = true;
 
-# Steam
+# Steam (NONFREE)
 	programs.steam.enable = true;
 
 # Home manager setup
