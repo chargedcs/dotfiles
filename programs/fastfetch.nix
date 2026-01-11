@@ -5,8 +5,8 @@
 	enable = true;
 	settings = {
 	    logo = {
-		type = "small";
-		source = "nixos";
+		# type = "";
+		source = "none";
 		color = {
 		    "1" = "#bd93f9";
 		    "2" = "#bd93f9";

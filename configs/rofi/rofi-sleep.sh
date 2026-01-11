@@ -31,7 +31,7 @@ then
 		reboot
 			;;
 		$suspend)
-		suspend
+		systemctl suspend
 			;;
 		$logout)
 		hyprctl dispatch exit

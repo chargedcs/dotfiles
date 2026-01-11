@@ -4,7 +4,7 @@ WIP, lots coming here.
 > [!IMPORTANT]
 > - This config references `/etc/nixos/hardware-configuration.nix`
 > - You can change hostname and username. Username is mentioned once in `configuration.nix`, and the hostname is mentioned twice: once in `configuration.nix` and another in `flake.nix`.
-> - This repo MUST be cloned somewhere in the home directory.
+> - The config is hardcoded so this repo be cloned somewhere in the home directory.
 
 ## Notes:
 * `programs/` contains all programs configured in Nix.

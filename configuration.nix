@@ -81,6 +81,8 @@ in
 	services.auto-cpufreq.enable = true; # software to automatically optimise CPU performance
 	hardware.openrazer.enable = true; # Service to manage Razer hardware
 
+    hardware.bluetooth.enable = true; # Bluetooth
+    services.blueman.enable = true; # Blueman is a piece of software to manage Bluetooth devices
 
     programs.gamemode.enable = true; # game optimization software for steam
 	programs.hyprland.enable = true; # required by home manager, as it is not configured in Nix 
