@@ -343,9 +343,11 @@ Just some defaults I'm not touching at the moment.
      full_cm_proto=true
   }
 
+  # DEPRECATED | I removed this myself on 29/01/2026.
+  
   # Ignore maximize requests from apps. You'll probably like this.
-  windowrulev2 = suppressevent maximize, class:.*
+  # windowrulev2 = suppressevent maximize, class:.*
 
   # Fix some dragging issues with XWayland
-  windowrulev2 = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0
+  # windowrulev2 = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0
 #+end_src

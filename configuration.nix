@@ -81,8 +81,18 @@ in
 	services.auto-cpufreq.enable = true; # software to automatically optimise CPU performance
 	hardware.openrazer.enable = true; # Service to manage Razer hardware
 
-    hardware.bluetooth.enable = true; # Bluetooth
-    services.blueman.enable = true; # Blueman is a piece of software to manage Bluetooth devices
+	hardware.bluetooth.enable = true; # Bluetooth
+	services.blueman.enable = true; # Blueman is a piece of software to manage Bluetooth devices
+
+# SYNCTHING
+	services.syncthing = {
+	    enable = true;
+	    user = "${userVar}";
+	    dataDir = "/home/${userVar}/Pictures/sy";
+	    configDir = "/home/${userVar}/.config/syncthing";
+	    openDefaultPorts = true;
+	};
+
 
     programs.gamemode.enable = true; # game optimization software for steam
 	programs.hyprland.enable = true; # required by home manager, as it is not configured in Nix 
@@ -90,10 +100,10 @@ in
 	users.users.${userVar} = {
 	    isNormalUser = true;
 	    extraGroups = [ "wheel" "networkmanager" "input" "libvirtd" "openrazer"]; # user groups
-	    # - wheel: sudo permissions
-	    # - networkmanager: internet access
-	    # - libvirtd: virt manager
-	    # - openrazer: Razer support
+# - wheel: sudo permissions
+# - networkmanager: internet access
+# - libvirtd: virt manager
+# - openrazer: Razer support
 		packages = with pkgs; [ # unused part, but kept anyway for future use
 		tree
 		];
@@ -104,9 +114,14 @@ in
 
 # Browsers, I mainly use Firefox, however Brave is there as a Chromium based fallback.
     programs.firefox.enable = true;
+# KDE Connect to integrate with my phone.
+    programs.kdeconnect.enable = true;
+
+# Done for Universal Android Debloater GUI
+    programs.nix-ld.enable = true;
 
 # Functionality with packages to make my keyboard software work:
-    services.udev = {
+	services.udev = {
 	packages = with pkgs; [
 	    qmk
 		qmk-udev-rules 
@@ -176,6 +191,10 @@ in
 	    lsd # fancy ls replacement with colours and stuff
 	    kdePackages.ark # KDE's archive tool 
 
+# Android USB tethering tools
+	    android-tools
+	    scrcpy # Android screen mirroring software
+
 # Misc Packages:
 	    wget # downloads files from specified URLs
 	    git # version control software
@@ -191,6 +210,7 @@ in
 	    wdisplays # GUI display software for wayland
 	    brave # Chromium based fallback browser
 	    efibootmgr # EFI boot manager
+	    luanti # FOSS Minecraft alternative
 	    ];
 
 # Graphics settings
