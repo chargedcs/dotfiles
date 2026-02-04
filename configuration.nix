@@ -211,6 +211,7 @@ in
 	    brave # Chromium based fallback browser
 	    efibootmgr # EFI boot manager
 	    luanti # FOSS Minecraft alternative
+	    element-desktop # FOSS Discord alternative
 	    ];
 
 # Graphics settings

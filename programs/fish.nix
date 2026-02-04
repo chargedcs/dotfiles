@@ -26,7 +26,7 @@
       dls = "d ls-tree --full-tree -r --name-only HEAD";
       da  = "d add -u";
       dc  = "d commit -m";
-      dp  = "d push origin master;";
+      dp  = "d push;";
       ds  = "d status";
       drm = "d restore --staged";
 
