@@ -7,7 +7,8 @@
 #      /  /       Please read before you use. #
 ###############################################
 
-{ config, pkgs, usernameGiven, ... }:
+# "inputs" taking in the Nixvim input from flake.nix
+{ config, pkgs, usernameGiven, inputs, ... }:
 
 let
 nixDotsDirectory = "${config.home.homeDirectory}/.nixdots"; # define variable for dotfile directory, easy access later
@@ -27,6 +28,7 @@ in
 	    nodejs
 	    rustc
 	    cargo
+	    ripgrep
 
 # Packages needed for Emacs' vterm
 	    gnumake
@@ -45,14 +47,6 @@ in
 	    source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/mwall.jpg"; # wallpaper
 		recursive = true;
 	};
-	"${config.home.homeDirectory}/.config/nvim/lua" = {
-	    source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/nvim/lua";
-	    recursive = true;
-	};
-	"${config.home.homeDirectory}/.config/nvim/init.lua" = {
-	    source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/nvim/init.lua";
-	    recursive = true;
-	};
 	"${config.home.homeDirectory}/.config/emacs/config.org" = {
 	    source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/emacs/config.org";
 	    recursive = true;
@@ -63,17 +57,20 @@ in
 	};
     };
 
-# All config files that are configured in Nix.
+    # All config files that are configured in Nix.
+    # NOTE TO SELF: these relative links only work when Nix knows all these files have been added to the repo. Until a new file has been git added to the repo, it won't be recognized.
     imports = [
-	./programs/starship.nix
-	    (import ./programs/fish.nix { inherit config pkgs nixDotsDirectory; }) # Programs that need access to the dotfiles directory will need this.
-	    ./programs/fastfetch.nix
-	    ./programs/dunst.nix
-	    ./programs/rofi.nix
-	    ./programs/alacritty.nix
-	    ./programs/waybar.nix
-	    ./programs/hyprlock.nix
-	    ./programs/hyprpanel.nix
+      ./programs/starship.nix
+      (import ./programs/fish.nix { inherit config pkgs nixDotsDirectory; }) # Programs that need access to the dotfiles directory will need this.
+      ./programs/fastfetch.nix
+      ./programs/dunst.nix
+      ./programs/rofi.nix
+      ./programs/alacritty.nix
+      ./programs/waybar.nix
+      ./programs/hyprlock.nix
+      ./programs/hyprpanel.nix
+      inputs.nixvim.homeModules.nixvim
+      ./programs/nixvim.nix
     ];
 
 # Rather than using fish or another shell's config to define environment variables, home manager can handle it.

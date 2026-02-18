@@ -150,7 +150,6 @@ in
 
 # Required for home manager, since these programs are not configured in Nix:
 	    emacs-pgtk # wayland version of emacs
-	    neovim  
 
 # Packages to get Jekyll: a markdown to HTML site maker working:
 	    ruby
@@ -195,13 +194,22 @@ in
 	    android-tools
 	    scrcpy # Android screen mirroring software
 
+# Open source conversation
+	    element-desktop # FOSS Discord alternative
+	    gajim # XMPP clients
+
+# Free & source games!
+	    luanti # FOS Minecraft alternative
+	    superTux # FOS Super Mario Bros alternative
+	    superTuxKart # FOS Mario Kart alternative
+
 # Misc Packages:
 	    wget # downloads files from specified URLs
 	    git # version control software
 	    swaybg # background setting tool for wayland
 	    htop # fancy htop replacement
 	    gamescope # used with steam for custom resolutions
-	    xorg.xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
+	    xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
 	    networkmanagerapplet # tray icon for wifi, etc.
 	    cpu-x # system info via GUI, but mainly used by me for CPU temp
 	    xdg-ninja # CLI tool used to help me see how XDG compliant my configs are
@@ -210,8 +218,6 @@ in
 	    wdisplays # GUI display software for wayland
 	    brave # Chromium based fallback browser
 	    efibootmgr # EFI boot manager
-	    luanti # FOSS Minecraft alternative
-	    element-desktop # FOSS Discord alternative
 	    ];
 
 # Graphics settings

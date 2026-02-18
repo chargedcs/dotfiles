@@ -34,6 +34,7 @@
       se  = "sudoedit";
       sen = "nvim ${nixDotsDirectory}/configuration.nix";
       seh = "nvim ${nixDotsDirectory}/home.nix";
+      sev = "nvim ${nixDotsDirectory}/programs/nixvim.nix";
       nrs = "sudo nixos-rebuild switch --flake ${nixDotsDirectory}#$(hostname) --impure";
       nrb = "sudo nixos-rebuild boot --flake ${nixDotsDirectory}#$(hostname) --impure";
       cn = "cd ${nixDotsDirectory}";

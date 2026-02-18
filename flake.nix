@@ -14,12 +14,17 @@
   description = "NixOS config flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; # using the unstable branch as it was recommended by a guide I saw, not sure if I am to change this later
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; # using unstable as guided originally, may change this in the future for more stability 
 
     # Setup home manager
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Nixvim
+    nixvim = {
+      url = "github:nix-community/nixvim";
     };
   };
 
