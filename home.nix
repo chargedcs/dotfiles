@@ -70,7 +70,7 @@ in
       ./programs/hyprlock.nix
       ./programs/hyprpanel.nix
       inputs.nixvim.homeModules.nixvim
-      ./programs/nixvim.nix
+      ./programs/nixvim/default.nix
     ];
 
 # Rather than using fish or another shell's config to define environment variables, home manager can handle it.

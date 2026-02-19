@@ -1,14 +1,17 @@
 # lib coming from Nixvim docs
 { config, pkgs, nixDotsDirectory, lib, ... }:
-
+ 
 # TODO
-# - snacks.nvim dashboard
 # - fix noice moving modeline to the bottom
 # - organise
 
 {
     programs.nixvim = {
         enable = true;
+
+        imports = [
+            ./plugins/keymaps.nix
+        ];
 
         # Quality of life
         viAlias = true; # symlinks vi binary to nvim
@@ -38,39 +41,6 @@
 
         # KEYBINDS
         globals.mapleader = " ";
-
-        keymaps = [
-            {
-                mode = "n";
-                key = "<leader>.";
-                action = "<cmd>Dired<CR>"; # dired
-            }
-            {
-                mode = "n";
-                key = "<leader>nc";
-                action = "<cmd>Dired $HOME/.nixdots/programs/<CR>"; # open dired in config
-            }
-            {
-                mode = "n";
-                key = "<leader>bi";
-                action = "<cmd>Telescope buffers<CR>"; # replicate Emacs ibuffer
-            }
-            {
-                mode = "n";
-                key = "<leader>nt";
-                action = "<cmd>Neotree<CR>";
-            }
-            {
-                mode = "n";
-                key = "<leader>sr";
-                action = "<cmd>vsplit<CR>"; # split right
-            }
-            {
-                mode = "n";
-                key = "<leader>sb";
-                action = "<cmd>split<CR>"; # split below
-            }
-        ];
 
         # THEME, PLUGINS
         colorschemes.dracula-nvim.enable = true;
@@ -240,6 +210,24 @@
                 enable = true;
 
                 settings = {
+                    routes = [
+                        {
+                            # filtering which messages are sent to the bottom right of my screen
+                            filter = {
+                                event = "msg_show";
+                                # small unimportant messages
+                                any = [
+                                    { find = "%d+L, %d+B"; }
+                                    { find = "; after #%d+"; }
+                                    { find = "; before #%d+"; }
+                                ];
+                            };
+                            view = "mini";
+                        }
+                    ];
+
+                    notify.enabled = false;
+
                     presets = { 
                         # makes search normal
                         bottom_search = true;
@@ -250,13 +238,52 @@
                     };
                 };
             };
+
+            # tabs
+            bufferline = {
+                enable = true;
+
+                settings.options.always_show_bufferline = false;
+            };
+
+            # extras in one plugin
+            snacks = {
+                enable = true;
+
+                settings = {
+                    # smooth scroll
+                    scroll.enabled = true;
+                    # visually showing indent lines
+                    indent.enabled = true;
+                    notifier.enabled = true;
+
+                    # dashboard
+                    dashboard = {
+                        sections = [
+                            {
+                                header = ''
+                                ███╗   ██╗ ███████╗ ██████╗  ██╗   ██╗ ██╗ ███╗   ███╗
+                                ████╗  ██║ ██╔════╝██╔═══██╗ ██║   ██║ ██║ ████╗ ████║
+                                ██╔██╗ ██║ █████╗  ██║   ██║ ██║   ██║ ██║ ██╔████╔██║
+                                ██║╚██╗██║ ██╔══╝  ██║   ██║ ╚██╗ ██╔╝ ██║ ██║╚██╔╝██║
+                                ██║ ╚████║ ███████╗╚██████╔╝  ╚████╔╝  ██║ ██║ ╚═╝ ██║
+                                ╚═╝  ╚═══╝ ╚══════╝ ╚═════╝    ╚═══╝   ╚═╝ ╚═╝     ╚═╝
+                                '';
+                            }
+                            {
+                                section = "keys";
+                            }
+                        ];
+                    };
+                };
+            };
+
+            # dependencies for packages I can't remember
+            web-devicons.enable = true;
         }; 
 
         # DASHBOARD, can't find a way to configure in Nix yet.
         extraPlugins = [
-            # DASHBOARD
-            pkgs.vimPlugins.dashboard-nvim
-
             # DIRED
             (pkgs.vimUtils.buildVimPlugin {
                 name = "dired";
@@ -275,28 +302,6 @@
 
         # CONFIG FOR DASHBOARD, DIRED
         extraConfigLua = ''
-            require('dashboard').setup {
-                -- config
-                theme = 'hyper',
-                config = {
-                    header = {
-                        ' ███╗   ██╗ ███████╗ ██████╗  ██╗   ██╗ ██╗ ███╗   ███╗',
-                        ' ████╗  ██║ ██╔════╝██╔═══██╗ ██║   ██║ ██║ ████╗ ████║',
-                        ' ██╔██╗ ██║ █████╗  ██║   ██║ ██║   ██║ ██║ ██╔████╔██║',
-                        ' ██║╚██╗██║ ██╔══╝  ██║   ██║ ╚██╗ ██╔╝ ██║ ██║╚██╔╝██║',
-                        ' ██║ ╚████║ ███████╗╚██████╔╝  ╚████╔╝  ██║ ██║ ╚═╝ ██║',
-                        ' ╚═╝  ╚═══╝ ╚══════╝ ╚═════╝    ╚═══╝   ╚═╝ ╚═╝     ╚═╝',
-                    },
-                    packages = { enable = true }, -- show how many plugins neovim loaded
-                    -- limit how many projects list, action when you press key or enter it will run this action.
-                    -- action can be a function type, e.g.
-                    -- action = func(path) vim.cmd('Telescope find_files cwd=' .. path) end
-                    project = { enable = true, limit = 8, label = "", action = 'Telescope find_files cwd=' },
-                    mru = { enable = true, limit = 10, label = "", cwd_only = false },
-                    footer = {}, -- footer
-                },
-            }
-
             require("dired").setup {
                 path_separator = "/",
                 show_banner = true,
