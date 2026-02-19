@@ -31,4 +31,7 @@
             action = "<cmd>split<CR>"; # split below
         }
     ];
+
+    # leader
+    globals.mapleader = " ";
 }
