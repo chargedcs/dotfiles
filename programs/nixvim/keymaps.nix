@@ -30,6 +30,11 @@
             key = "<leader>sb";
             action = "<cmd>split<CR>"; # split below
         }
+        {
+            mode = "n";
+            key = "<leader>ot";
+            action = "<cmd>botright new | resize 10 | terminal<CR>', opts"; # open a vs-code like terminal below current buffer
+        }
     ];
 
     # leader

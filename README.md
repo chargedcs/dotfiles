@@ -7,12 +7,11 @@ WIP, lots coming here.
 > - The config is hardcoded so this repo be cloned somewhere in the home directory.
 
 ## Notes:
-* `programs/` contains all programs configured in Nix.
+* `programs/` contains all programs configured in Nix. This also includes `progams/nixvim/`: my Nixvim (Neovim) configuration.
 * `configs/` contains all regular dotfiles managed by Nix.
 * I'm unsure as to how my swap config will work on other systems, I'd recommend you cut that part out or change it.
 * Wallpaper from https://github.com/dharmx/walls/tree/main.
 
 ## Configs not in Nix
-- Neovim
 - Emacs
 - Hyprland
