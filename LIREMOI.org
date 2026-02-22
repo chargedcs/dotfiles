@@ -22,7 +22,7 @@ English version [[./README.org][here]].
 * LIRE MOI: Une Note
 J'utilise NixOS maintenant, et j'utilise << flakes >> et << home manager >> pour gérer mes dotfiles. Pour l'instant, j'ai déplacé seulement les programmes que j'utilise. Si tu ne trouves pas certaines configurations ici, c'est pour ça.
 
-Toutes mes configurations Nix sont ajoutées à la nouvelle branche [[https://gitlab.com/charged1/dotfiles/-/tree/nix][nix]].
+Toutes mes configurations Nix sont ajoutées à la nouvelle branche [[https://codeberg.org/charged/Dotfiles/src/branch/nix][nix]].
 
 * C'est quoi les << dotfiles >>?
 Les << Dotfiles >> sont des fichiers ou des dossiers de configuration. Ils restent dans le répertoire `/home/` de votre système GNU/Linux. Ces fichiers ou dossiers commencent normalement par un point. C'est une bonne façon de sauvegarder vos configurations si votre système recontre un problème ou si vous devez le réinstaller.

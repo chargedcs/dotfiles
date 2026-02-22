@@ -20,7 +20,7 @@ Version française [[./LIREMOI.org][ici]].
 * READ ME: Note
 I've switched to NixOS, and am using flakes as well as home manager to manage my dotfiles. For now, I've only migrated software that I use. If you cannot find any configs here, this may be why.
 
-All my Nix configurations has been added to the new [[https://gitlab.com/charged1/dotfiles/-/tree/nix][nix]] branch.
+All my Nix configurations has been added to the new [[https://codeberg.org/charged/Dotfiles/src/branch/nix][nix]] branch.
 
 * What are dotfiles?
 Dotfiles are configuration files or folders stored on the home directory of your GNU/Linux  system. The files or/and folders usually start with a period. It's a great way to backup configs incase something happens to your system, or you just need to reinstall.
