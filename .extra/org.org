@@ -1,14 +1,11 @@
 #+title: Org
 #+description: Learning how to use Emacs org mode!
 #+author: Charged
-#+LATEX_HEADER: \usepackage[a4paper, total={7in, 10in}]{geometry}
 
 * Table of Contents :toc:
 - [[#things-to-know][Things to know]]
 - [[#folding-unfolding][Folding, unfolding]]
 - [[#projects][Projects]]
-  - [[#this][this]]
-  - [[#proj-this][PROJ this]]
 - [[#checkboxes-02-0][Checkboxes]]
 - [[#tables][Tables]]
   - [[#create][Create]]
@@ -25,13 +22,10 @@
 + z-R to stop folding everything
 
 * Projects
-** TODO this
 SCHEDULED: <2022-08-03 Wed>
 + SPC-m-t-t to mark as todo.
 + SPC-m-d-s opens org schedule. Click on the date on the calandar.
 + If you go to the line where it says TODO and hit enter, it'll say done!
-
-** PROJ this
 
 * Checkboxes [0/2] [0%]
 + [ ] eggs: use C-c C-c to check it off.
