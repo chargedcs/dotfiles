@@ -14,6 +14,7 @@
                 lua_ls.enable = true;
                 pyright.enable = true;
                 jsonls.enable = true;
+                nixd.enable = true;
             };
         };
 

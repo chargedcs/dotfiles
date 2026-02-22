@@ -25,4 +25,20 @@
         trail = "·";
         nbsp = "␣";
     };
+
+    # netrw settings
+    globals = {
+        netrw_banner       = 0;
+        netrw_liststyle    = 3;
+        netrw_altv         = 1;
+        netrw_browse_split = 4; # opens file in last buffer, then closes it 
+    };
+
+    autoCmd = [
+        {
+            event = "FileType";
+            pattern = "netrw";
+            command = "nnoremap <buffer> <Esc> :bdelete<CR>";
+        }
+    ];
 }

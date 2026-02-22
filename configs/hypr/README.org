@@ -65,7 +65,7 @@ Exec-once to not rerun it on refresh
   exec-once = waybar &
   exec-once = swaybg -i /home/sougato/Pictures/mwall.jpg &
   exec-once = nm-applet &
-  exec-once = emacs --daemon &
+  # exec-once = emacs --daemon &
   exec-once = openrgb --profile "Duncan" &
   exec-once = fcitx5 # KEYBOARD MANAGER WITH OPENBANGLA SUPPORT 
   exec-once = blueman-applet # Bluetooth, Blueman must be installed for this to work
@@ -288,7 +288,8 @@ bind = $mainMod SHIFT, V, exec, firefox -P School
   bind = $mainMod, mouse_down, workspace, e+1
   bind = $mainMod, mouse_up, workspace, e-1
 
-  bind = $mainMod, E, exec, emacsclient --create-frame
+  # bind = $mainMod, E, exec, emacsclient --create-frame
+  bind = $mainMod, E, exec, neovide
 
   # Move/resize windows with mainMod + LMB/RMB and dragging
   bindm = $mainMod, mouse:272, movewindow
