@@ -9,7 +9,7 @@ This branch will become the main one soon.
 
 ## Hardcoded Areas
 * The config is hardcoded so this repo be cloned somewhere in the home directory.
-* The username is defined once in `flake.nix`, however it is setup in a way that only one user can have a configuration. I don't use multi-user setups as of yet, so this works for me. 
+* The username is defined once in `flake.nix`, however it is set up in a way that only one user can have a configuration. I don't use multi-user setups as of yet, so this works for me. 
 
 ## Common & Hosts
 This config is setup with 2 types of config files:
