@@ -8,7 +8,7 @@
 ###############################################
 
 # "inputs" taking in the Nixvim input from flake.nix
-{ config, pkgs, usernameGiven, inputs, ... }:
+{ config, pkgs, username, hostname, inputs, ... }:
 
 let
     nixDotsDirectory = "${config.home.homeDirectory}/.nixdots"; # define variable for dotfile directory, easy access later
@@ -16,8 +16,8 @@ in
 
     {
     # Defining variables for later use
-    home.username = "${usernameGiven}";
-    home.homeDirectory = "/home/${config.home.username}";
+    home.username = "${username}";
+    home.homeDirectory = "/home/${username}";
     home.stateVersion = "25.05"; # I'm pretty sure I'm not supposed to change this, but not sure 
 
     home.packages = with pkgs; [
@@ -35,45 +35,13 @@ in
         libtool
     ];
 
-    # xdg.configFile & mkOutOfStoreSymlink allow me to link files that I haven't converted to Nix. It also allows me to edit my configs and have them live update.
-    # FOR THE FUTURE, NOTE TO SELF: Try not to hardcode .config/hypr/hyprland.conf for example. I should just specify hyprland instead and have XDG handle the rest. Not sure how to do that for now.
-    # IMPORTANT: The config auto syncs from dotfiles --> config location and NOT the other way around.
-    xdg.configFile = {
-        "${config.home.homeDirectory}/.config/hypr/hyprland.conf" = {
-            source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/hypr/hyprland.conf";
-            recursive = true;
-        };
-        "${config.home.homeDirectory}/Pictures/mwall.jpg" = {
-            source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/mwall.jpg"; # wallpaper
-            recursive = true;
-        };
-        "${config.home.homeDirectory}/.config/emacs/config.org" = {
-            source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/emacs/config.org";
-            recursive = true;
-        };
-        "${config.home.homeDirectory}/.config/emacs/init.el" = {
-            source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/configs/emacs/init.el";
-            recursive = true;
-        };
-    };
-
-    # All config files that are configured in Nix.
     # NOTE TO SELF: these relative links only work when Nix knows all these files have been added to the repo. Until a new file has been git added to the repo, it won't be recognized.
     imports = [
-        ./programs/starship.nix
-        (import ./programs/fish.nix { inherit config pkgs nixDotsDirectory; }) # Programs that need access to the dotfiles directory will need this.
-        ./programs/fastfetch.nix
-        ./programs/dunst.nix
-        ./programs/rofi.nix
-        ./programs/alacritty.nix
-        ./programs/waybar.nix
-        ./programs/hyprlock.nix
-        ./programs/hyprpanel.nix
-        ./programs/neovide.nix
+        ../../modules/home/common.nix
+        ../../modules/home/${hostname}.nix
 
-        # NIXVIM
+        # Nixvim 
         inputs.nixvim.homeModules.nixvim
-        ./programs/nixvim/default.nix
     ];
 
     # Rather than using fish or another shell's config to define environment variables, home manager can handle it.
@@ -87,7 +55,7 @@ in
         XCURSOR_SIZE = "24";
         NIX_CONFIG_HOME = "${nixDotsDirectory}";
 
-        # XDG NINJA
+        # XDG NINJA - tested on surge
         # Bash
         HISTFILE = "$XDG_STATE_HOME/bash/history";
         # Cargo
@@ -97,7 +65,7 @@ in
         NPM_CONFIG_CACHE = "$XDG_CACHE_HOME/npm";
         NPM_CONFIG_TMP="$XDG_RUNTIME_DIR/npm";
 
-        HYPRLAND_DEBUG="full_cm_pronto=true";
+        HYPRLAND_DEBUG="full_cm_pronto=true"; # surge
     };
 
     # GTK theme, cursor and font set all from Nix :)

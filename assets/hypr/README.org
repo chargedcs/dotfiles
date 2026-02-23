@@ -1,43 +1,106 @@
-monitor = DP-1, 1920x1080@144, 0x0, 1
+#+TITLE: Hyprland Configuration
+#+AUTHOR: Charged
+#+PROPERTY: header-args :tangle hyprland.conf
+#+STARTUP: showeverything
+#+auto_tangle: t
 
+* Table of contents :toc:
+- [[#about-hyprland][About Hyprland]]
+- [[#display][Display]]
+  - [[#monitors][Monitors]]
+- [[#programs][Programs]]
+  - [[#environment-variables][Environment Variables]]
+- [[#autostart][Autostart]]
+- [[#look--feel][Look & Feel]]
+  - [[#gaps--borders][Gaps & Borders]]
+  - [[#rounded-corners-shadows--blur][Rounded Corners, Shadows & Blur]]
+  - [[#animations][Animations]]
+- [[#layouts][Layouts]]
+- [[#keyboard][Keyboard]]
+  - [[#input-management][Input Management]]
+  - [[#keybindings][Keybindings]]
+- [[#cs2-vulkan-fix][CS2 Vulkan Fix]]
+- [[#windows--workspaces][Windows & Workspaces]]
+
+* About Hyprland
+#+CAPTION: Hyprland Scrot
+#+ATTR_HTML: :alt Hyprland Scrot :title Hyprland Scrot :align left
+[[https://gitlab.com/charged1/dotfiles/-/raw/master/.screenshots/hyprland-terminal.png]]
+
+Hyprland is a Wayland continuation of the old X11 window manager Hypr.
+It aims to have flashy animations with effects and configurability options.
+
+I am using waybar alongside this, that config is also on this repository.
+
+* Display
+Here I configure my monitors and display options built right into Hyprland!
+
+** Monitors
+I disable the laptop monitor and set the main monitor refresh rate to the highest it supports (119.98)
+#+begin_src conf
+monitor = DP-1, 1920x1080@144, 0x0, 1
+#+end_src
+
+* Programs
+Setting variables for programs I use, to make it easier later in the config.
+#+begin_src conf
 $terminal = alacritty
 $fileManager = thunar
 $menu = rofi -show drun
 $menur = rofi -show run
+#+end_src
 
+** Environment Variables
+Defaults
+#+begin_src conf
 env = XCURSOR_THEME,capitaine-cursors-white
 env = XCURSOR_SIZE,24
 env = HYPRCURSOR_THEME,capitaine-cursors-white
 env = HYPRCURSOR_SIZE,24
+#+end_src
 
-exec-once = waybar &
-exec-once = swaybg -i /home/sougato/Pictures/mwall.jpg &
-exec-once = nm-applet &
-# exec-once = emacs --daemon &
-exec-once = openrgb --profile "Duncan" &
-exec-once = fcitx5 # KEYBOARD MANAGER WITH OPENBANGLA SUPPORT 
-exec-once = blueman-applet # Bluetooth, Blueman must be installed for this to work
+* Autostart
+Exec-once to not rerun it on refresh
+#+begin_src conf
+  exec-once = waybar &
+  exec-once = swaybg -i /home/sougato/Pictures/mwall.jpg &
+  exec-once = nm-applet &
+  # exec-once = emacs --daemon &
+  exec-once = openrgb --profile "Duncan" &
+  exec-once = fcitx5 # KEYBOARD MANAGER WITH OPENBANGLA SUPPORT 
+  exec-once = blueman-applet # Bluetooth, Blueman must be installed for this to work
+#+end_src
 
-general {
-    gaps_in = 5
-    gaps_out = 10
+* Look & Feel
+The best part of Hyprland! Mostly default with colour changes.
 
-    border_size = 2
+** Gaps & Borders
+Slightly modified with colour changes.
+#+begin_src conf
+  general {
+      gaps_in = 5
+      gaps_out = 10
 
-    # https://wiki.hyprland.org/Configuring/Variables/#variable-types for info about colors
-    # col.active_border = rgba(33ccffee) rgba(800080ee) 45deg
-    col.active_border = rgba(c4a7e7ee)
-    col.inactive_border = rgba(595959aa)
+      border_size = 2
 
-    # Set to true enable resizing windows by clicking and dragging on borders and gaps
-    resize_on_border = false
+      # https://wiki.hyprland.org/Configuring/Variables/#variable-types for info about colors
+      # col.active_border = rgba(33ccffee) rgba(800080ee) 45deg
+      col.active_border = rgba(c4a7e7ee)
+      col.inactive_border = rgba(595959aa)
 
-    # Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
-    allow_tearing = false
+      # Set to true enable resizing windows by clicking and dragging on borders and gaps
+      resize_on_border = false
 
-    layout = dwindle
-}
+      # Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
+      allow_tearing = false
 
+      layout = dwindle
+  }
+#+end_src
+
+** Rounded Corners, Shadows & Blur
+What  I have handled previously on X11 with picom.
+#+begin_src conf
 decoration {
     rounding = 8
 
@@ -60,7 +123,11 @@ decoration {
         vibrancy = 0.1696
     }
 }
+#+end_src
 
+** Animations
+Fun, and also previously picom handled.
+#+begin_src conf
 animations {
     enabled = yes, please :)
 
@@ -89,7 +156,11 @@ animations {
     animation = workspacesIn, 1, 1.21, almostLinear, fade
     animation = workspacesOut, 1, 1.94, almostLinear, fade
 }
+#+end_src
 
+* Layouts
+2 given, one misc.
+#+begin_src conf
 dwindle {
     pseudotile = true # Master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
     preserve_split = true # You probably want this
@@ -104,7 +175,14 @@ misc {
     force_default_wallpaper = 0 # Set to 0 or 1 to disable the anime mascot wallpapers
     disable_hyprland_logo = true # If true disables the random hyprland logo / anime girl background. :(
 }
+#+end_src
 
+* Keyboard
+Oh boy, things get hypr here :)
+
+** Input Management
+Keyboard layout, etc.
+#+begin_src conf
 input {
     kb_layout = us
     kb_variant =
@@ -127,8 +205,26 @@ device {
     name = epic-mouse-v1
     sensitivity = -0.5
 }
+#+end_src
 
-# See https://wiki.hyprland.org/Configuring/Keywords/
+** Keybindings
+Wonder why this is a subheading, I will add a table of keybinds soon, like Qtile.
+
+Edit: Here it is!
+| Keybinding             | Action                  |
+|------------------------+-------------------------|
+| Modkey + D             | Launches Rofi           |
+| Modkey + V             | Launches browser (Firefox) |
+| Modkey + Shift + V     | Launches browser in school profile (Firefox) |
+| Modkey + Shift + S     | Take screenshot         |
+| Modkey + Shift + Space | Toggles floating mode   |
+| Modkey + Shift + R     | Restarts SwayFX config  |
+| Modkey + 0 - 9         | Switches Workspaces     |
+| Modkey + L             | Suspends device         |
+| Modkey + Enter/Return  | Opens the set terminal. |
+
+#+begin_src conf
+  # See https://wiki.hyprland.org/Configuring/Keywords/
   $mainMod = SUPER # Sets "Windows" key as main modifier
 
   # Example binds, see https://wiki.hyprland.org/Configuring/Binds/ for more
@@ -145,8 +241,8 @@ bind = $mainMod SHIFT, V, exec, firefox -P School
   bind = $mainMod, D, exec, $menu
   bind = $mainMod, W, exec, rofi -show window
   bind = $mainMod SHIFT, D, exec, $menur
-  bind = $mainMod SHIFT, S, exec, $NIX_CONFIG_HOME/configs/rofi/rofi-gscreenshot.sh
-  bind = $mainMod SHIFT, Q, exec, $NIX_CONFIG_HOME/configs/rofi/rofi-sleep.sh
+  bind = $mainMod SHIFT, S, exec, $NIX_CONFIG_HOME/assets/rofi/rofi-gscreenshot.sh
+  bind = $mainMod SHIFT, Q, exec, $NIX_CONFIG_HOME/assets/rofi/rofi-sleep.sh
 
   bind = $mainMod, F, fullscreen
 
@@ -212,38 +308,47 @@ bind = $mainMod SHIFT, V, exec, firefox -P School
   #bindl = , XF86AudioPause, exec, playerctl play-pause
   #bindl = , XF86AudioPlay, exec, playerctl play-pause
   #bindl = , XF86AudioPrev, exec, playerctl previous
+#+end_src
 
-############################################################################################
-# plugin {										   #
-#     csgo-vulkan-fix {									   #
-#         res_w = 1400									   #
-#         res_h = 1050									   #
-# 											   #
-#         class = cs2									   #
-# 											   #
-#         # Whether to fix the mouse position. A select few apps might be wonky with this. #
-#         fix_mouse = true								   #
-#     }											   #
-# }											   #
-############################################################################################
+* CS2 Vulkan Fix
+Counter-Strike 2 has an issue with resolutions with tiling WMs, so I am using a plugin to fix it. This isn't a problem if you play native 16:9.
+#+begin_src conf
+  ############################################################################################
+  # plugin {										   #
+  #     csgo-vulkan-fix {									   #
+  #         res_w = 1400									   #
+  #         res_h = 1050									   #
+  # 											   #
+  #         class = cs2									   #
+  # 											   #
+  #         # Whether to fix the mouse position. A select few apps might be wonky with this. #
+  #         fix_mouse = true								   #
+  #     }											   #
+  # }											   #
+  ############################################################################################
+#+end_src
 
-# See https://wiki.hyprland.org/Configuring/Window-Rules/ for more
-# See https://wiki.hyprland.org/Configuring/Workspace-Rules/ for workspace rules
+* Windows & Workspaces
+Just some defaults I'm not touching at the moment.
+#+begin_src conf
+  # See https://wiki.hyprland.org/Configuring/Window-Rules/ for more
+  # See https://wiki.hyprland.org/Configuring/Workspace-Rules/ for workspace rules
 
-# Example windowrule v1
-# windowrule = float, ^(kitty)$
+  # Example windowrule v1
+  # windowrule = float, ^(kitty)$
 
-# Example windowrule v2
-# windowrulev2 = float,class:^(kitty)$,title:^(kitty)$
+  # Example windowrule v2
+  # windowrulev2 = float,class:^(kitty)$,title:^(kitty)$
 
-debug {
-   full_cm_proto=true
-}
+  debug {
+     full_cm_proto=true
+  }
 
-# DEPRECATED | I removed this myself on 29/01/2026.
+  # DEPRECATED | I removed this myself on 29/01/2026.
+  
+  # Ignore maximize requests from apps. You'll probably like this.
+  # windowrulev2 = suppressevent maximize, class:.*
 
-# Ignore maximize requests from apps. You'll probably like this.
-# windowrulev2 = suppressevent maximize, class:.*
-
-# Fix some dragging issues with XWayland
-# windowrulev2 = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0
+  # Fix some dragging issues with XWayland
+  # windowrulev2 = nofocus,class:^$,title:^$,xwayland:1,floating:1,fullscreen:0,pinned:0
+#+end_src

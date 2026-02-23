@@ -6,6 +6,8 @@
 
     # SETTINGS
     opts = {
+        guifont = "JetBrainsMono Nerd Font:h12"; # also set in neovide config (neovide.nix)
+
         # line numbers
         number = true;
         relativenumber = true; # lines around the number you are on are relative
@@ -16,14 +18,14 @@
         softtabstop = 4;     
         expandtab   = true;  
         smarttab    = true;  
-    };
 
-    # nice indicators of spacing
-    opts.list = true;
-    opts.listchars = {
-        tab = "→ ";        
-        trail = "·";
-        nbsp = "␣";
+        # nice indicators of spacing
+        list = true;
+        listchars = {
+            tab = "→ ";        
+            trail = "·";
+            nbsp = "␣";
+        };
     };
 
     # netrw settings
@@ -34,6 +36,7 @@
         netrw_browse_split = 4; # opens file in last buffer, then closes it 
     };
 
+    # when I have NetRW open (since I want it behaving like Emacs Dired), esc will kill it
     autoCmd = [
         {
             event = "FileType";

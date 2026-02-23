@@ -49,6 +49,11 @@
             key = "<leader>bk";
             action = "<cmd>bdelete<CR>"; # kill buffer - similar to emacs
         }
+        {
+            mode = "n";
+            key = "<leader>ml";
+            action = "<cmd>e $HOME/.extra/nvim.org<CR>"; # Edit main file
+        }
 
         # BROWSER STYLE
         # Ctrl W to force close tabs
