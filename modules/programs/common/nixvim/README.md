@@ -1,16 +1,13 @@
 # Nixvim Configuration
-This is my starter configuration for Neovim in Nix.
-
-22/02/2026 - I have just finished moving everything over from my old Neovim config, as well as some nice parts of my Emacs config. I use this config with Neovide.
+This is my configuration for Nixvim. I use Neovide as a GUI client, its configuration is also in this repository.
 
 ## What is Nixvim?
-Nixvim is a Neovim distro that allows me to configure my Neovim declaratively in Nix. I combine this with home manager to integrate my whole setup together.
+Nixvim is a Neovim distribution that allows me to configure my Neovim declaratively in Nix. I combine this with home manager to integrate my whole setup together.
+![Neovim Scrot](https://codeberg.org/charged/Dotfiles/src/branch/master/.screenshots/nvim.png)
+Above, a nice screenshot of me pretending to work.
 
-## TODO
-* Org mode bullets
-* Neotree resize
-* File management solution
-* Modeline placement
+## Configuration Style
+This configuration is meant to be a translation of my old setup in lua. My old configuration was trying to mimic Doom Emacs, and that style remains here. LazyVim is also a Neovim distribution that I enjoyed using before this, which is why a lot of inspiration comes from there as well.
 
 ## Useful Resources
 These configs/distros helped me build my own:
