@@ -1,8 +1,6 @@
 { pkgs, username, hostname, ... }:
 
 {
-    services.xserver.enable = true; # don't use x11, but needed for xwayland fallback
-
     programs.hyprland.enable = true; # hyprland for surge
 
     services.hardware.openrgb.enable = true; # fan RGB colours
@@ -27,6 +25,8 @@
 
     # filetransfer
     services.usbmuxd.enable = true;
+
+    services.cpu-autofreq.enable = true; # temps
 
     # games
     programs.steam.enable = true;
@@ -53,6 +53,11 @@
         # Razer:
         openrazer-daemon # backend daemon
         polychromatic # frontend application
+
+	# Misc
+	sddm-astronaut
+	gamescope
+	emacs-gptk
     ]; 
 }
 

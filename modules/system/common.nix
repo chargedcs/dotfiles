@@ -14,6 +14,11 @@
         extraGroups = [ "wheel" "networkmanager" "input" "libvirtd" "openrazer" ]; #openrazer, libvirtd are only for surge
     };
 
+    services.xserver.enable = true; # don't use x11, but needed for xwayland fallback
+    # ENABLE LINE BELOW AFTER VOLT IS NOT ON PLASMA ANYMORE
+    #services.pulseaudio.enable = true; # audio
+    security.rtkit.enable = true; # audio related iirc
+
     programs.fish.enable = true; # Fish is also enabled in home manager, but is listed here as the line below requires it. 
     users.defaultUserShell = pkgs.fish;
 
@@ -32,7 +37,8 @@
     services.blueman.enable = true;
     hardware.bluetooth.enable = true;
 
-    services.auto-cpufreq.enable = true; # software to automatically optimise CPU performance
+    # REMOVE FROM SURGE, AND UNCOMMENT HERE ONCE VOLT ISN'T ON PLASMA ANYMORE
+    # services.auto-cpufreq.enable = true; # software to automatically optimise CPU performance
 
     # Fonts
     fonts.packages = with pkgs; [
@@ -53,9 +59,6 @@
         libimobiledevice 
         simple-mtpfs
         jmtpfs 
-
-        # Required for home manager, since these programs are not configured in Nix:
-        emacs-pgtk # wayland version of emacs
 
         # Packages to get Jekyll: a markdown to HTML site maker working:
         ruby
@@ -83,12 +86,10 @@
         mpv # video player
 
         # Themes
-        sddm-astronaut # needed by SDDM conf
         capitaine-cursors # cursor theme
 
         # File Management
         pcmanfm # minimal file manager that isn't affiliated with any desktop environment
-        easytag # MP3 info editor
         lsd # fancy ls replacement with colours and stuff
         kdePackages.ark # KDE's archive tool 
 
@@ -109,8 +110,7 @@
         wget # downloads files from specified URLs
         git # version control software
         swaybg # background setting tool for wayland
-        htop # fancy htop replacement
-        gamescope # used with steam for custom resolutions
+        htop # fancy top replacement
         xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
         networkmanagerapplet # tray icon for wifi, etc.
         cpu-x # system info via GUI, but mainly used by me for CPU temp

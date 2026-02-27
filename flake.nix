@@ -39,6 +39,7 @@
         in {
             nixosConfigurations = {
                 surge = mkHost "surge";
+                volt = mkHost "volt";
             };
         };
 }
