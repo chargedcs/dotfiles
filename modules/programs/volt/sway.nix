@@ -100,7 +100,7 @@ in
             # Wallpaper, display & laptop scaling
             output = {
                 "*" = {
-                    bg = "/home/sougato/Pictures/mwall2.jpg stretch";
+                    bg = "${nixDotsDirectory}/assets/wallpapers/volt.jpg stretch";
                 };
                 "eDP-1" = {
                     mode = "1920x1080@60Hz";
