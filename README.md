@@ -40,3 +40,6 @@ This config is setup with 2 types of config files:
 
 ## Legacy Configurations
 Before using NixOS (2025 & earlier), I managed configurations using the Git bare method. Those configurations are located [here](https://codeberg.org/charged/Dotfiles/src/branch/legacy).
+
+## License
+My Dotfiles are permissively free & open source! This repository is licensed under [MIT](./LICENSE).

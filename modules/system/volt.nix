@@ -60,12 +60,12 @@
         };
     };
 
-    # Python for CS class
     environment.systemPackages = with pkgs; [
-        python313
+        python313 # for CS class :)
         kdePackages.kamoso # KDE camera
         powertop # the binary
-        brightnessctl # Brightness
+        brightnessctl # brightness
+        sddm-chili-theme # the package for the theme i set in ../../hosts/volt/configuration.nix
     ]; 
 }
 

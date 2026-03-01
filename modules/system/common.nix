@@ -104,8 +104,8 @@
 
         # Free & source games!
         luanti # FOS Minecraft alternative
-        superTux # FOS Super Mario Bros alternative
-        superTuxKart # FOS Mario Kart alternative
+        supertux # FOS Super Mario Bros alternative
+        supertuxkart # FOS Mario Kart alternative
 
         # Misc Packages:
         wget # downloads files from specified URLs

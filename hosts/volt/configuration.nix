@@ -60,7 +60,8 @@
             kdePackages.qtmultimedia
             kdePackages.qtvirtualkeyboard
         ];
-        # theme = "sddm-astronaut-theme"; # SDDM theme, this is a package
+
+        theme = "sddm-chili-theme"; # SDDM theme, this is a package
     };
 
     home-manager = {
