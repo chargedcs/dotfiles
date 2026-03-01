@@ -3,7 +3,7 @@ This is my configuration for Nixvim. I use Neovide as a GUI client, its configur
 
 ## What is Nixvim?
 Nixvim is a Neovim distribution that allows me to configure my Neovim declaratively in Nix. I combine this with home manager to integrate my whole setup together.
-![Neovim Scrot](../../../../assets/screenshots/surge-23_02_2026.png)
+![Neovim Scrot](../../../../assets/screenshots/surge_23-02-2026.png)
 Above, a nice screenshot of me pretending to work.
 
 ## Configuration Style
