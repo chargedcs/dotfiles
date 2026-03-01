@@ -37,7 +37,7 @@
     services.blueman.enable = true;
     hardware.bluetooth.enable = true;
 
-    # REMOVE FROM SURGE, AND UNCOMMENT HERE ONCE VOLT ISN'T ON PLASMA ANYMORE
+    # Not used, as I use TLP on my laptop, surge doesn't need this as much.
     # services.auto-cpufreq.enable = true; # software to automatically optimise CPU performance
 
     # Fonts
@@ -48,6 +48,7 @@
         nerd-fonts.ubuntu
         nerd-fonts.jetbrains-mono
         hack-font
+        nerd-fonts.iosevka
     ];
 
     # Allow non-free :(

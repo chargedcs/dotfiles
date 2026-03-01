@@ -26,6 +26,7 @@
 
         # one-liners
         cord.enable = true; # Discord RPC
+        colorizer.enable = true; # Hex Codes
         which-key.enable = true; # from Emacs
         web-devicons.enable = true; # dependencies for packages I can't remember
     }; 

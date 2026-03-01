@@ -1,6 +1,6 @@
 # lib coming from Nixvim docs
-{ config, pkgs, nixDotsDirectory, lib, ... }:
- 
+{ config, pkgs, nixDotsDirectory, lib, hostname, ... }:
+
 {
     programs.nixvim = {
         enable = true;
@@ -18,8 +18,9 @@
             ./plugins/orgmode.nix
         ];
 
-        # THEME
-        colorschemes.tokyonight.enable = true;
+        # THEME BASED ON HOSTNAME
+        colorschemes.gruvbox-material.enable = hostname == "volt";
+        colorschemes.tokyonight.enable = hostname == "surge";
 
         # PULL FROM GITHUB
         # extraPlugins = [];

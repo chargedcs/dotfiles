@@ -34,7 +34,7 @@ then
 		systemctl suspend
 			;;
 		$logout)
-		hyprctl dispatch exit
+		hyprctl dispatch exit; swaymsg exit
 			;;
 	esac
 fi

@@ -1,15 +1,28 @@
 # NixOS Dotfiles
-WIP, lots coming here.
+This repository contains my personal dotfiles. As it is written declaratively in Nix, it should work on most systems with minimal modification!
 
-This branch will become the main one soon.
+![Volt Scrot](./assets/screenshots/volt_01-03-2026.png)
+Above: My ThinkPad desktop setup with SwayFX, Waybar & Nixvim.
 
 > [!IMPORTANT]
 > - This config references `/etc/nixos/hardware-configuration.nix`
-> - You can change hostname and username. Username is mentioned once in `configuration.nix`, and the hostname is mentioned twice: once in `configuration.nix` and another in `flake.nix`.
+> - You can change hostname and username. Both are mentioned once in `flake.nix`.
+> - As of February 2026, my Dotfiles are now setup for multiple hosts meaning you will need to understand how to modify the configuration to match yours, while picking one of my configs to use.
+> - This repo is expected to be cloned in the home directory. I personally use `~/.nixdots/`.
 
-## Hardcoded Areas
-* The config is hardcoded so this repo be cloned somewhere in the home directory.
-* The username is defined once in `flake.nix`, however it is set up in a way that only one user can have a configuration. I don't use multi-user setups as of yet, so this works for me. 
+## Using my Dotfiles
+NixOS makes this easy! Simply clone the repository:
+```bash
+# Cloning the repo into a nice folder
+git clone https://codeberg.org/charged/Dotfiles.git ~/.nixdots
+
+# Delete any links to my repo
+rm -rf ~/.nixdots/.git
+
+# Build
+sudo nixos-rebuild boot --flake ~/.nixdots#$(hostname) --impure
+```
+Make sure to reboot your system after, then enjoy! Make sure you have made any specifc changes your system needs.
 
 ## Common & Hosts
 This config is setup with 2 types of config files:
@@ -18,10 +31,12 @@ This config is setup with 2 types of config files:
 
 ## Notes:
 * `modules/programs/` contains all programs configured in Nix. This also includes `modules/programs/common/nixvim/`: my Nixvim (Neovim) configuration.
-* `assets/` contains all regular dotfiles managed by Nix.
-* I'm unsure as to how my swap config will work on other systems, I'd recommend you cut that part out or change it.
-* Wallpaper from https://github.com/dharmx/walls/tree/main.
+* `assets/` contains non-nix files, such as wallpapers, scripts or screenshots.
+* Wallpapers from [dharmx/walls](https://github.com/dharmx/walls/).
 
-## Configs not in Nix
-* Emacs
-* Hyprland
+## Configs Not Written in Nix
+* Emacs (I mainly use Nixvim now, this will be moved to the legacy branch)
+* Hyprland (Coming soon!)
+
+## Legacy Configurations
+Before using NixOS (2025 & earlier), I managed configurations using the Git bare method. Those configurations are located [here](https://codeberg.org/charged/Dotfiles/src/branch/legacy).

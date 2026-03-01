@@ -3,7 +3,7 @@
 {
     services.xserver.enable = true; # don't use x11, but needed for xwayland fallback
 
-    # syncthing setup for surge
+    # Syncthing setup for surge
     services.syncthing = {
         enable = true;
         user = username;
@@ -12,7 +12,7 @@
         openDefaultPorts = true;
     };
 
-    # filetransfer
+    # Filetransfer
     services.usbmuxd.enable = true;
 
     services.printing.enable = true;
@@ -21,8 +21,34 @@
     # Graphics settings
     hardware.graphics.enable = true; # graphics acceleration
 
-    # KDE Plasma (not really a DE user, it's here until I have the time to configure a WM for this laptop.
-    services.desktopManager.plasma6.enable = true;
+    programs.sway.enable = true; # ALSO INSTALLED WITH HOME MANAGER, BUT THIS IS HERE FOR SDDM TO RECOGNIZE IT.
+    security.polkit.enable = true; # Security
+
+    # Laptop Power Saving
+    services.thermald.enable = true; # Helps cooling with Intel CPUs
+
+    # Optimization
+    services.auto-cpufreq = {
+        enable = true;
+
+        settings = {
+            battery = {
+                governor = "powersave";
+                turbo = "auto";
+
+                # Charging limits
+                charge_start_threshold = 75;
+                charge_stop_threshold = 80;
+            };
+
+            charger = {
+                governor = "performance";
+                turbo = "auto";
+            };
+        };
+    };
+
+    powerManagement.powertop.enable = true; # Intel power management
 
     # allow myself to ssh into my laptop from surge
     services.openssh = {
@@ -37,8 +63,9 @@
     # Python for CS class
     environment.systemPackages = with pkgs; [
         python313
-
         kdePackages.kamoso # KDE camera
+        powertop # the binary
+        brightnessctl # Brightness
     ]; 
 }
 

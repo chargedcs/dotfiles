@@ -20,14 +20,16 @@ in
     home.homeDirectory = "/home/${username}";
     home.stateVersion = "25.05"; # I'm pretty sure I'm not supposed to change this, but not sure 
 
-    home.packages = with pkgs; [
-       
-    ];
+    #home.packages = with pkgs; [
+    #   
+    #];
 
     # NOTE TO SELF: these relative links only work when Nix knows all these files have been added to the repo. Until a new file has been git added to the repo, it won't be recognized.
     imports = [
-        ../../modules/home/common.nix
-        ../../modules/home/${hostname}.nix
+        ../../modules/default.nix
+
+        # Only thing volt has that surge doesn't.
+        ../../modules/programs/${hostname}/sway.nix
 
         # Nixvim 
         inputs.nixvim.homeModules.nixvim
@@ -62,13 +64,13 @@ in
         enable = true;
         theme = {
             package = pkgs.orchis-theme;
-            name = "Orchis-Purple-Dark";
+            name = "Orchis-Red-Dark";
         };
         iconTheme = {
             package = pkgs.tela-icon-theme;
-            name = "Tela-purple-dark";
+            name = "Tela-red-dark";
         };
-        font.name = "Ubuntu Sans";
+        font.name = "Iosevka";
     };
 
     # fcitx5 is a method of managing keyboards, an alternative to ibus. Allows me to use openbangla (Bangla) keyboard.
