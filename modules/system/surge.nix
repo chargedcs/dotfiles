@@ -26,8 +26,6 @@
     # filetransfer
     services.usbmuxd.enable = true;
 
-    services.cpu-autofreq.enable = true; # temps
-
     # games
     programs.steam.enable = true;
 
@@ -54,10 +52,10 @@
         openrazer-daemon # backend daemon
         polychromatic # frontend application
 
-	# Misc
-	sddm-astronaut
-	gamescope
-	emacs-gptk
+        # Misc
+        sddm-astronaut
+        gamescope
+        emacs-pgtk
     ]; 
 }
 
