@@ -55,7 +55,6 @@
         # Misc
         sddm-astronaut
         gamescope
-        emacs-pgtk
     ]; 
 }
 

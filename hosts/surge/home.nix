@@ -32,6 +32,7 @@ in
 
         # surge-specific
         ../../modules/programs/${hostname}/hyprpanel.nix
+        ../../modules/programs/${hostname}/hyprland.nix
 
         # Nixvim 
         inputs.nixvim.homeModules.nixvim
@@ -95,14 +96,6 @@ in
     # FOR THE FUTURE, NOTE TO SELF: Try not to hardcode .config/hypr/hyprland.conf for example. I should just specify hyprland instead and have XDG handle the rest. Not sure how to do that for now.
     # IMPORTANT: The config auto syncs from dotfiles --> config location and NOT the other way around.
     xdg.configFile = {
-        "${config.home.homeDirectory}/.config/hypr/hyprland.conf" = {
-            source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/assets/hypr/hyprland.conf";
-            recursive = true;
-        };
-        "${config.home.homeDirectory}/Pictures/mwall.jpg" = {
-            source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/assets/mwall.jpg"; # wallpaper
-            recursive = true;
-        };
         "${config.home.homeDirectory}/.config/emacs/config.org" = {
             source = config.lib.file.mkOutOfStoreSymlink "${nixDotsDirectory}/assets/emacs/config.org";
             recursive = true;
