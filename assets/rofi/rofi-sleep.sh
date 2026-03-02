@@ -31,7 +31,7 @@ then
 		reboot
 			;;
 		$suspend)
-		systemctl suspend
+		hyprlock; systemctl suspend
 			;;
 		$logout)
 		hyprctl dispatch exit; swaymsg exit
