@@ -21,28 +21,20 @@
             commit = "git commit -m";
             push   = "git push";
 
-            # Dotfiles
-            d   = "git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME";
-            dls = "d ls-tree --full-tree -r --name-only HEAD";
-            da  = "d add -u";
-            dc  = "d commit -m";
-            dp  = "d push";
-            ds  = "d status";
-            drm = "d restore --staged";
+            # System
+            se  = "sudoedit";
+            sen = "nvim ${nixDotsDirectory}/hosts/$(hostname)/configuration.nix";
+            seh = "nvim ${nixDotsDirectory}/hosts/$(hostname)/home.nix";
+            sev = "nvim ${nixDotsDirectory}/programs/nixvim/default.nix";
+            nrs = "sudo nixos-rebuild switch --flake ${nixDotsDirectory}#$(hostname) --impure";
+            nrb = "sudo nixos-rebuild boot --flake ${nixDotsDirectory}#$(hostname) --impure";
+            cn = "cd ${nixDotsDirectory}";
+            paru = "cd ${nixDotsDirectory}; sudo nix flake update; sudo nixos-rebuild boot --flake ${nixDotsDirectory}#$(hostname) --impure; cd -";
 
-      # System
-      se  = "sudoedit";
-      sen = "nvim ${nixDotsDirectory}/hosts/$(hostname)/configuration.nix";
-      seh = "nvim ${nixDotsDirectory}/hosts/$(hostname)/home.nix";
-      sev = "nvim ${nixDotsDirectory}/programs/nixvim/default.nix";
-      nrs = "sudo nixos-rebuild switch --flake ${nixDotsDirectory}#$(hostname) --impure";
-      nrb = "sudo nixos-rebuild boot --flake ${nixDotsDirectory}#$(hostname) --impure";
-      cn = "cd ${nixDotsDirectory}";
-
-      # Feeding old habits ;)
-      neofetch = "fastfetch";
-      ff = "fastfetch";
+            # Feeding old habits ;)
+            neofetch = "fastfetch";
+            ff = "fastfetch";
+        };
     };
-  };
 }
 
