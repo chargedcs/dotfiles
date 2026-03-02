@@ -65,7 +65,6 @@
         kdePackages.kamoso # KDE camera
         powertop # the binary
         brightnessctl # brightness
-        sddm-chili-theme # the package for the theme i set in ../../hosts/volt/configuration.nix
     ]; 
 }
 
