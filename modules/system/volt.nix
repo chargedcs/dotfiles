@@ -62,7 +62,7 @@
 
     environment.systemPackages = with pkgs; [
         python313 # for CS class :)
-        kdePackages.kamoso # KDE camera
+        cheese # camera
         powertop # the binary
         brightnessctl # brightness
     ]; 

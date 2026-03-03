@@ -95,6 +95,11 @@ in
                     # tap = "enabled";
                     scroll_method = "two_finger";
                 };
+                # FOR TRACKPOINT
+                "type:pointer" = {
+                    accel_profile = "flat";
+                    pointer_accel = "0.3";
+                };
             };
 
             # Wallpaper, display & laptop scaling
@@ -126,7 +131,8 @@ in
                 "${mod}+d"           = "exec ${menu}";
                 "${mod}+Shift+d"     = "exec ${pkgs.rofi}/bin/rofi -show run";
                 "${mod}+w"           = "exec ${pkgs.rofi}/bin/rofi -show window";
-                "${mod}+Shift+r"     = "reload";
+
+                # FOR TRACKPOINT"${mod}+Shift+r"     = "reload";
                 "${mod}+e"           = "exec neovide";
                 "${mod}+v"           = "exec ${pkgs.firefox}/bin/firefox";
                 "${mod}+Shift+v"     = "exec ${pkgs.firefox}/bin/firefox -P school";
