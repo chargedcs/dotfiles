@@ -9,7 +9,7 @@
         {
             mode = "n";
             key = "<leader>nc";
-            action = "<cmd>botright split | resize 9.5 | Ex $HOME/.nixdots/programs/nixvim/<CR>"; # open NetRW in config
+            action = "<cmd>botright split | resize 9.5 | Ex $HOME/.nixdots/modules/programs/common/nixvim<CR>"; # open NetRW in config
         }
         # requires snacks.nvim
         # runs lua code
