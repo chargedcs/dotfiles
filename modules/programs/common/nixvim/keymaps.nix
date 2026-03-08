@@ -54,6 +54,11 @@
             key = "<leader>ml";
             action = "<cmd>e $HOME/.extra/nvim.org<CR>"; # Edit main file
         }
+        {
+            mode = "n";
+            key = "<leader>mla";
+            action = "<cmd>e $HOME/.extra/nvim.org_archive<CR>"; # View org archive
+        }
 
         # BROWSER STYLE
         # Ctrl W to force close tabs
