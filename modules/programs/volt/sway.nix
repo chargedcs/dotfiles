@@ -13,7 +13,7 @@ let
     right  = "l";
 
     # Default programs (nixified)
-    term = "${pkgs.alacritty}/bin/alacritty";
+    term = "${pkgs.ghostty}/bin/ghostty";
     menu = "${pkgs.rofi}/bin/rofi -show drun";
 in
     {

@@ -14,6 +14,7 @@
         ./programs/${hostname}/waybar.nix
         ./programs/${hostname}/rofi.nix
         ./programs/${hostname}/dunst.nix
+        ./programs/${hostname}/ghostty.nix
     ];
 }
 
