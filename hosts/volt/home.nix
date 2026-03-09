@@ -70,7 +70,7 @@ in
             package = pkgs.tela-icon-theme;
             name = "Tela-red-dark";
         };
-        font.name = "Iosevka";
+        font.name = "Iosevka Nerd Font";
     };
 
     # fcitx5 is a method of managing keyboards, an alternative to ibus. Allows me to use openbangla (Bangla) keyboard.
