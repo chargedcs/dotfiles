@@ -55,6 +55,8 @@
         # Misc
         sddm-astronaut
         gamescope
+        puddletag
+        krita
     ]; 
 }
 

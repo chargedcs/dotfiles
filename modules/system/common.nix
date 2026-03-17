@@ -1,4 +1,4 @@
-{ pkgs, username, ... }:
+{ pkgs, username, inputs, ... }:
 
 {
     time.timeZone = "America/Toronto";
@@ -15,8 +15,9 @@
     };
 
     services.xserver.enable = true; # don't use x11, but needed for xwayland fallback
-    # ENABLE LINE BELOW AFTER VOLT IS NOT ON PLASMA ANYMORE
-    #services.pulseaudio.enable = true; # audio
+
+    services.tailscale.enable = true; # to access server without port forwarding
+
     security.rtkit.enable = true; # audio related iirc
 
     programs.fish.enable = true; # Fish is also enabled in home manager, but is listed here as the line below requires it. 
@@ -121,6 +122,8 @@
         wdisplays # GUI display software for wayland
         efibootmgr # EFI boot manager
         tree # tree
+        # pinned
+        (inputs.nixpkgs-feishin.legacyPackages.${pkgs.stdenv.hostPlatform.system}.feishin)
     ];
 }
 
