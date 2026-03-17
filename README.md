@@ -34,10 +34,6 @@ This config is setup with 2 types of config files:
 * `assets/` contains non-nix files, such as wallpapers, scripts or screenshots.
 * Wallpapers from [dharmx/walls](https://github.com/dharmx/walls/).
 
-## Configs Not Written in Nix
-* Emacs (I mainly use Nixvim now, this will be moved to the legacy branch)
-* Hyprland (Coming soon!)
-
 ## Legacy Configurations
 Before using NixOS (2025 & earlier), I managed configurations using the Git bare method. Those configurations are located [here](https://codeberg.org/charged/Dotfiles/src/branch/legacy).
 
