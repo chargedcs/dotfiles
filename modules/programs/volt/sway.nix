@@ -206,6 +206,7 @@ in
                 { command = "${pkgs.waybar}/bin/waybar"; }
                 { command = "${pkgs.networkmanagerapplet}/bin/nm-applet"; }
                 { command = "${pkgs.fcitx5}/bin/fcitx5"; }
+                { command = "${pkgs.nextcloud-client}/bin/nextcloud"; }
             ];
         };  
     };

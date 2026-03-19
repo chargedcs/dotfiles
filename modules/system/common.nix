@@ -38,8 +38,11 @@
     services.blueman.enable = true;
     hardware.bluetooth.enable = true;
 
-    # Not used, as I use TLP on my laptop, surge doesn't need this as much.
-    # services.auto-cpufreq.enable = true; # software to automatically optimise CPU performance
+    # Wallet
+    security.pam.services.${username}.kwallet = {
+        enable = true;
+        package = pkgs.kdePackages.kwallet-pam;
+    };
 
     # Fonts
     fonts.packages = with pkgs; [
