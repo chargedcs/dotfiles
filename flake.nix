@@ -15,8 +15,6 @@
 
     inputs = {
         nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-        # FEISHIN IS CURRENTLY BROKEN ON THE LATEST VERSION, I AM PINNING IT.
-        nixpkgs-feishin.url = "github:nixos/nixpkgs/fe416aaedd397cacb33a610b33d60ff2b431b127";
         home-manager = {
             url = "github:nix-community/home-manager";
             inputs.nixpkgs.follows = "nixpkgs";

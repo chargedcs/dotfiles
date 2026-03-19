@@ -122,8 +122,8 @@
         wdisplays # GUI display software for wayland
         efibootmgr # EFI boot manager
         tree # tree
-        # pinned
-        (inputs.nixpkgs-feishin.legacyPackages.${pkgs.stdenv.hostPlatform.system}.feishin)
+        feishin
+        nextcloud-client # sync client
     ];
 }
 
