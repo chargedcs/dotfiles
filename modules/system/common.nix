@@ -38,11 +38,8 @@
     services.blueman.enable = true;
     hardware.bluetooth.enable = true;
 
-    # Wallet
-    security.pam.services.${username}.kwallet = {
-        enable = true;
-        package = pkgs.kdePackages.kwallet-pam;
-    };
+    # Keyring
+    services.gnome.gnome-keyring.enable = true;
 
     # Fonts
     fonts.packages = with pkgs; [
