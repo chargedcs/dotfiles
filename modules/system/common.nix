@@ -123,6 +123,7 @@
         efibootmgr # EFI boot manager
         tree # tree
         feishin
+        sshfs # direct
     ];
 }
 

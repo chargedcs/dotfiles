@@ -31,10 +31,12 @@
                 style = "bold green";
             };
 
-	    line_break = {
-		disabled = true;
-	    };
-	};
+            line_break = {
+                disabled = true;
+            };
+
+            scan_timeout = 100;
+        };
     }; 
 }
 

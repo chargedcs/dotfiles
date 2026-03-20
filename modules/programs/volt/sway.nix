@@ -1,7 +1,7 @@
 # CONVERTED, THEN MODIFIED FROM MY OLD SWAY CONFIG
 # The way I'm doing this is having my config be converted to Nix by AI and then I debug from there :)
 
-{ config, pkgs, nixDotsDirectory, lib, ... }:
+{ config, pkgs, nixDotsDirectory, lib, username, ... }:
 
 let
     # NIX NEEDS VARIABLES BEFORE
@@ -206,6 +206,7 @@ in
                 { command = "${pkgs.waybar}/bin/waybar"; }
                 { command = "${pkgs.networkmanagerapplet}/bin/nm-applet"; }
                 { command = "${pkgs.fcitx5}/bin/fcitx5"; }
+                { command = "${pkgs.sshfs}/bin/sshfs ${username}@100.110.67.95:/mnt/nextcloud-data/files/Extra/ /home/${username}/.extra/"; }
             ];
         };  
     };

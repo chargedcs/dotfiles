@@ -1,5 +1,5 @@
 # CONFIG MAY HAVE ISSUES, ONCE AGAIN I HAVE HAD GROK CONVERT IT TO NIX, AND I AM DEBUGGING FROM THERE.
-{ config, pkgs, nixDotsDirectory, ... }:
+{ config, pkgs, nixDotsDirectory, username, ... }:
 
 {
     wayland.windowManager.hyprland = {
@@ -31,6 +31,7 @@
                 "openrgb --profile \"Duncan\""
                 "fcitx5"
                 "blueman-applet"
+                "sshfs ${username}@192.168.86.27:/mnt/nextcloud-data/files/Extra/ /home/${username}/.extra/" # to access org docs from my server
             ];
     
             # MISC
