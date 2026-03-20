@@ -31,7 +31,6 @@
                 "openrgb --profile \"Duncan\""
                 "fcitx5"
                 "blueman-applet"
-                "${pkgs.nextcloud-client}/bin/nextcloud"
             ];
     
             # MISC

@@ -126,7 +126,6 @@
         efibootmgr # EFI boot manager
         tree # tree
         feishin
-        nextcloud-client # sync client
     ];
 }
 
