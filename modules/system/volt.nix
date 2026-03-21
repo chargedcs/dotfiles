@@ -3,15 +3,6 @@
 {
     services.xserver.enable = true; # don't use x11, but needed for xwayland fallback
 
-    # Syncthing setup for surge
-    services.syncthing = {
-        enable = true;
-        user = username;
-        dataDir = "/home/${username}/Sync";
-        configDir = "/home/${username}/.config/syncthing";
-        openDefaultPorts = true;
-    };
-
     # Filetransfer
     services.usbmuxd.enable = true;
 

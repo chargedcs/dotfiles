@@ -6,15 +6,6 @@
     services.hardware.openrgb.enable = true; # fan RGB colours
     hardware.openrazer.enable = true; # razer mouse
 
-    # syncthing setup for surge
-    services.syncthing = {
-        enable = true;
-        user = username;
-        dataDir = "/home/${username}/Sync";
-        configDir = "/home/${username}/.config/syncthing";
-        openDefaultPorts = true;
-    };
-
     # improve Steam game performance
     programs.gamemode.enable = true;
 
