@@ -84,7 +84,7 @@
         prismlauncher # the launcher itself is free software, but it manages Minecraft, which isnt
 
         # Media
-        sxiv # photo viewer
+        feh
         mpv # video player
 
         # Themes
@@ -109,10 +109,10 @@
         supertuxkart # FOS Mario Kart alternative
 
         # Misc Packages:
-        wget # downloads files from specified URLs
+        curl # downloads files from specified URLs
         git # version control software
         swaybg # background setting tool for wayland
-        htop # fancy top replacement
+        bottom # fancy top replacement
         xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
         networkmanagerapplet # tray icon for wifi, etc.
         cpu-x # system info via GUI, but mainly used by me for CPU temp
@@ -121,9 +121,28 @@
         obs-studio # screen recording software
         wdisplays # GUI display software for wayland
         efibootmgr # EFI boot manager
-        tree # tree
-        feishin
         sshfs # direct
     ];
+
+    # Mounting some Music from my server :)
+    fileSystems = {
+        # Mounting org files
+        "/home/${username}/.extra" = {
+            device = "${username}@jolt:/mnt/nextcloud-data/files/Extra";
+            fsType = "fuse.sshfs";
+            options = [
+                "noauto"
+                "x-systemd.automount"
+                "x-systemd.idle-timeout=600"
+                "_netdev"
+                "reconnect"
+                "ServerAliveInterval=15"
+                "IdentityFile=/home/${username}/.ssh/id_ed25519"
+                "allow_other"
+                "uid=1000"
+                "gid=1000"
+            ];
+        };
+    };
 }
 

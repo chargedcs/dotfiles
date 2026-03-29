@@ -31,7 +31,6 @@
                 "openrgb --profile \"Duncan\""
                 "fcitx5"
                 "blueman-applet"
-                "sshfs ${username}@192.168.86.27:/mnt/nextcloud-data/files/Extra/ /home/${username}/.extra/" # to access org docs from my server
             ];
     
             # MISC

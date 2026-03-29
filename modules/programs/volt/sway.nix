@@ -206,7 +206,6 @@ in
                 { command = "${pkgs.waybar}/bin/waybar"; }
                 { command = "${pkgs.networkmanagerapplet}/bin/nm-applet"; }
                 { command = "${pkgs.fcitx5}/bin/fcitx5"; }
-                { command = "sshfs ${username}@100.110.67.95:/mnt/nextcloud-data/files/Extra/ /home/${username}/.extra/"; }
             ];
         };  
     };
