@@ -124,6 +124,9 @@
         sshfs # direct
     ];
 
+    # For below
+    programs.fuse.userAllowOther = true;
+
     # Mounting some Music from my server :)
     fileSystems = {
         # Mounting org files
