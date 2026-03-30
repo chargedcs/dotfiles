@@ -69,7 +69,6 @@
 
         # Proprietary (nonfree) software:
         discord 
-        spotify 
 
         # Wayland screenshot software:
         gscreenshot # GUI 
