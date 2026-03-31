@@ -39,4 +39,5 @@ Before using NixOS (2025 & earlier), I managed configurations using the Git bare
 
 ## License
 ~~My Dotfiles are permissively free & open source! This repository is licensed under the MIT license.~~
+
 My Dotfiles have been liberated! This repository is licensed under the [Unlicense](./LICENSE).
