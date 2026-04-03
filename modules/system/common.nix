@@ -68,7 +68,8 @@
         jekyll
 
         # Proprietary (nonfree) software:
-        discord 
+        discord # communication
+        spotify # music
 
         # Wayland screenshot software:
         gscreenshot # GUI 

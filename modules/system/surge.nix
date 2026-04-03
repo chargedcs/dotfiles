@@ -3,6 +3,21 @@
 {
     programs.hyprland.enable = true; # hyprland for surge
 
+    # trying dwm for a bit
+    nixpkgs.overlays = [
+        (final: prev: {
+            dwm = prev.dwm.overrideAttrs (old: {
+                src = /home/${username}/.config/dwm;
+                buildInputs = old.buildInputs ++ [ pkgs.libxcursor ];
+            });
+        })
+    ];
+
+    services.xserver = {
+        #enable = true; # already enabled in common.nix
+        windowManager.dwm.enable = true;
+    };
+
     services.hardware.openrgb.enable = true; # fan RGB colours
     hardware.openrazer.enable = true; # razer mouse
 
@@ -48,6 +63,12 @@
         gamescope
         puddletag
         krita
+
+        # for dwm
+        fastcompmgr
+        dmenu
+        xclip
+        scrot
     ]; 
 }
 
