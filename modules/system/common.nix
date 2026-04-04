@@ -56,6 +56,11 @@
     nixpkgs.config.allowUnfree = true;
 
     environment.systemPackages = with pkgs; [
+        # LEGEND
+        # [cross] --> copyleft/non-copyfree certified
+        # [cross | alternative] --> see above + copyfree.org certified licensed alternative
+        # [check] --> fully copyfree.org certified licensed
+
         # Packages for seamless file transfer with Android and iOS:
         ifuse 
         libimobiledevice 
@@ -68,15 +73,15 @@
         jekyll
 
         # Proprietary (nonfree) software:
-        discord # communication
-        spotify # music
+        discord # communication [cross | discord.com/app]
+        spotify # music [cross | open.spotify.com]
 
         # Wayland screenshot software:
         gscreenshot # GUI 
         wl-clipboard # required for gscreenshot to copy screenshot
 
         # Compilers:
-        gcc # initially needed by nvim, but I'd assume this is useful for other compilation
+        gcc # initially needed by nvim, but I'd assume this is useful for other compilation [cross | libc]
         cmake # initally needed by emacs, but I'd assume this is useful for other compilation
 
         # FOSS clients for proprietary software
@@ -84,11 +89,11 @@
         prismlauncher # the launcher itself is free software, but it manages Minecraft, which isnt
 
         # Media
-        feh
+        feh # [check]
         mpv # video player
 
         # Themes
-        capitaine-cursors # cursor theme
+        capitaine-cursors # cursor theme [cross]
 
         # File Management
         pcmanfm # minimal file manager that isn't affiliated with any desktop environment
@@ -97,20 +102,20 @@
 
         # Android USB tethering tools
         android-tools
-        scrcpy # Android screen mirroring software
+        scrcpy # Android screen mirroring software [cross]
 
         # Open source conversation
-        element-desktop # FOSS Discord alternative
-        gajim # XMPP clients
+        element-desktop # FOSS Discord alternative [cross]
+        gajim # XMPP clients [cross]
 
         # Free & source games!
-        luanti # FOS Minecraft alternative
-        supertux # FOS Super Mario Bros alternative
-        supertuxkart # FOS Mario Kart alternative
+        luanti # FOS Minecraft alternative [cross]
+        supertux # FOS Super Mario Bros alternative [cross]
+        supertuxkart # FOS Mario Kart alternative [cross]
 
         # Misc Packages:
-        curl # downloads files from specified URLs
-        git # version control software
+        curl # downloads files from specified URLs [check]
+        git # version control software [cross | got]
         swaybg # background setting tool for wayland
         bottom # fancy top replacement
         xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
@@ -121,7 +126,8 @@
         obs-studio # screen recording software
         wdisplays # GUI display software for wayland
         efibootmgr # EFI boot manager
-        sshfs # direct
+        sshfs # direct [cross]
+        nerdfetch # for fun [check]
     ];
 
     # For below
