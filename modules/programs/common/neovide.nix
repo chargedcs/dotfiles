@@ -1,12 +1,21 @@
-{ config, pkgs, nixDotsDirectory, ... }:
+{ config, pkgs, nixDotsDirectory, hostname, ... }:
 
 {
     programs.neovide = {
         enable = true;
 
         settings.font = {
-            normal = [ "JetBrainsMono Nerd Font" ]; # ensure installed
-            size = 12.0;
+            normal = if hostname == "volt" 
+                then [ "JetBrainsMono Nerd Font" ]
+            else if hostname == "surge" 
+                then [ "Agave Permissive Nerd Font" ] # custom patched font
+            else [ "monospace" ]; 
+
+            size = if hostname == "volt" 
+                then 12
+            else if hostname == "surge" 
+                then 14 # custom patched font
+            else 12; 
         };
     }; 
 }

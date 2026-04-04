@@ -7,7 +7,7 @@
     nixpkgs.overlays = [
         (final: prev: {
             dwm = prev.dwm.overrideAttrs (old: {
-                src = /home/${username}/.config/dwm;
+                src = /home/${username}/.config/suckless/dwm;
                 buildInputs = old.buildInputs ++ [ pkgs.libxcursor ];
             });
         })

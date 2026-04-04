@@ -6,7 +6,7 @@
 
     # SETTINGS
     opts = {
-        guifont = "JetBrainsMono Nerd Font:h12"; # also set in neovide config (neovide.nix)
+        # guifont = "JetBrainsMono Nerd Font:h12"; # also set in neovide config (neovide.nix)
 
         # line numbers
         number = true;
