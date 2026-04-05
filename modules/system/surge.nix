@@ -66,7 +66,6 @@
 
         # for dwm
         fastcompmgr
-        dmenu
         xclip
         scrot
     ]; 
