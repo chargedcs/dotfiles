@@ -82,6 +82,7 @@
 
         # Compilers:
         gcc # initially needed by nvim, but I'd assume this is useful for other compilation [cross | libc]
+        musl # permissive alternative to the above :) [check]
         cmake # initally needed by emacs, but I'd assume this is useful for other compilation
 
         # FOSS clients for proprietary software

@@ -29,6 +29,7 @@
         colorizer.enable = true; # Hex Codes
         which-key.enable = true; # from Emacs
         web-devicons.enable = true; # dependencies for packages I can't remember
+        wakatime.enable = true; # coding time :)
     }; 
 
 }

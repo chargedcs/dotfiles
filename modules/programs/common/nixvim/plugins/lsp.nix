@@ -15,6 +15,7 @@
                 pyright.enable = true;
                 jsonls.enable = true;
                 nixd.enable = true;
+                clangd.enable = true;
             };
         };
 
