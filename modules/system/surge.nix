@@ -68,6 +68,7 @@
         fastcompmgr
         xclip
         scrot
+        slock
     ]; 
 }
 

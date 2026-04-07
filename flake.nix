@@ -20,6 +20,7 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         nixvim.url = "github:nix-community/nixvim";
+        cysinfo.url = "git+https://codeberg.org/charged/cysinfo.git"; # my own!!
     };
 
     outputs = { self, nixpkgs, ... }@inputs:

@@ -114,6 +114,9 @@
         supertux # FOS Super Mario Bros alternative [cross]
         supertuxkart # FOS Mario Kart alternative [cross]
 
+        # My own program :)
+        inputs.cysinfo.packages.${pkgs.system}.default
+
         # Misc Packages:
         curl # downloads files from specified URLs [check]
         git # version control software [cross | got]
