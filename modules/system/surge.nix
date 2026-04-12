@@ -78,6 +78,7 @@
         vscode-langservers-extracted # html server
         tmux # for window management
         fzf # fzf plugin
+        wakatime-cli # wakapi for kakoune
 
         clang-tools # C server | REMOVE ON BSD 
     ]; 
