@@ -65,10 +65,21 @@
         krita
 
         # for dwm
-        fastcompmgr
-        xclip
-        scrot
-        slock
+        fastcompmgr# compositor
+        xclip# clipboard
+        scrot# screenshot
+        slock# suckless locking
+
+        # for kakoune
+        kakoune # the editor itself
+        kakoune-lsp# server manager
+        pyright # python server
+        nil # nix server 
+        vscode-langservers-extracted # html server
+        tmux # for window management
+        fzf # fzf plugin
+
+        clang-tools # C server | REMOVE ON BSD 
     ]; 
 }
 
