@@ -80,7 +80,11 @@
         fzf # fzf plugin
         wakatime-cli # wakapi for kakoune
 
-        clang-tools # C server | REMOVE ON BSD 
+        clang-tools # C server | REMOVE ON BSD
+
+
+        # testing
+        ladybird
     ]; 
 }
 

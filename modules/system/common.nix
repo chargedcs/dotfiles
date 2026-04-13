@@ -150,29 +150,7 @@
         efibootmgr # EFI boot manager
         sshfs # direct [cross]
         nerdfetch # for fun [check]
+        taskwarrior3 # tasks ?
     ];
-
-    # For below
-    programs.fuse.userAllowOther = true;
-
-    fileSystems = {
-        # Mounting org files
-        "/home/${username}/.extra" = {
-            device = "${username}@jolt:/mnt/nextcloud-data/files/Extra";
-            fsType = "fuse.sshfs";
-            options = [
-                "noauto"
-                "x-systemd.automount"
-                "x-systemd.idle-timeout=600"
-                "_netdev"
-                "reconnect"
-                "ServerAliveInterval=15"
-                "IdentityFile=/home/${username}/.ssh/id_ed25519"
-                "allow_other"
-                "uid=1000"
-                "gid=1000"
-            ];
-        };
-    };
 }
 
