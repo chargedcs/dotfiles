@@ -130,7 +130,6 @@
         # Free & source games!
         luanti # FOS Minecraft alternative [cross]
         supertux # FOS Super Mario Bros alternative [cross]
-        supertuxkart # FOS Mario Kart alternative [cross]
 
         # My own program :)
         inputs.cysinfo.packages.${pkgs.system}.default
@@ -148,9 +147,6 @@
         obs-studio # screen recording software
         wdisplays # GUI display software for wayland
         efibootmgr # EFI boot manager
-        sshfs # direct [cross]
-        nerdfetch # for fun [check]
-        taskwarrior3 # tasks ?
     ];
 }
 
