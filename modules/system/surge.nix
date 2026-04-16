@@ -64,6 +64,11 @@
         puddletag
         krita
 
+
+        ## FREDOTS PROJECT ##
+        # More info on the repo I have for it on Codeberg.
+        # dwm is also in this file, near the top
+
         # for dwm
         fastcompmgr# compositor
         xclip# clipboard
@@ -79,12 +84,18 @@
         tmux # for window management
         fzf # fzf plugin
         wakatime-cli # wakapi for kakoune
+        black # python formatting/indenting
+        shfmt # sh/ksh/bash formatting/indenting
 
-        clang-tools # C server | REMOVE ON BSD
-
+        # for kakoune, but not copyfree | may contain Apache/weak copyleft
+        clang-tools # C server | a part of OpenBSD [Apache 2.0, LLVM]
+        nixfmt # Nix formatting/indenting | realistically won't be needed on BSD [MPL]
+        prettier # HTML/CSS formatting/inndenting | mostly copyfree, has 1 or 2 MPL deps
 
         # testing
-        ladybird
+        ladybird # an effort to make a fully permissively licensed browser
+
+        #####################
     ]; 
 }
 
