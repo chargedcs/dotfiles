@@ -9,23 +9,23 @@
   programs.alacritty = {
     enable = true;
     settings = {
-      window.opacity = 0.95;
+      window.opacity = 1;
       window.dynamic_padding = true;
 
       font = {
         normal = {
-          family = "JetbrainsMono Nerd Font";
+          family = "Agave Permissive Nerd Font";
           style = "Regular";
         };
         bold = {
-          family = "JetbrainsMono Nerd Font";
+          family = "Agave Permissive Nerd Font";
           style = "Bold";
         };
         italic = {
-          family = "JetbrainsMono Nerd Font";
+          family = "Agave Permissive Nerd Font";
           style = "Italic";
         };
-        size = 11;
+        size = 14;
       };
       cursor = {
         style = {
@@ -33,28 +33,8 @@
         };
       };
       colors = {
-        bright = {
-          black = "#44475a";
-          blue = "#d6acff";
-          cyan = "#a4ffff";
-          green = "#69ff94";
-          magenta = "#ff92df";
-          red = "#ff6e6e";
-          white = "#ffffff";
-          yellow = "#ffffa5";
-        };
-        normal = {
-          black = "#0d0d0d";
-          blue = "#bd93f9";
-          cyan = "#8be9fd";
-          green = "#50fa7b";
-          magenta = "#ff79c6";
-          red = "#ff5555";
-          white = "#f8f8f2";
-          yellow = "#f1fa8c";
-        };
         primary = {
-          background = "#191724";
+          background = "#222222";
           bright_foreground = "#ffffff";
           foreground = "#f8f8f2";
         };
@@ -63,7 +43,7 @@
           text = "CellBackground";
         };
         selection = {
-          background = "#21222c";
+          background = "#595959";
           text = "CellForeground";
         };
         vi_mode_cursor = {
