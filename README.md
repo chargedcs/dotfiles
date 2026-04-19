@@ -9,6 +9,7 @@ Above: My ThinkPad desktop setup with SwayFX, Waybar & Nixvim.
 > - You can change hostname and username. Both are mentioned once in `flake.nix`.
 > - As of February 2026, my Dotfiles are now setup for multiple hosts meaning you will need to understand how to modify the configuration to match yours, while picking one of my configs to use.
 > - This repo is expected to be cloned in the home directory. I personally use `~/.nixdots/`.
+> - This configuration contains a custom systemd service that mounts my server's directories to `/home/${username}/.extra/`. You will likely need to remove this part.
 
 ## Using my Dotfiles
 NixOS makes this easy! Simply clone the repository:

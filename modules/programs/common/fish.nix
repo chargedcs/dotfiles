@@ -3,7 +3,7 @@
 {
     programs.fish = {
         enable = true;
-        shellInit = "set fish_greeting\nstarship init fish | source";
+        shellInit = "set fish_greeting\nstarship init fish | source\ncolorscript random";
         shellAliases = {
             colourscript = "colorscript";
 
