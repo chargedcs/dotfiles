@@ -66,6 +66,7 @@ in
             package = pkgs.orchis-theme;
             name = "Orchis-Red-Dark";
         };
+        gtk4.theme = config.gtk.theme;
         iconTheme = {
             package = pkgs.tela-icon-theme;
             name = "Tela-red-dark";

@@ -7,21 +7,7 @@
 
 {
   programs.hyprland.enable = true; # hyprland for surge
-
-  # trying dwm for a bit
-  nixpkgs.overlays = [
-    (final: prev: {
-      dwm = prev.dwm.overrideAttrs (old: {
-        src = /home/${username}/.config/suckless/dwm;
-        buildInputs = old.buildInputs ++ [ pkgs.libxcursor ];
-      });
-    })
-  ];
-
-  services.xserver = {
-    #enable = true; # already enabled in common.nix
-    windowManager.dwm.enable = true;
-  };
+  programs.niri.enable = true; # niri for surge
 
   services.hardware.openrgb.enable = true; # fan RGB colours
   hardware.openrazer.enable = true; # razer mouse
@@ -37,7 +23,7 @@
   # filetransfer
   services.usbmuxd.enable = true;
 
-  # games
+  # games [NONFREE]
   programs.steam.enable = true;
 
   # Graphics settings
@@ -66,39 +52,6 @@
     # Misc
     sddm-astronaut
     gamescope
-    puddletag
     krita
-
-    ## FREDOTS PROJECT ##
-    # More info on the repo I have for it on Codeberg.
-    # dwm is also in this file, near the top
-
-    # for dwm
-    xcompmgr # compositor
-    xclip # clipboard
-    scrot # screenshot
-    slock # suckless locking
-
-    # for kakoune
-    kakoune # the editor itself
-    kakoune-lsp # server manager
-    pyright # python server
-    nil # nix server
-    vscode-langservers-extracted # html server
-    tmux # for window management
-    fzf # fzf plugin
-    wakatime-cli # wakapi for kakoune
-    black # python formatting/indenting
-    shfmt # sh/ksh/bash formatting/indenting
-
-    # for kakoune, but not copyfree | may contain Apache/weak copyleft
-    clang-tools # C server | a part of OpenBSD [Apache 2.0, LLVM]
-    nixfmt # Nix formatting/indenting | realistically won't be needed on BSD [MPL]
-    prettier # HTML/CSS formatting/inndenting | mostly copyfree, has 1 or 2 MPL deps
-
-    # testing
-    ladybird # an effort to make a fully permissively licensed browser
-
-    #####################
   ];
 }

@@ -55,7 +55,7 @@
   programs.fish.enable = true; # Fish is also enabled in home manager, but is listed here as the line below requires it.
   users.defaultUserShell = pkgs.fish;
 
-  # Browsers, I mainly use Firefox, however Brave is there as a Chromium based fallback.
+  # Browsers, I mainly use Firefox.
   programs.firefox.enable = true;
   # KDE Connect to integrate with my phone.
   programs.kdeconnect.enable = true;
@@ -70,29 +70,21 @@
   services.blueman.enable = true;
   hardware.bluetooth.enable = true;
 
-  # Keyring
-  services.gnome.gnome-keyring.enable = true;
-
   # Fonts
   fonts.packages = with pkgs; [
     noto-fonts-color-emoji
-    ubuntu-sans
-    ubuntu-sans-mono
-    nerd-fonts.ubuntu
-    nerd-fonts.jetbrains-mono
+    ubuntu-sans # fallback for no nerd
+    ubuntu-sans-mono # font for common rofi
+    nerd-fonts.ubuntu # main font for surge
+    nerd-fonts.jetbrains-mono # main coding font for common
     hack-font
-    nerd-fonts.iosevka
+    nerd-fonts.iosevka # main font for volt
   ];
 
   # Allow non-free :(
   nixpkgs.config.allowUnfree = true;
 
   environment.systemPackages = with pkgs; [
-    # LEGEND
-    # [cross] --> copyleft/non-copyfree certified
-    # [cross | alternative] --> see above + copyfree.org certified licensed alternative
-    # [check] --> fully copyfree.org certified licensed
-
     # Packages for seamless file transfer with Android and iOS:
     ifuse
     libimobiledevice
@@ -126,7 +118,7 @@
     mpv # video player
 
     # Themes
-    capitaine-cursors # cursor theme [cross]
+    capitaine-cursors # cursor theme
 
     # File Management
     pcmanfm # minimal file manager that isn't affiliated with any desktop environment
@@ -135,26 +127,26 @@
 
     # Android USB tethering tools
     android-tools
-    scrcpy # Android screen mirroring software [cross]
+    scrcpy # Android screen mirroring software
 
     # Open source conversation
-    element-desktop # FOSS Discord alternative [cross]
-    gajim # XMPP clients [cross]
+    element-desktop # FOSS Discord alternative
+    gajim # XMPP clients
 
     # Free & source games!
-    luanti # FOS Minecraft alternative [cross]
-    supertux # FOS Super Mario Bros alternative [cross]
+    luanti # FOS Minecraft alternative
+    supertux # FOS Super Mario Bros alternative
 
     # Syncing
-    rclone # mounting remote filesystems [check]
-    openrsync # to send to OpenBSD [check]
+    rclone # mounting remote filesystems
+    openrsync # to send to OpenBSD
 
     # My own program :)
-    inputs.cysinfo.packages.${pkgs.system}.default
+    inputs.cysinfo.packages.${pkgs.stdenv.hostPlatform.system}.default
 
     # Misc Packages:
-    curl # downloads files from specified URLs [check]
-    git # version control software [cross | got]
+    curl # downloads files from specified URLs
+    git # version control software
     swaybg # background setting tool for wayland
     bottom # fancy top replacement
     xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
@@ -165,6 +157,6 @@
     obs-studio # screen recording software
     wdisplays # GUI display software for wayland
     efibootmgr # EFI boot manager
-    dwt1-shell-color-scripts # DistroTube colour scripts :) [check]
+    dwt1-shell-color-scripts # DistroTube colour scripts :)
   ];
 }

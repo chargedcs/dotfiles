@@ -9,23 +9,23 @@
   programs.alacritty = {
     enable = true;
     settings = {
-      window.opacity = 1;
+      window.opacity = 0.975;
       window.dynamic_padding = true;
 
       font = {
         normal = {
-          family = "Agave Permissive Nerd Font";
+          family = "JetBrains Mono Nerd Font";
           style = "Regular";
         };
         bold = {
-          family = "Agave Permissive Nerd Font";
+          family = "JetBrains Mono Nerd Font";
           style = "Bold";
         };
         italic = {
-          family = "Agave Permissive Nerd Font";
+          family = "JetBrains Mono Nerd Font";
           style = "Italic";
         };
-        size = 14;
+        size = 12;
       };
       cursor = {
         style = {
@@ -33,8 +33,28 @@
         };
       };
       colors = {
+        bright = {
+          black = "#44475a";
+          blue = "#d6acff";
+          cyan = "#a4ffff";
+          green = "#69ff94";
+          magenta = "#ff92df";
+          red = "#ff6e6e";
+          white = "#ffffff";
+          yellow = "#ffffa5";
+        };
+        normal = {
+          black = "#0d0d0d";
+          blue = "#bd93f9";
+          cyan = "#8be9fd";
+          green = "#50fa7b";
+          magenta = "#ff79c6";
+          red = "#ff5555";
+          white = "#f8f8f2";
+          yellow = "#f1fa8c";
+        };
         primary = {
-          background = "#222222";
+          background = "#12121c";
           bright_foreground = "#ffffff";
           foreground = "#f8f8f2";
         };
