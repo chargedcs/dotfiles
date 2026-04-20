@@ -13,7 +13,7 @@ let
     right  = "l";
 
     # Default programs (nixified)
-    term = "${pkgs.ghostty}/bin/ghostty";
+    term = "${pkgs.alacritty}/bin/alacritty";
     menu = "${pkgs.rofi}/bin/rofi -show drun";
 in
     {
@@ -206,6 +206,8 @@ in
                 { command = "${pkgs.waybar}/bin/waybar"; }
                 { command = "${pkgs.networkmanagerapplet}/bin/nm-applet"; }
                 { command = "${pkgs.fcitx5}/bin/fcitx5"; }
+                { command = "${pkgs.fuse}/bin/fusermount -u -z ~/.extra || true"; }
+                { command = "${pkgs.rclone}/bin/rclone mount jolt:/home/${username}/.extra/ ~/.extra/ --config ~/.config/rclone/rclone.conf --vfs-cache-mode writes --daemon"; }
             ];
         };  
     };
