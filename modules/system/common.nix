@@ -1,162 +1,179 @@
 {
-  pkgs,
-  username,
-  inputs,
-  ...
+pkgs,
+username,
+hostname,
+inputs,
+...
 }:
 
 {
-  time.timeZone = "America/Toronto";
+    imports = [
+        ./${hostname}.nix
+    ];
 
-  # locale
-  i18n = {
-    defaultLocale = "en_CA.UTF-8";
+    time.timeZone = "America/Toronto";
 
-    # extra options the line above may have missed
-    extraLocaleSettings = {
-      LC_ADDRESS = "en_CA.UTF-8";
-      LC_IDENTIFICATION = "en_CA.UTF-8";
-      LC_MEASUREMENT = "en_CA.UTF-8";
-      LC_MONETARY = "en_CA.UTF-8";
-      LC_NAME = "en_CA.UTF-8";
-      LC_NUMERIC = "en_CA.UTF-8";
-      LC_PAPER = "en_CA.UTF-8";
-      LC_TELEPHONE = "en_CA.UTF-8";
-      LC_TIME = "en_CA.UTF-8";
+    # locale
+    i18n = {
+        defaultLocale = "en_CA.UTF-8";
+
+        # extra options the line above may have missed
+        extraLocaleSettings = {
+            LC_ADDRESS = "en_CA.UTF-8";
+            LC_IDENTIFICATION = "en_CA.UTF-8";
+            LC_MEASUREMENT = "en_CA.UTF-8";
+            LC_MONETARY = "en_CA.UTF-8";
+            LC_NAME = "en_CA.UTF-8";
+            LC_NUMERIC = "en_CA.UTF-8";
+            LC_PAPER = "en_CA.UTF-8";
+            LC_TELEPHONE = "en_CA.UTF-8";
+            LC_TIME = "en_CA.UTF-8";
+        };
     };
-  };
 
-  nix.settings.experimental-features = [
-    "nix-command"
-    "flakes"
-  ];
+    nix.settings.experimental-features = [
+        "nix-command"
+        "flakes"
+    ];
 
-  # internet
-  networking.networkmanager.enable = true;
+    # internet
+    networking.hostName = hostname; 
+    networking.networkmanager.enable = true;
 
-  # uses variable
-  users.users.${username} = {
-    isNormalUser = true;
-    extraGroups = [
-      "wheel"
-      "networkmanager"
-      "input"
-      "libvirtd"
-      "openrazer"
-    ]; # openrazer, libvirtd are only for surge
-  };
+    # uses variable
+    users.users.${username} = {
+        isNormalUser = true;
+        extraGroups = [
+            "wheel"
+            "networkmanager"
+            "input"
+            "libvirtd"
+            "openrazer"
+        ]; # openrazer, libvirtd are only for surge
+    };
 
-  services.xserver.enable = true; # don't use x11, but needed for xwayland fallback
+    services.xserver.enable = true; # don't use x11, but needed for xwayland fallback
 
-  services.tailscale.enable = true; # to access server without port forwarding
+    services.tailscale.enable = true; # to access server without port forwarding
 
-  security.rtkit.enable = true; # audio related iirc
+    security.rtkit.enable = true; # audio related iirc
 
-  programs.fish.enable = true; # Fish is also enabled in home manager, but is listed here as the line below requires it.
-  users.defaultUserShell = pkgs.fish;
+    programs.fish.enable = true; # Fish is also enabled in home manager, but is listed here as the line below requires it.
+    users.defaultUserShell = pkgs.fish;
 
-  # Browsers, I mainly use Firefox.
-  programs.firefox.enable = true;
-  # KDE Connect to integrate with my phone.
-  programs.kdeconnect.enable = true;
-  # Done for Universal Android Debloater GUI
-  programs.nix-ld.enable = true;
+    # Browsers, I mainly use Firefox.
+    programs.firefox.enable = true;
+    # KDE Connect to integrate with my phone.
+    programs.kdeconnect.enable = true;
+    # Done for Universal Android Debloater GUI
+    programs.nix-ld.enable = true;
 
-  # A service used to make file transfer with iOS and Android, see below for more packages on this subject.
-  services.gvfs.enable = true;
-  services.udisks2.enable = true;
+    # A service used to make file transfer with iOS and Android, see below for more packages on this subject.
+    services.gvfs.enable = true;
+    services.udisks2.enable = true;
 
-  # Bluetooth
-  services.blueman.enable = true;
-  hardware.bluetooth.enable = true;
+    # Bluetooth
+    services.blueman.enable = true;
+    hardware.bluetooth.enable = true;
 
-  # Fonts
-  fonts.packages = with pkgs; [
-    noto-fonts-color-emoji
-    ubuntu-sans # fallback for no nerd
-    ubuntu-sans-mono # font for common rofi
-    nerd-fonts.ubuntu # main font for surge
-    nerd-fonts.jetbrains-mono # main coding font for common
-    hack-font
-    nerd-fonts.iosevka # main font for volt
-  ];
+    # Fonts
+    fonts.packages = with pkgs; [
+        noto-fonts-color-emoji
+        ubuntu-sans # fallback for no nerd
+        ubuntu-sans-mono # font for common rofi
+        nerd-fonts.ubuntu # main font for surge
+        nerd-fonts.jetbrains-mono # main coding font for common
+        hack-font
+        nerd-fonts.iosevka # main font for volt
+    ];
 
-  # Allow non-free :(
-  nixpkgs.config.allowUnfree = true;
+    # Allow non-free :(
+    nixpkgs.config.allowUnfree = true;
 
-  environment.systemPackages = with pkgs; [
-    # Packages for seamless file transfer with Android and iOS:
-    ifuse
-    libimobiledevice
-    simple-mtpfs
-    jmtpfs
+    environment.systemPackages = with pkgs; [
+        # Packages for seamless file transfer with Android and iOS:
+        ifuse
+        libimobiledevice
+        simple-mtpfs
+        jmtpfs
 
-    # Packages to get Jekyll: a markdown to HTML site maker working:
-    ruby
-    bundler
-    jekyll
+        # Packages to get Jekyll: a markdown to HTML site maker working:
+        ruby
+        bundler
+        jekyll
 
-    # Proprietary (nonfree) software:
-    discord # communication [cross | discord.com/app]
-    spotify # music [cross | open.spotify.com]
+        # Proprietary (nonfree) software:
+        discord # communication [cross | discord.com/app]
+        spotify # music [cross | open.spotify.com]
 
-    # Wayland screenshot software:
-    gscreenshot # GUI
-    wl-clipboard # required for gscreenshot to copy screenshot
+        # Wayland screenshot software:
+        gscreenshot # GUI
+        wl-clipboard # required for gscreenshot to copy screenshot
 
-    # Compilers:
-    gcc # initially needed by nvim, but I'd assume this is useful for other compilation [cross | libc]
-    musl # permissive alternative to the above :) [check]
-    cmake # initally needed by emacs, but I'd assume this is useful for other compilation
+        # Compilers:
+        gcc # initially needed by nvim, but I'd assume this is useful for other compilation [cross | libc]
+        musl # permissive alternative to the above :) [check]
+        cmake # initally needed by emacs, but I'd assume this is useful for other compilation
 
-    # FOSS clients for proprietary software
-    telegram-desktop # application is open source, it connects to Telegram however, which is proprietary
-    prismlauncher # the launcher itself is free software, but it manages Minecraft, which isnt
+        # FOSS clients for proprietary software
+        telegram-desktop # application is open source, it connects to Telegram however, which is proprietary
+        prismlauncher # the launcher itself is free software, but it manages Minecraft, which isnt
 
-    # Media
-    feh # [check]
-    mpv # video player
+        # Media
+        feh # [check]
+        mpv # video player
 
-    # Themes
-    capitaine-cursors # cursor theme
+        # Themes
+        capitaine-cursors # cursor theme
 
-    # File Management
-    pcmanfm # minimal file manager that isn't affiliated with any desktop environment
-    lsd # fancy ls replacement with colours and stuff
-    kdePackages.ark # KDE's archive tool
+        # File Management
+        pcmanfm # minimal file manager that isn't affiliated with any desktop environment
+        lsd # fancy ls replacement with colours and stuff
+        kdePackages.ark # KDE's archive tool
 
-    # Android USB tethering tools
-    android-tools
-    scrcpy # Android screen mirroring software
+        # Android USB tethering tools
+        android-tools
+        scrcpy # Android screen mirroring software
 
-    # Open source conversation
-    element-desktop # FOSS Discord alternative
-    gajim # XMPP clients
+        # Open source conversation
+        element-desktop # FOSS Discord alternative
+        gajim # XMPP clients
 
-    # Free & source games!
-    luanti # FOS Minecraft alternative
-    supertux # FOS Super Mario Bros alternative
+        # Free & source games!
+        luanti # FOS Minecraft alternative
+        supertux # FOS Super Mario Bros alternative
 
-    # Syncing
-    rclone # mounting remote filesystems
-    openrsync # to send to OpenBSD
+        # Syncing
+        rclone # mounting remote filesystems
+        openrsync # to send to OpenBSD
 
-    # My own program :)
-    inputs.cysinfo.packages.${pkgs.stdenv.hostPlatform.system}.default
+        # My own program :)
+        inputs.cysinfo.packages.${pkgs.stdenv.hostPlatform.system}.default
 
-    # Misc Packages:
-    curl # downloads files from specified URLs
-    git # version control software
-    swaybg # background setting tool for wayland
-    bottom # fancy top replacement
-    xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
-    networkmanagerapplet # tray icon for wifi, etc.
-    cpu-x # system info via GUI, but mainly used by me for CPU temp
-    xdg-ninja # CLI tool used to help me see how XDG compliant my configs are
-    pavucontrol # GUI pulseaudio volume control
-    obs-studio # screen recording software
-    wdisplays # GUI display software for wayland
-    efibootmgr # EFI boot manager
-    dwt1-shell-color-scripts # DistroTube colour scripts :)
-  ];
+        # Misc Packages:
+        curl # downloads files from specified URLs
+        git # version control software
+        swaybg # background setting tool for wayland
+        bottom # fancy top replacement
+        xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
+        networkmanagerapplet # tray icon for wifi, etc.
+        cpu-x # system info via GUI, but mainly used by me for CPU temp
+        xdg-ninja # CLI tool used to help me see how XDG compliant my configs are
+        pavucontrol # GUI pulseaudio volume control
+        obs-studio # screen recording software
+        wdisplays # GUI display software for wayland
+        efibootmgr # EFI boot manager
+        dwt1-shell-color-scripts # DistroTube colour scripts :)
+    ];
+
+
+    home-manager = {
+        extraSpecialArgs = { inherit inputs hostname username; };
+        users = {
+            "${username}" = import ../../modules/home/common.nix;
+        };
+        useGlobalPkgs = true;
+        useUserPackages = true;
+        backupFileExtension = "old";
+    };  
 }

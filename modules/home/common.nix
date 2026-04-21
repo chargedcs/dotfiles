@@ -1,12 +1,3 @@
-###############################################
-#      /  /       charged                     #
-#   /        /    --------                    #
-#  /          /   Find me through my website: #
-#  /          /   charged1.ca 	              #
-#   /        /    --------                    #
-#      /  /       Please read before you use. #
-###############################################
-
 # "inputs" taking in the Nixvim input from flake.nix
 { config, pkgs, username, hostname, inputs, ... }:
 
@@ -18,18 +9,30 @@ in
     # Defining variables for later use
     home.username = "${username}";
     home.homeDirectory = "/home/${username}";
-    home.stateVersion = "25.05"; # I'm pretty sure I'm not supposed to change this, but not sure 
+    home.stateVersion = "25.05"; # do not change, this is the first version I ever used 
 
     #home.packages = with pkgs; [
     #   
     #];
 
+    _module.args.nixDotsDirectory = "${config.home.homeDirectory}/.nixdots"; # making a module thing variable idk
+
     # NOTE TO SELF: these relative links only work when Nix knows all these files have been added to the repo. Until a new file has been git added to the repo, it won't be recognized.
     imports = [
-        ../../modules/default.nix
+        ./${hostname}.nix # depending on what the user is using
 
-        # Only thing volt has that surge doesn't.
-        ../../modules/programs/${hostname}/sway.nix
+        # Main programs
+        ../programs/common/starship.nix
+        ../programs/common/fastfetch.nix
+        ../programs/common/hyprlock.nix
+        ../programs/common/neovide.nix
+        ../programs/common/nixvim/default.nix
+        (import ../programs/common/fish.nix { inherit config pkgs nixDotsDirectory; }) # Programs that need access to the dotfiles directory will need this.
+        ../programs/${hostname}/alacritty.nix
+        ../programs/${hostname}/waybar.nix
+        ../programs/${hostname}/rofi.nix
+        ../programs/${hostname}/dunst.nix
+        ../programs/${hostname}/ghostty.nix
 
         # Nixvim 
         inputs.nixvim.homeModules.nixvim
@@ -59,21 +62,6 @@ in
         HYPRLAND_DEBUG="full_cm_pronto=true"; # surge
     };
 
-    # GTK theme, cursor and font set all from Nix :)
-    gtk = {
-        enable = true;
-        theme = {
-            package = pkgs.orchis-theme;
-            name = "Orchis-Red-Dark";
-        };
-        gtk4.theme = config.gtk.theme;
-        iconTheme = {
-            package = pkgs.tela-icon-theme;
-            name = "Tela-red-dark";
-        };
-        font.name = "Iosevka Nerd Font";
-    };
-
     # fcitx5 is a method of managing keyboards, an alternative to ibus. Allows me to use openbangla (Bangla) keyboard.
     i18n.inputMethod = {
         enable = true;
@@ -93,3 +81,4 @@ in
     # Let Home Manager install and manage itself
     programs.home-manager.enable = true;
 }
+

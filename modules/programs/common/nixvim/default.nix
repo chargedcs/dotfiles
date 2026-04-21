@@ -19,10 +19,8 @@
         ];
 
         # THEME BASED ON HOSTNAME
-        # colorschemes.gruvbox-material.enable = hostname == "volt";
-        # colorschemes.tokyonight.enable = hostname == "surge";
-
-        colorschemes.gruvbox-material.enable = true;
+        colorschemes.gruvbox-material.enable = hostname == "volt";
+        colorschemes.tokyonight.enable = hostname == "surge";
 
         # PULL FROM GITHUB
         # extraPlugins = [];

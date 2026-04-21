@@ -10,18 +10,12 @@
 { config, lib, pkgs, inputs, username, hostname, ... }:
 
 {
-    imports = [ 
-        /etc/nixos/hardware-configuration.nix # hardcoded, but hardware configuration is usually here anyway
-        ../../modules/system/common.nix
-        ../../modules/system/${hostname}.nix
-    ];
-
     # systemd-boot
     boot = {
         loader = {
             systemd-boot.enable = true;
             efi.canTouchEfiVariables = true;
-            systemd-boot.consoleMode = "max"; # fix resolution for systemd-boot
+            # systemd-boot.consoleMode = "max"; # fix resolution for systemd-boot
             timeout = 0; # skip systemd-boot and go straight to splash
         };
 
@@ -44,34 +38,18 @@
         ];
     };
 
-    networking.hostName = hostname; 
-
-    # Setup SDDM
-    services.displayManager.sddm = {
+    # Setup Greetd
+    # I used this to help me: https://discourse.nixos.org/t/how-do-i-make-hyprland-work-with-greetd-or-ly-if-possible/70826/3 
+    services.greetd = {
         enable = true;
-        wayland = {
-            enable = true; # force wayland version of SDDM
-        };
-        package = pkgs.kdePackages.sddm; # specify which package to use as SDDM
 
-        # Dependencies for SDDM
-        extraPackages = with pkgs; [
-            kdePackages.qtsvg
-            kdePackages.qtmultimedia
-            kdePackages.qtvirtualkeyboard
-        ];
-        theme = "sddm-astronaut-theme"; # SDDM theme, this is a package
-    };
-
-    home-manager = {
-        extraSpecialArgs = { inherit inputs hostname username; };
-        users = {
-            "${username}" = import ./home.nix;
+        settings = {
+            default_session = {
+                command = lib.mkDefault "${pkgs.tuigreet}/bin/tuigreet --time --cmd 'systemd-run --user --scope --unit=sway sway' --user-menu --user-menu-min-uid 1000";
+                user = username;
+            };
         };
-        useGlobalPkgs = true;
-        useUserPackages = true;
-        backupFileExtension = "old";
-    };
+    }; 
 
     # 16 GB swapfile
     swapDevices = [ {

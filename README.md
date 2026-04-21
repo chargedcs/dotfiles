@@ -9,7 +9,7 @@ Above: My ThinkPad desktop setup with SwayFX, Waybar & Nixvim.
 > - You can change hostname and username. Both are mentioned once in `flake.nix`.
 > - As of February 2026, my Dotfiles are now setup for multiple hosts meaning you will need to understand how to modify the configuration to match yours, while picking one of my configs to use.
 > - This repo is expected to be cloned in the home directory. I personally use `~/.nixdots/`.
-> - This configuration contains a custom systemd service that mounts my server's directories to `/home/${username}/.extra/`. You will likely need to remove this part.
+> - This configuration contains an autostart command with `rclone` that mounts my server's directories to `/home/${username}/.extra/`. You will likely need to remove this part.
 
 ## Using my Dotfiles
 NixOS makes this easy! Simply clone the repository:
@@ -39,6 +39,4 @@ This config is setup with 2 types of config files:
 Before using NixOS (2025 & earlier), I managed configurations using the Git bare method. Those configurations are located [here](https://codeberg.org/charged/Dotfiles/src/branch/legacy).
 
 ## Licence
-~~My Dotfiles are permissively free & open source! This repository is licensed under the MIT license.~~
-
-My Dotfiles have been liberated! This repository is licensed under the [Unlicense](./LICENCE).
+My dotfiles are licensed with the [Unlicense](./LICENCE).

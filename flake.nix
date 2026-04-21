@@ -33,7 +33,9 @@
                 specialArgs = { inherit inputs username hostname; };
 
                 modules = [
-                    ./hosts/${hostname}/configuration.nix
+                    /etc/nixos/hardware-configuration.nix # hardcoded, but this file is usually here anyway
+                    ./hosts/${hostname}.nix
+                    ./modules/system/common.nix
                     inputs.home-manager.nixosModules.default
                 ];
             };
