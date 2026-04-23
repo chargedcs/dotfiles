@@ -20,8 +20,8 @@
         src = pkgs.fetchFromGitHub {
             owner = "akinsho";
             repo = "org-bullets.nvim";
-            rev = "46ae687e22192fb806b5977d664ec98af9cf74f6"; # This is the latest commit (23/01/2025) as of 22/02/2026.
-            hash = "sha256-cRcO0TDY0v9c/H5vQ1v96WiEkIhJDZkPcw+P58XNL9w=";
+            rev = "503fe053550879cc202086a40454e46a87c41ddb"; # This is the latest commit (24/03/2026) as of 23/04/2026
+            hash = "sha256-Tgeqr/Zd1hJXXaln4XWGS5aZqypnpfNxgO/+pQVk7jg=";
         };
     })];
 
