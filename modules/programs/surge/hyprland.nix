@@ -137,13 +137,13 @@ username,
             # INPUT, I DON'T HAVE A TOUCHPAD
             input = {
                 kb_layout = "us";
-                kb_variant = "altgr-intl";  # pour le français
                 follow_mouse = 1;
                 sensitivity = 0;
                 touchpad = {
                     natural_scroll = false;
                 };
             };
+
 
             device = {
                 name = "epic-mouse-v1";

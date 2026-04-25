@@ -11,6 +11,34 @@ inputs,
         ./${hostname}.nix
     ];
 
+    # systemd-boot
+    boot = {
+        loader = {
+            systemd-boot.enable = true;
+            efi.canTouchEfiVariables = true;
+            systemd-boot.consoleMode = "max"; # fix resolution for systemd-boot
+            timeout = 0; # skip systemd-boot and go straight to splash
+        };
+
+        # Splash screen boot
+        plymouth = {
+            enable = true;
+            theme = "bgrt"; # motherboard logo
+        };
+
+        consoleLogLevel = 3;
+        initrd.verbose = false;
+
+        # Parameters, such as quiet and splash
+        kernelParams = [
+            "quiet"
+            "splash"
+            "boot.shell_on_fail"
+            "udev.log_priority=3"
+            "rd.systemd.show_status=auto"
+        ];
+    };
+
     time.timeZone = "America/Toronto";
 
     # locale
@@ -28,6 +56,12 @@ inputs,
             LC_TELEPHONE = "fr_CA.UTF-8";
             LC_TIME = "fr_CA.UTF-8";
         };
+    };
+
+    xdg.portal = {
+        enable = true;
+        extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
+        config.common.default = "*";
     };
 
     nix.settings.experimental-features = [
@@ -165,7 +199,7 @@ inputs,
         dwt1-shell-color-scripts # DistroTube colour scripts :)
     ];
 
-
+    # home manager setup
     home-manager = {
         extraSpecialArgs = { inherit inputs hostname username; };
         users = {
@@ -175,4 +209,13 @@ inputs,
         useUserPackages = true;
         backupFileExtension = "old";
     };  
+
+    # 16 GB swapfile
+    swapDevices = [ {
+        device = "/var/lib/swapfile";
+        size = 16*1024;
+    } ];
+
+    # The version I initially installed NixOS on, so configuration options are recognized.
+    system.stateVersion = "25.05"; 
 }
