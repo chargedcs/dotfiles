@@ -15,19 +15,18 @@ inputs,
 
     # locale
     i18n = {
-        defaultLocale = "en_CA.UTF-8";
+        defaultLocale = "fr_CA.UTF-8"; 
 
-        # extra options the line above may have missed
         extraLocaleSettings = {
-            LC_ADDRESS = "en_CA.UTF-8";
-            LC_IDENTIFICATION = "en_CA.UTF-8";
-            LC_MEASUREMENT = "en_CA.UTF-8";
-            LC_MONETARY = "en_CA.UTF-8";
-            LC_NAME = "en_CA.UTF-8";
-            LC_NUMERIC = "en_CA.UTF-8";
-            LC_PAPER = "en_CA.UTF-8";
-            LC_TELEPHONE = "en_CA.UTF-8";
-            LC_TIME = "en_CA.UTF-8";
+            LC_ADDRESS = "fr_CA.UTF-8";
+            LC_IDENTIFICATION = "fr_CA.UTF-8";
+            LC_MEASUREMENT = "fr_CA.UTF-8";
+            LC_MONETARY = "fr_CA.UTF-8";
+            LC_NAME = "fr_CA.UTF-8";
+            LC_NUMERIC = "fr_CA.UTF-8";
+            LC_PAPER = "fr_CA.UTF-8";
+            LC_TELEPHONE = "fr_CA.UTF-8";
+            LC_TIME = "fr_CA.UTF-8";
         };
     };
 

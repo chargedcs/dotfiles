@@ -55,6 +55,14 @@ username,
                 layout = "scrolling"; # hyprscrolling
             };
 
+            # coming soon to hyprland, just not in the version packaged yet
+            # sets width when in scrolling mode
+            #windowrule = {
+                #name = "firefox_starting_width";
+                #"match:class" = "firefox";
+                #scrolling_width = 1.0;
+                #};
+
             # NICE EXTRAS
             decoration = {
                 rounding = 8;
@@ -129,6 +137,7 @@ username,
             # INPUT, I DON'T HAVE A TOUCHPAD
             input = {
                 kb_layout = "us";
+                kb_variant = "altgr-intl";  # pour le français
                 follow_mouse = 1;
                 sensitivity = 0;
                 touchpad = {
@@ -141,60 +150,61 @@ username,
                 sensitivity = -0.5;
             };
 
-            "$mainMod" = "SUPER";
+            "$mainmod" = "super";
 
-            # BINDINGS
+            # bindings
             bind = [
-                "$mainMod, RETURN, exec, $terminal"
-                "$mainMod, Q, killactive"
-                "$mainMod, L, exec, hyprlock"
-                "$mainMod, V, exec, firefox"
-                "$mainMod SHIFT, V, exec, firefox -P School"
-                "$mainMod SHIFT, SPACE, togglefloating"
-                "$mainMod, D, exec, $menu"
-                "$mainMod, W, exec, rofi -show window"
-                "$mainMod SHIFT, D, exec, $menur"
-                "$mainMod SHIFT, S, exec, $NIX_CONFIG_HOME/assets/rofi/rofi-gscreenshot.sh"
-                "$mainMod SHIFT, Q, exec, $NIX_CONFIG_HOME/assets/rofi/rofi-sleep.sh"
-                "$mainMod, F, fullscreen"
-                "$mainMod, E, exec, neovide"
-                "$mainMod, mouse_down, workspace, e+1"
-                "$mainMod, mouse_up, workspace, e-1"
+                "$mainmod, return, exec, $terminal"
+                "$mainmod, q, killactive"
+                "$mainmod, l, exec, hyprlock"
+                "$mainmod, v, exec, firefox"
+                "$mainmod shift, v, exec, firefox -p school"
+                "$mainmod shift, space, togglefloating"
+                "$mainmod, d, exec, $menu"
+                "$mainmod, w, exec, rofi -show window"
+                "$mainmod shift, d, exec, $menur"
+                "$mainmod shift, s, exec, ${nixDotsDirectory}/assets/rofi/rofi-gscreenshot.sh"
+                "$mainmod shift, q, exec, ${nixDotsDirectory}/assets/rofi/rofi-sleep.sh"
+                "$mainmod, t, exec, ${nixDotsDirectory}/assets/rofi/rofi-wr.sh"
+                "$mainmod, f, fullscreen"
+                "$mainmod, e, exec, neovide"
+                "$mainmod, mouse_down, workspace, e+1"
+                "$mainmod, mouse_up, workspace, e-1"
 
-                "$mainMod, 1, workspace, 1"
-                "$mainMod, 2, workspace, 2"
-                "$mainMod, 3, workspace, 3"
-                "$mainMod, 4, workspace, 4"
-                "$mainMod, 5, workspace, 5"
-                "$mainMod, 6, workspace, 6"
-                "$mainMod, 7, workspace, 7"
-                "$mainMod, 8, workspace, 8"
-                "$mainMod, 9, workspace, 9"
+                "$mainmod, 1, workspace, 1"
+                "$mainmod, 2, workspace, 2"
+                "$mainmod, 3, workspace, 3"
+                "$mainmod, 4, workspace, 4"
+                "$mainmod, 5, workspace, 5"
+                "$mainmod, 6, workspace, 6"
+                "$mainmod, 7, workspace, 7"
+                "$mainmod, 8, workspace, 8"
+                "$mainmod, 9, workspace, 9"
 
-                "$mainMod SHIFT, 1, movetoworkspace, 1"
-                "$mainMod SHIFT, 2, movetoworkspace, 2"
-                "$mainMod SHIFT, 3, movetoworkspace, 3"
-                "$mainMod SHIFT, 4, movetoworkspace, 4"
-                "$mainMod SHIFT, 5, movetoworkspace, 5"
-                "$mainMod SHIFT, 6, movetoworkspace, 6"
-                "$mainMod SHIFT, 7, movetoworkspace, 7"
-                "$mainMod SHIFT, 8, movetoworkspace, 8"
-                "$mainMod SHIFT, 9, movetoworkspace, 9"
+                "$mainmod shift, 1, movetoworkspace, 1"
+                "$mainmod shift, 2, movetoworkspace, 2"
+                "$mainmod shift, 3, movetoworkspace, 3"
+                "$mainmod shift, 4, movetoworkspace, 4"
+                "$mainmod shift, 5, movetoworkspace, 5"
+                "$mainmod shift, 6, movetoworkspace, 6"
+                "$mainmod shift, 7, movetoworkspace, 7"
+                "$mainmod shift, 8, movetoworkspace, 8"
+                "$mainmod shift, 9, movetoworkspace, 9"
 
-                "$mainMod, 0, workspace, 10"
-                "$mainMod SHIFT, 0, movetoworkspace, 10"
+                "$mainmod, 0, workspace, 10"
+                "$mainmod shift, 0, movetoworkspace, 10"
             ];
 
-            # WINDOW RESIZING
+            # window resizing
             bindm = [
-                "$mainMod, mouse:272, movewindow"
-                "$mainMod, mouse:273, resizewindow"
+                "$mainmod, mouse:272, movewindow"
+                "$mainmod, mouse:273, resizewindow"
             ];
 
-            # VOLUME
+            # volume
             bindel = [
-                ",XF86AudioRaiseVolume, exec, wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"
-                ",XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
+                ",xf86audioraisevolume, exec, wpctl set-volume -l 1 @default_audio_sink@ 5%+"
+                ",xf86audiolowervolume, exec, wpctl set-volume @default_audio_sink@ 5%-"
             ];
 
             debug = {
