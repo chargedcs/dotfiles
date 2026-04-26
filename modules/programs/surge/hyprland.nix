@@ -158,7 +158,7 @@ username,
                 "$mainmod, q, killactive"
                 "$mainmod, l, exec, hyprlock"
                 "$mainmod, v, exec, firefox"
-                "$mainmod shift, v, exec, firefox -p school"
+                "$mainmod shift, v, exec, firefox -P School"
                 "$mainmod shift, space, togglefloating"
                 "$mainmod, d, exec, $menu"
                 "$mainmod, w, exec, rofi -show window"
