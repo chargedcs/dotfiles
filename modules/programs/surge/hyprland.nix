@@ -203,8 +203,9 @@ username,
 
             # volume
             bindel = [
-                ",xf86audioraisevolume, exec, wpctl set-volume -l 1 @default_audio_sink@ 5%+"
-                ",xf86audiolowervolume, exec, wpctl set-volume @default_audio_sink@ 5%-"
+                ",XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%+"
+                ",XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"
+                ",XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
             ];
 
             debug = {
