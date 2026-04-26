@@ -1,4 +1,6 @@
 # NixOS Dotfiles
+Version française [ici](./README.fr-CA.md).
+
 This repository contains my personal dotfiles. As it is written declaratively in Nix, it should work on most systems with minimal modification!
 
 ![Volt Scrot](./assets/screenshots/volt_01-03-2026.png)
