@@ -3,8 +3,9 @@
 
 {
     imports = [
-        # Only thing volt has that surge doesn't.
+        # Only things that volt has that surge doesn't.
         ../programs/${hostname}/sway.nix
+        ../programs/${hostname}/dunst.nix
     ];
 
     gtk = {

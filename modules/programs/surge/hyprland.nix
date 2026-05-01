@@ -31,7 +31,7 @@ username,
 
             # AUTOSTART
             exec-once = [
-                "waybar"
+                # "waybar"
                 "swaybg -i ${nixDotsDirectory}/assets/wallpapers/surge.jpg"
                 "nm-applet"
                 "openrgb --profile \"Duncan\""

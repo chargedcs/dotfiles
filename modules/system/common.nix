@@ -137,7 +137,7 @@ inputs,
 
         # Proprietary (nonfree) software:
         discord # communication [cross | discord.com/app]
-        spotify # music [cross | open.spotify.com]
+        #spotify # music [cross | open.spotify.com]
 
         # Wayland screenshot software:
         gscreenshot # GUI

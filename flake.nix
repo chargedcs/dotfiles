@@ -14,13 +14,15 @@
     description = "NixOS config flake";
 
     inputs = {
-        nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+        # urls
+        nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; # Nixpkgs
+        nixvim.url = "github:nix-community/nixvim"; # Neovim 
+        cysinfo.url = "git+https://codeberg.org/charged/cysinfo.git"; # my own!!
+        niri.url = "github:sodiboo/niri-flake"; # Niri
         home-manager = {
             url = "github:nix-community/home-manager";
             inputs.nixpkgs.follows = "nixpkgs";
         };
-        nixvim.url = "github:nix-community/nixvim";
-        cysinfo.url = "git+https://codeberg.org/charged/cysinfo.git"; # my own!!
     };
 
     outputs = { self, nixpkgs, ... }@inputs:

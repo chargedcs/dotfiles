@@ -4,6 +4,7 @@
 {
     imports = [
         ../programs/${hostname}/hyprland.nix
+        ../programs/${hostname}/niri.nix # needs the niri-flake added
     ];
 
     gtk = {

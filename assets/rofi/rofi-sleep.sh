@@ -36,7 +36,8 @@ then
             systemctl suspend
             ;;
         $logout)
-            hyprctl dispatch exit; swaymsg exit
+            # can't be asked to do something proper, so I just run every command until it works hahahaha
+            niri msg action quit; hyprctl dispatch exit; swaymsg exit
             ;;
     esac
 fi
