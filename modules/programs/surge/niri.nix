@@ -3,11 +3,6 @@
 
 {
     programs.niri.settings = {
-        # xwayland
-        spawn-at-startup = [
-            { command = [ "Xwayland" ":0" ]; }
-        ]; 
-
         prefer-no-csd = true;
 
         input = {
