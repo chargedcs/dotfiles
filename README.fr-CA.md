@@ -41,5 +41,8 @@ Cette configuration est organisée avec deux types de fichiers de configuration:
 ## Les configurations antérieures 
 Avant d'utiliser NixOS (2025 et plus tôt), je gérais des configurations avec la méthode Git bare. Ces configurations sont situées [ici](https://codeberg.org/charged/Dotfiles/src/branch/legacy).
 
-## Licence
-Mes fichiers de configuration sont sous licence [Unlicense](./LICENCE).
+# Unlicense
+Le texte intégral est disponible dans le fichier [UNLICENSE](./UNLICENSE).
+
+This is free and unencumbered software released into the public domain.<br>
+For more information, please refer to <https://unlicense.org/>

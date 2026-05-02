@@ -41,5 +41,8 @@ This config is setup with 2 types of config files:
 ## Legacy Configurations
 Before using NixOS (2025 & earlier), I managed configurations using the Git bare method. Those configurations are located [here](https://codeberg.org/charged/Dotfiles/src/branch/legacy).
 
-## Licence
-My dotfiles are licensed with the [Unlicense](./LICENCE).
+# Unlicense
+Full text can be found in the [UNLICENSE](./UNLICENSE) file.
+
+This is free and unencumbered software released into the public domain.<br>
+For more information, please refer to <https://unlicense.org/>
