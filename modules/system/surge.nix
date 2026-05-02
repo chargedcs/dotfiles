@@ -13,7 +13,8 @@ inputs,
 
     programs.hyprland.enable = true; # hyprland for surge
     programs.niri.enable = true; # niri for surge
-    programs.dms-shell.enable = true; # dank material shell for niri
+    programs.dms-shell.enable = true; # dank material shell for niri | the configuration for it isn't in this repo since I basically use the defaults
+    programs.xwayland.enable = true; # idk bro
 
     services.hardware.openrgb.enable = true; # fan RGB colours
     hardware.openrazer.enable = true; # razer mouse

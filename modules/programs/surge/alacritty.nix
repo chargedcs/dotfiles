@@ -9,7 +9,7 @@
   programs.alacritty = {
     enable = true;
     settings = {
-      window.opacity = 0.975;
+      window.opacity = 1;
       window.dynamic_padding = true;
 
       font = {
@@ -54,7 +54,7 @@
           yellow = "#f1fa8c";
         };
         primary = {
-          background = "#12121c";
+          background = "#121318";
           bright_foreground = "#ffffff";
           foreground = "#f8f8f2";
         };

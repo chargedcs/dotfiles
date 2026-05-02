@@ -36,6 +36,7 @@ This config is setup with 2 types of config files:
 * `modules/programs/` contains all programs configured in Nix. This also includes `modules/programs/common/nixvim/`: my Nixvim (Neovim) configuration.
 * `assets/` contains non-nix files, such as wallpapers, scripts or screenshots.
 * Wallpapers from [dharmx/walls](https://github.com/dharmx/walls/).
+* I now use the Dank Material Shell instead of Waybar on `surge`. Because of this autostart references to it have been removed and you may not have a bar when logging into that configuration. Please grab DMS or manually enable my Waybar configuration.
 
 ## Legacy Configurations
 Before using NixOS (2025 & earlier), I managed configurations using the Git bare method. Those configurations are located [here](https://codeberg.org/charged/Dotfiles/src/branch/legacy).

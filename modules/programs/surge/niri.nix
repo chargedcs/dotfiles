@@ -3,6 +3,11 @@
 
 {
     programs.niri.settings = {
+        # xwayland
+        spawn-at-startup = [
+            { command = [ "Xwayland" ":0" ]; }
+        ]; 
+
         prefer-no-csd = true;
 
         input = {
@@ -127,10 +132,10 @@
             "Mod+O" = { repeat = false; action.toggle-overview = {}; };
             "Mod+Q" = { repeat = false; action.close-window = {}; };
 
-            "Mod+Left".action.focus-column-left = {};
-            "Mod+Down".action.focus-window-down = {};
-            "Mod+Up".action.focus-window-up = {};
-            "Mod+Right".action.focus-column-right = {};
+            #"Mod+Left".action.focus-column-left = {};
+            #"Mod+Down".action.focus-window-down = {};
+            #"Mod+Up".action.focus-window-up = {};
+            #"Mod+Right".action.focus-column-right = {};
             "Mod+H".action.focus-column-left = {};
             "Mod+J".action.focus-window-down = {};
             "Mod+K".action.focus-window-up = {};
@@ -242,9 +247,9 @@
 
             "Mod+W".action.toggle-column-tabbed-display = {};
 
-            "Print".action.screenshot = {};
-            "Ctrl+Print".action.screenshot-screen = {};
-            "Alt+Print".action.screenshot-window = {};
+            #"Print".action.screenshot = {};
+            #"Ctrl+Print".action.screenshot-screen = {};
+            #"Alt+Print".action.screenshot-window = {};
 
             "Mod+Escape" = { allow-inhibiting = false; action.toggle-keyboard-shortcuts-inhibit = {}; };
             "Mod+Shift+P".action.power-off-monitors = {};
