@@ -1,9 +1,15 @@
-# converted from kdl --> nix by gemini
-{ ... }:
+# originally converted from kdl --> nix by gemini
+{ username, ... }:
 
 {
     programs.niri.settings = {
         prefer-no-csd = true;
+
+        # autostart (sh)
+        spawn-at-startup = [
+            { command = [ "fusermount" "-u" "~/.extra" ]; } # clear any old mounts
+            { command = [ "rclone" "mount" "jolt:/home/${username}/.extra/" "~/.extra/" "--vfs-cache-mode writes" "--daemon" ]; } # mount my notes directory from my server
+        ];
 
         input = {
             keyboard = {
