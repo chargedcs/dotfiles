@@ -56,6 +56,7 @@
         cheese # camera
         powertop # the binary
         brightnessctl # brightness
+        autotiling # for swayfx
     ]; 
 }
 

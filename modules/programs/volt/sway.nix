@@ -208,6 +208,7 @@ in
                 { command = "${pkgs.fcitx5}/bin/fcitx5"; }
                 { command = "${pkgs.fuse}/bin/fusermount -u -z ~/.extra || true"; }
                 { command = "${pkgs.rclone}/bin/rclone mount jolt:/home/${username}/.extra/ ~/.extra/ --config ~/.config/rclone/rclone.conf --vfs-cache-mode writes --daemon"; }
+                { command = "${pkgs.autotiling}/bin/autotiling"; }
             ];
         };  
     };
