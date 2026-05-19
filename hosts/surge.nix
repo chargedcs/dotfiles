@@ -26,5 +26,11 @@
         ];
         theme = "sddm-astronaut-theme"; # SDDM theme, this is a package
     };
+
+    # needed to fix screen capture through OBS on Niri
+    xdg.portal = {
+        enable = true;
+        extraPortals = [ pkgs.xdg-desktop-portal-gnome ];
+    };
 }
 

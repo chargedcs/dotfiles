@@ -146,15 +146,15 @@ inputs,
         # Compilers:
         gcc # initially needed by nvim, but I'd assume this is useful for other compilation [cross | libc]
         musl # permissive alternative to the above :) [check]
-        cmake # initally needed by emacs, but I'd assume this is useful for other compilation
+        cmake # initially needed by Emacs, but I'd assume this is useful for other compilation
 
         # FOSS clients for proprietary software
         telegram-desktop # application is open source, it connects to Telegram however, which is proprietary
-        prismlauncher # the launcher itself is free software, but it manages Minecraft, which isnt
+        prismlauncher # the launcher itself is free software, but it manages Minecraft, which isn't
 
         # Media
-        feh # [check]
         mpv # video player
+        swayimg # img viewer specifically for wayland
 
         # Themes
         capitaine-cursors # cursor theme
