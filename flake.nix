@@ -19,6 +19,8 @@
         nixvim.url = "github:nix-community/nixvim"; # Neovim 
         cysinfo.url = "git+https://codeberg.org/charged/cysinfo.git"; # my own!!
         niri.url = "github:sodiboo/niri-flake"; # Niri
+        spicetify-nix.url = "github:Gerg-L/spicetify-nix"; # Spotify modding
+
         home-manager = {
             url = "github:nix-community/home-manager";
             inputs.nixpkgs.follows = "nixpkgs";
@@ -38,7 +40,8 @@
                     /etc/nixos/hardware-configuration.nix # hardcoded, but this file is usually here anyway
                     ./hosts/${hostname}.nix
                     ./modules/system/common.nix
-                    inputs.home-manager.nixosModules.default
+
+                    inputs.home-manager.nixosModules.default # home manager
                 ];
             };
         in {

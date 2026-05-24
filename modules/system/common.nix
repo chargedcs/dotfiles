@@ -9,6 +9,7 @@ inputs,
 {
     imports = [
         ./${hostname}.nix
+        inputs.spicetify-nix.nixosModules.default
     ];
 
     # systemd-boot
@@ -209,6 +210,32 @@ inputs,
         useUserPackages = true;
         backupFileExtension = "old";
     };  
+
+    # spicetify config
+    programs.spicetify =
+        let
+            spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+        in
+            {
+            enable = true;
+
+            enabledExtensions = with spicePkgs.extensions; [
+                shuffle # shuffle+
+                beautifulLyrics # nice lyric page
+                fullScreen # nice fullscreen
+                betterGenres # shows the genre you're listening to
+                allOfArtist # playlist with all songs of an artist
+            ];
+
+            enabledCustomApps = with spicePkgs.apps; [
+                marketplace # just to browse
+                lyricsPlus # needed for fullScreen
+            ];
+
+            # enabledSnippets = with spicePkgs.snippets; [];
+
+            theme = spicePkgs.themes.hazy; # background as album cover, with UI elements blurred
+        };
 
     # 16 GB swapfile
     swapDevices = [ {
