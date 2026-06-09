@@ -198,6 +198,7 @@ inputs,
         wdisplays # GUI display software for wayland
         efibootmgr # EFI boot manager
         dwt1-shell-color-scripts # DistroTube colour scripts :)
+        slides # terminal slides!
     ];
 
     # home manager setup
