@@ -181,6 +181,10 @@ inputs,
         rclone # mounting remote filesystems
         openrsync # to send to OpenBSD
 
+        # Presentations
+        presenterm # terminal slides!
+        kitty # terminal to render images in presenterm
+
         # My own program :)
         inputs.cysinfo.packages.${pkgs.stdenv.hostPlatform.system}.default
 
@@ -198,7 +202,6 @@ inputs,
         wdisplays # GUI display software for wayland
         efibootmgr # EFI boot manager
         dwt1-shell-color-scripts # DistroTube colour scripts :)
-        slides # terminal slides!
     ];
 
     # home manager setup
