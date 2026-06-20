@@ -16,6 +16,10 @@ inputs,
     programs.dms-shell.enable = true; # dank material shell for niri | the configuration for it isn't in this repo since I basically use the defaults
     programs.xwayland.enable = true; # idk bro
 
+    # for winboat
+    virtualisation.docker.enable = true;
+    users.users.${username}.extraGroups = ["docker"];
+
     services.hardware.openrgb.enable = true; # fan RGB colours
     hardware.openrazer.enable = true; # razer mouse
 
@@ -55,8 +59,9 @@ inputs,
         polychromatic # frontend application
 
         # Misc
-        sddm-astronaut
-        gamescope
-        krita
+        sddm-astronaut # SDDM theme
+        gamescope # compositor
+        krita # painting
+        winboat # windows apps running through a VM
     ];
 }
