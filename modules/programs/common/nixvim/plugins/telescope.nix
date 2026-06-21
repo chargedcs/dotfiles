@@ -13,8 +13,8 @@
         extensions = {
             fzf-native = {
                 enable = true;
-                fuzzy = true;
-                caseMode = "smart_case";
+                # fuzzy = true;
+                # caseMode = "smart_case";
             };
         };
 

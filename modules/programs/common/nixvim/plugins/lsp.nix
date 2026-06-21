@@ -27,8 +27,8 @@
 
             cmp = {
                 enable = true;
-                maxwidth = 50;
-                ellipsis_char = "...";
+                maxWidth = 50;
+                ellipsisChar = "...";
             };
         };
     };
