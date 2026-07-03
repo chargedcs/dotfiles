@@ -238,7 +238,7 @@ inputs,
 
             # enabledSnippets = with spicePkgs.snippets; [];
 
-            theme = spicePkgs.themes.hazy; # background as album cover, with UI elements blurred
+            # theme = spicePkgs.themes.hazy; # background as album cover, with UI elements blurred
         };
 
     # 16 GB swapfile

@@ -64,5 +64,6 @@ inputs,
         krita # painting
         winboat # windows apps running through a VM
         xwayland-satellite # running X11 on niri
+        feishin # navidrome
     ];
 }
