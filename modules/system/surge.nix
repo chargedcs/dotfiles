@@ -3,10 +3,38 @@ pkgs,
 username,
 hostname,
 inputs,
+config,
 ...
 }:
 
 {
+    boot = {
+        # surge passthrough
+        initrd.kernelModules = [
+            "vfio_pci"
+            "vfio"
+            "vfio_iommu_type1"
+        ];
+
+        kernelParams = [
+            "amd_iommu=on" # surge passthrough
+            "iommu=pt" # surge passthrough
+            "vfio-pci.ids=1002:7480,1002:ab30" # surge passthrough
+            "initcall_blacklist=sysfb_init" # surge passthrough
+            "video=efifb:off" # surge passthrough
+            "video=simplefb:off" # surge passthrough
+        ];
+
+        # surge passthrough
+        extraModulePackages = [ config.boot.kernelPackages.kvmfr ];
+        kernelModules = [ "kvmfr" ];
+    };
+
+    # surge passthrough
+    systemd.tmpfiles.rules = [
+        "f /dev/shm/looking-glass 0660 ${username} ${username} -"
+    ];
+
     imports = [
         inputs.niri.nixosModules.niri
     ];
@@ -21,6 +49,7 @@ inputs,
     users.users.${username}.extraGroups = ["docker"];
 
     services.hardware.openrgb.enable = true; # fan RGB colours
+    networking.networkmanager.wifi.powersave = false; # stop powersaving on wifi
     hardware.openrazer.enable = true; # razer mouse
 
     # improve Steam game performance
@@ -28,8 +57,17 @@ inputs,
 
     # virt-manager
     programs.virt-manager.enable = true;
-    virtualisation.libvirtd.enable = true;
     virtualisation.spiceUSBRedirection.enable = true;
+
+    virtualisation.libvirtd = {
+        enable = true;
+
+        qemu = {
+            package = pkgs.qemu_kvm;
+            runAsRoot = true;
+            swtpm.enable = true;
+        };
+    }; 
 
     # filetransfer
     services.usbmuxd.enable = true;
@@ -62,8 +100,8 @@ inputs,
         sddm-astronaut # SDDM theme
         gamescope # compositor
         krita # painting
-        winboat # windows apps running through a VM
         xwayland-satellite # running X11 on niri
         feishin # navidrome
+        looking-glass-client # accessing the vm
     ];
 }
