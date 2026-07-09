@@ -23,12 +23,11 @@
         lspkind = {
             enable = true;
 
-            settings.mode = "symbol_text";
-
-            cmp = {
+            settings = {
+                mode = "symbol_text";
                 enable = true;
-                maxWidth = 50;
-                ellipsisChar = "...";
+                max_width = 50;
+                ellipsis_char = "...";
             };
         };
     };

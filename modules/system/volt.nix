@@ -1,6 +1,8 @@
 { pkgs, username, hostname, ... }:
 
 {
+    boot.loader.timeout = 0; # skip wait time
+
     services.xserver.enable = true; # don't use x11, but needed for xwayland fallback
 
     # Filetransfer

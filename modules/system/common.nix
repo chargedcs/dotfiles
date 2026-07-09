@@ -18,7 +18,6 @@ inputs,
             systemd-boot.enable = true;
             efi.canTouchEfiVariables = true;
             systemd-boot.consoleMode = "max"; # fix resolution for systemd-boot
-            timeout = 0; # skip systemd-boot and go straight to splash
         };
 
         # Splash screen boot
@@ -202,6 +201,7 @@ inputs,
         wdisplays # GUI display software for wayland
         efibootmgr # EFI boot manager
         dwt1-shell-color-scripts # DistroTube colour scripts :)
+        gparted # partition manager
     ];
 
     # home manager setup

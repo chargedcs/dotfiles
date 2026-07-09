@@ -1,39 +1,7 @@
-{
-pkgs,
-username,
-hostname,
-inputs,
-config,
-...
-}:
+{ pkgs, username, hostname, inputs, ... }:
 
 {
-    boot = {
-        # surge passthrough
-        initrd.kernelModules = [
-            "vfio_pci"
-            "vfio"
-            "vfio_iommu_type1"
-        ];
-
-        kernelParams = [
-            "amd_iommu=on" # surge passthrough
-            "iommu=pt" # surge passthrough
-            "vfio-pci.ids=1002:7480,1002:ab30" # surge passthrough
-            "initcall_blacklist=sysfb_init" # surge passthrough
-            "video=efifb:off" # surge passthrough
-            "video=simplefb:off" # surge passthrough
-        ];
-
-        # surge passthrough
-        extraModulePackages = [ config.boot.kernelPackages.kvmfr ];
-        kernelModules = [ "kvmfr" ];
-    };
-
-    # surge passthrough
-    systemd.tmpfiles.rules = [
-        "f /dev/shm/looking-glass 0660 ${username} ${username} -"
-    ];
+    boot.loader.timeout = 3; # 3 second wait time
 
     imports = [
         inputs.niri.nixosModules.niri
@@ -101,7 +69,5 @@ config,
         gamescope # compositor
         krita # painting
         xwayland-satellite # running X11 on niri
-        feishin # navidrome
-        looking-glass-client # accessing the vm
     ];
 }
