@@ -1,7 +1,10 @@
 { pkgs, username, hostname, inputs, ... }:
 
 {
-    boot.loader.timeout = 3; # 3 second wait time
+    boot = { 
+        loader.timeout = 3; # 3 second wait time
+        supportedFilesystems = [ "ntfs" ]; # NTFS support 
+    };
 
     imports = [
         inputs.niri.nixosModules.niri

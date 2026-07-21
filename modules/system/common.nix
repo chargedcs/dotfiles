@@ -9,7 +9,6 @@ inputs,
 {
     imports = [
         ./${hostname}.nix
-        inputs.spicetify-nix.nixosModules.default
     ];
 
     # systemd-boot
@@ -128,7 +127,6 @@ inputs,
         ifuse
         libimobiledevice
         simple-mtpfs
-        jmtpfs
 
         # Packages to get Jekyll: a markdown to HTML site maker working:
         ruby
@@ -137,7 +135,6 @@ inputs,
 
         # Proprietary (nonfree) software:
         discord # communication [cross | discord.com/app]
-        spotify # music [cross | open.spotify.com]
 
         # Wayland screenshot software:
         gscreenshot # GUI
@@ -180,9 +177,11 @@ inputs,
         rclone # mounting remote filesystems
         openrsync # to send to OpenBSD
 
-        # Presentations
-        presenterm # terminal slides!
-        kitty # terminal to render images in presenterm
+        # Hardware
+        cpu-x # system info via GUI, but mainly used by me for CPU temp
+        wdisplays # GUI display software for wayland
+        gparted # partition manager
+        bottom # fancy top replacement
 
         # My own program :)
         inputs.cysinfo.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -191,17 +190,13 @@ inputs,
         curl # downloads files from specified URLs
         git # version control software
         swaybg # background setting tool for wayland
-        bottom # fancy top replacement
         xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
         networkmanagerapplet # tray icon for wifi, etc.
-        cpu-x # system info via GUI, but mainly used by me for CPU temp
         xdg-ninja # CLI tool used to help me see how XDG compliant my configs are
         pavucontrol # GUI pulseaudio volume control
         obs-studio # screen recording software
-        wdisplays # GUI display software for wayland
         efibootmgr # EFI boot manager
         dwt1-shell-color-scripts # DistroTube colour scripts :)
-        gparted # partition manager
     ];
 
     # home manager setup
@@ -214,32 +209,6 @@ inputs,
         useUserPackages = true;
         backupFileExtension = "old";
     };  
-
-    # spicetify config
-    programs.spicetify =
-        let
-            spicePkgs = inputs.spicetify-nix.legacyPackages.${pkgs.stdenv.hostPlatform.system};
-        in
-            {
-            enable = true;
-
-            enabledExtensions = with spicePkgs.extensions; [
-                shuffle # shuffle+
-                beautifulLyrics # nice lyric page
-                fullScreen # nice fullscreen
-                betterGenres # shows the genre you're listening to
-                allOfArtist # playlist with all songs of an artist
-            ];
-
-            enabledCustomApps = with spicePkgs.apps; [
-                marketplace # just to browse
-                lyricsPlus # needed for fullScreen
-            ];
-
-            # enabledSnippets = with spicePkgs.snippets; [];
-
-            # theme = spicePkgs.themes.hazy; # background as album cover, with UI elements blurred
-        };
 
     # 16 GB swapfile
     swapDevices = [ {

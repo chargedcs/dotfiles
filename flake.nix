@@ -19,7 +19,6 @@
         nixvim.url = "github:nix-community/nixvim"; # Neovim 
         cysinfo.url = "git+https://codeberg.org/charged/cysinfo.git"; # my own!!
         niri.url = "github:sodiboo/niri-flake"; # Niri
-        spicetify-nix.url = "github:Gerg-L/spicetify-nix"; # Spotify modding
 
         home-manager = {
             url = "github:nix-community/home-manager";
