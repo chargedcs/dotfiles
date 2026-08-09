@@ -14,6 +14,7 @@
             # List
             ls = "lsd -l";
             ll = "lsd -Alh";
+            tree = "lsd --tree";
 
             # Git
             addall = "git add .";
