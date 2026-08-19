@@ -17,7 +17,7 @@
 
         settings = {
             default_session = {
-                command = lib.mkDefault "${pkgs.tuigreet}/bin/tuigreet --time --cmd 'systemd-run --user --scope --unit=sway sway' --user-menu --user-menu-min-uid 1000";
+                command = lib.mkDefault "${pkgs.tuigreet}/bin/tuigreet --time --cmd 'systemd-run --user --scope --unit=niri niri' --user-menu --user-menu-min-uid 1000";
                 user = username;
             };
         };

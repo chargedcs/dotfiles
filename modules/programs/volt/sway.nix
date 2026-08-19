@@ -18,7 +18,7 @@ let
 in
     {
     wayland.windowManager.sway = {
-        enable = true;
+        enable = false; # using Niri atm
         package = pkgs.swayfx; # SwayFX
 
         wrapperFeatures.gtk = true; # idk if I need this

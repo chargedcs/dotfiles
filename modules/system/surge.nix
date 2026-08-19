@@ -6,12 +6,7 @@
         supportedFilesystems = [ "ntfs" ]; # NTFS support 
     };
 
-    imports = [
-        inputs.niri.nixosModules.niri
-    ];
-
     programs.hyprland.enable = true; # hyprland for surge
-    programs.niri.enable = true; # niri for surge
     programs.dms-shell.enable = true; # dank material shell for niri | the configuration for it isn't in this repo since I basically use the defaults
     programs.xwayland.enable = true; # idk bro
 
@@ -71,6 +66,5 @@
         sddm-astronaut # SDDM theme
         gamescope # compositor
         krita # painting
-        xwayland-satellite # running X11 on niri
     ];
 }

@@ -11,9 +11,9 @@
                 modules-left = [
                     "custom/logo"
                     "custom/divider"
-                    "sway/workspaces"
+                    "niri/workspaces"
                     "custom/divider"
-                    "sway/window"
+                    "niri/window"
                 ];
 
                 modules-center = [ ];
@@ -114,7 +114,7 @@
                     format = " ";
                 };
 
-                "sway/window" = {
+                "niri/window" = {
                     format = "{title}";
                     max-length = 50;
                     rewrite = {
@@ -136,7 +136,7 @@
 
             window#waybar {
             background-color: #1d1d1d;
-        color: #d84e4a;
+        color: #ffffff;
            transition-property: background-color;
            transition-duration: 0.5s;
             }
@@ -147,7 +147,7 @@
 
         #workspaces {
         background-color: transparent;
-       color: #d84e4a;
+       color: #ffffff;
         }
 
       #workspaces button {
@@ -157,7 +157,7 @@
     padding: 2px 4px;
     margin: 4px 3px;
     border-radius: 0px;
-    color: #d84e4a; 
+    color: #ffffff; 
     }
 
         #workspaces button:hover {
@@ -166,7 +166,7 @@
       }
 
         #workspaces button.urgent {
-        background-color: #d77777;
+        background-color: #c1c1c1;
         }
 
       #workspaces button:active {
@@ -174,7 +174,7 @@
         }
 
         #workspaces button.focused {
-        color: #d77777;
+        color: #c1c1c1;
         }
 
 
@@ -195,18 +195,9 @@
            /* font-weight: bold; */
         }
 
-        #cpu {
-            color: #d77777;
+        #cpu, #pulseaudio, #battery {
+            color: #c1c1c1;
         }
-
-        #pulseaudio {
-            color: #d77777;
-        }
-
-        #battery {
-            color: #d77777;
-        }
-
         '';
     };
 }

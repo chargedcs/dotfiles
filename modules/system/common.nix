@@ -9,6 +9,7 @@ inputs,
 {
     imports = [
         ./${hostname}.nix
+        inputs.niri.nixosModules.niri
     ];
 
     # systemd-boot
@@ -99,6 +100,11 @@ inputs,
     programs.kdeconnect.enable = true;
     # Done for Universal Android Debloater GUI
     programs.nix-ld.enable = true;
+
+    programs.niri = {
+        enable = true; # niri for surge & volt
+        package = pkgs.niri;
+    };
 
     # A service used to make file transfer with iOS and Android, see below for more packages on this subject.
     services.gvfs.enable = true;
@@ -197,6 +203,7 @@ inputs,
         obs-studio # screen recording software
         efibootmgr # EFI boot manager
         dwt1-shell-color-scripts # DistroTube colour scripts :)
+        xwayland-satellite # running X11 on niri
     ];
 
     # home manager setup

@@ -32,6 +32,7 @@ in
         ../programs/${hostname}/waybar.nix
         ../programs/${hostname}/rofi.nix
         ../programs/${hostname}/ghostty.nix
+        ../programs/${hostname}/niri.nix # relies on the flake
 
         # Nixvim 
         inputs.nixvim.homeModules.nixvim

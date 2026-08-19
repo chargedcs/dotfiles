@@ -14,7 +14,7 @@
     # Graphics settings
     hardware.graphics.enable = true; # graphics acceleration
 
-    programs.sway.enable = true; # ALSO INSTALLED WITH HOME MANAGER, BUT THIS IS HERE FOR SDDM TO RECOGNIZE IT.
+    programs.sway.enable = false; # ALSO INSTALLED WITH HOME MANAGER, BUT THIS IS HERE FOR SDDM TO RECOGNIZE IT.
     security.polkit.enable = true; # Security
 
     # Laptop Power Saving
