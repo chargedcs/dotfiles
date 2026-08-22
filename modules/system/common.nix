@@ -188,6 +188,12 @@ inputs,
         wdisplays # GUI display software for wayland
         gparted # partition manager
         bottom # fancy top replacement
+        networkmanagerapplet # tray icon for wifi, etc.
+        pavucontrol # GUI pulseaudio volume control
+
+        # X11
+        xwayland-satellite # running X11 on niri
+        xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
 
         # My own program :)
         inputs.cysinfo.packages.${pkgs.stdenv.hostPlatform.system}.default
@@ -196,14 +202,11 @@ inputs,
         curl # downloads files from specified URLs
         git # version control software
         swaybg # background setting tool for wayland
-        xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
-        networkmanagerapplet # tray icon for wifi, etc.
         xdg-ninja # CLI tool used to help me see how XDG compliant my configs are
-        pavucontrol # GUI pulseaudio volume control
         obs-studio # screen recording software
         efibootmgr # EFI boot manager
         dwt1-shell-color-scripts # DistroTube colour scripts :)
-        xwayland-satellite # running X11 on niri
+        tor-browser # private browser
     ];
 
     # home manager setup
