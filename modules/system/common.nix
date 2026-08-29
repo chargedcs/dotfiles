@@ -15,9 +15,13 @@ inputs,
     # systemd-boot
     boot = {
         loader = {
-            systemd-boot.enable = true;
+            systemd-boot = {
+                enable = true;
+                consoleMode = "max"; # fix resolution
+                configurationLimit = 3; # max 3 generations of rebuilds
+            };
+
             efi.canTouchEfiVariables = true;
-            systemd-boot.consoleMode = "max"; # fix resolution for systemd-boot
         };
 
         # Splash screen boot
@@ -141,6 +145,7 @@ inputs,
 
         # Proprietary (nonfree) software:
         discord # communication [cross | discord.com/app]
+        cider-2 # Apple Music client
 
         # Wayland screenshot software:
         gscreenshot # GUI
