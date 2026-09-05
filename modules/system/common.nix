@@ -212,7 +212,6 @@ inputs,
         efibootmgr # EFI boot manager
         dwt1-shell-color-scripts # DistroTube colour scripts :)
         tor-browser # private browser
-        mpris-scrobbler # scrobbler
     ];
 
     # home manager setup
@@ -225,17 +224,6 @@ inputs,
         useUserPackages = true;
         backupFileExtension = "old";
     };  
-
-    # scrobbler config
-    systemd.user.services.mpris-scrobbler = {
-        description = "MPRIS scrobbler daemon";
-        after = [ "dbus.service" ];
-        wantedBy = [ "graphical-session.target" ];
-        serviceConfig = {
-            ExecStart = "${pkgs.mpris-scrobbler}/bin/mpris-scrobbler";
-            Restart = "on-failure";
-        };
-    };
 
     # 16 GB swapfile
     swapDevices = [ {
