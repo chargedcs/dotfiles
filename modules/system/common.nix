@@ -212,6 +212,7 @@ inputs,
         efibootmgr # EFI boot manager
         dwt1-shell-color-scripts # DistroTube colour scripts :)
         tor-browser # private browser
+        notesnook # note taking client
     ];
 
     # home manager setup
