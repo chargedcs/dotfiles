@@ -64,8 +64,8 @@ inputs,
 
     xdg.portal = {
         enable = true;
-        extraPortals = [ pkgs.xdg-desktop-portal-hyprland ];
-        config.common.default = "*";
+        extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
+        config.common."org.freedesktop.impl.portal.FileChooser" = [ "gtk" ]; # fixing file chooser
     };
 
     nix.settings.experimental-features = [
@@ -136,7 +136,6 @@ inputs,
         # Packages for seamless file transfer with Android and iOS:
         ifuse
         libimobiledevice
-        simple-mtpfs
 
         # Packages to get Jekyll: a markdown to HTML site maker working:
         ruby
@@ -163,6 +162,7 @@ inputs,
         # Media
         mpv # video player
         swayimg # img viewer specifically for wayland
+        losslesscut # video editor
 
         # Themes
         capitaine-cursors # cursor theme

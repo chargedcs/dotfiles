@@ -29,7 +29,7 @@
     outputs = { self, nixpkgs, ... }@inputs:
         let
             system = "x86_64-linux";
-            username = "sougato";
+            username = "sou";
             mkHost = hostname: nixpkgs.lib.nixosSystem {
                 inherit system;
 
