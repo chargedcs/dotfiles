@@ -62,9 +62,26 @@
         openrazer-daemon # backend daemon
         polychromatic # frontend application
 
+        # AI
+        lmstudio-bionic
+        socat
+
         # Misc
         sddm-astronaut # SDDM theme
         gamescope # compositor
         krita # painting
     ];
+
+    # Open WebUI
+    services.open-webui = {
+        enable = true;
+        host = "0.0.0.0";
+        port = 8080;
+        environment = {
+            OPENAI_API_BASE_URL = "http://127.0.0.1:1234/v1";
+            OPENAI_API_KEY = "lm-studio";
+        };
+    };
+
+    networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 8080 ]; # allow for the UI to be accessed over Tailscale
 }
