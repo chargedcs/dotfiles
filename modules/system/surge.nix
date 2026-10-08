@@ -63,8 +63,9 @@
         polychromatic # frontend application
 
         # AI
-        lmstudio-bionic
-        socat
+        lmstudio # (nonfree) installing models and running a server
+        opencode-desktop # code agent
+        amdgpu_top # monitor GPU while running AI
 
         # Misc
         sddm-astronaut # SDDM theme
