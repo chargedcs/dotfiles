@@ -1,8 +1,20 @@
-{ pkgs, username, hostname, inputs, ... }:
+{ pkgs, username, hostname, inputs, lib, ... }:
 
 {
     boot = { 
-        loader.timeout = 3; # 3 second wait time
+        loader = {
+            timeout = 3; # 3 second wait time
+
+            # secure boot
+            systemd-boot.enable = lib.mkForce false;
+        };
+
+        # secure boot
+        lanzaboote = {
+            enable = true;
+            pkiBundle = "/var/lib/sbctl";
+        };
+
         supportedFilesystems = [ "ntfs" ]; # NTFS support 
     };
 
@@ -63,26 +75,39 @@
         polychromatic # frontend application
 
         # AI
-        lmstudio # (nonfree) installing models and running a server
-        opencode-desktop # code agent
+        opencode # coding harness
         amdgpu_top # monitor GPU while running AI
 
         # Misc
         sddm-astronaut # SDDM theme
         gamescope # compositor
         krita # painting
+        sbctl # secure boot control
     ];
 
-    # Open WebUI
+    # local AI
+    services.ollama = {
+        enable = true;
+        package = pkgs.ollama-rocm;
+        # rocmOverrideGfx = "11.0.0";
+        environmentVariables = {
+            OLLAMA_FLASH_ATTENTION = "1";
+            OLLAMA_KV_CACHE_TYPE = "q8_0";
+            OLLAMA_CONTEXT_LENGTH = "30720"; # 30k token context limit
+            OLLAMA_MAX_LOADED_MODELS = "1"; # only run one model at a time
+            OLLAMA_KEEP_ALIVE = "2m"; # turn off the model after 2 minutes
+        };
+    };
+
+    # accessing it
     services.open-webui = {
         enable = true;
         host = "0.0.0.0";
         port = 8080;
         environment = {
-            OPENAI_API_BASE_URL = "http://127.0.0.1:1234/v1";
-            OPENAI_API_KEY = "lm-studio";
+            OLLAMA_BASE_URL = "http://127.0.0.1:11434";
         };
     };
 
-    networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 8080 ]; # allow for the UI to be accessed over Tailscale
+    networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 8080 ];
 }

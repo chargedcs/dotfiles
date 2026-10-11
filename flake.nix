@@ -24,6 +24,11 @@
             url = "github:nix-community/home-manager";
             inputs.nixpkgs.follows = "nixpkgs";
         };
+
+        lanzaboote = {
+            url = "github:nix-community/lanzaboote/v1.2.0";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
     outputs = { self, nixpkgs, ... }@inputs:
@@ -41,6 +46,7 @@
                     ./modules/system/common.nix
 
                     inputs.home-manager.nixosModules.default # home manager
+                    inputs.lanzaboote.nixosModules.lanzaboote # lanzaboote
                 ];
             };
         in {
