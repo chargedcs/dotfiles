@@ -157,7 +157,7 @@ inputs,
 
         # FOSS clients for proprietary software
         telegram-desktop # application is open source, it connects to Telegram however, which is proprietary
-        prismlauncher # the launcher itself is free software, but it manages Minecraft, which isn't
+        prismlauncher
 
         # Media
         mpv # video player
