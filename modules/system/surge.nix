@@ -55,7 +55,7 @@ in
 
     services.hardware.openrgb.enable = true; # fan RGB colours
     networking.networkmanager.wifi.powersave = false; # stop powersaving on wifi
-    hardware.openrazer.enable = true; # razer mouse
+    # hardware.openrazer.enable = true; # razer mouse
 
     # improve Steam game performance
     programs.gamemode.enable = true;
@@ -164,8 +164,14 @@ in
     # accessing it
     services.open-webui = {
         enable = true;
+
+        package = pkgs.open-webui.overrideAttrs (old: {
+            makeWrapperArgs = lib.concatMap (lib.splitString " ") (old.makeWrapperArgs or []);
+        });
+
         host = "0.0.0.0";
         port = 8080;
+        
         environment = {
             OLLAMA_BASE_URL = "http://127.0.0.1:11434";
 

@@ -144,7 +144,7 @@ inputs,
 
         # Proprietary (nonfree) software:
         discord # communication [cross | discord.com/app]
-        cider-2 # Apple Music client
+        spotify # music
 
         # Wayland screenshot software:
         gscreenshot # GUI
@@ -199,6 +199,10 @@ inputs,
         # X11
         xwayland-satellite # running X11 on niri
         xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
+
+        # music
+        feishin # navidrome client
+        spotifast # spotify client
 
         # My own program :)
         inputs.cysinfo.packages.${pkgs.stdenv.hostPlatform.system}.default
