@@ -31,7 +31,6 @@ inputs,
         };
 
         consoleLogLevel = 3;
-        initrd.verbose = false;
 
         # Parameters, such as quiet and splash
         kernelParams = [
@@ -129,8 +128,26 @@ inputs,
         nerd-fonts.iosevka # main font for volt
     ];
 
-    # Allow non-free :(
-    nixpkgs.config.allowUnfree = true;
+    nixpkgs = {
+        config = {
+            allowUnfree = true; # allow nonfree :(
+
+            # 25/10/2026 error being ignored
+            problems.handlers = {
+                posthog.broken = "ignore"; # or "warn"
+            };
+        };
+
+        overlays = [
+            (final: prev: {
+                pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+                    (pyFinal: pyPrev: {
+                        posthog = pyPrev.posthog.overridePythonAttrs (_: { doCheck = false; });
+                    })
+                ];
+            })
+        ];
+    };
 
     environment.systemPackages = with pkgs; [
         # Packages for seamless file transfer with Android and iOS:
