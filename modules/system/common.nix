@@ -174,7 +174,6 @@ inputs,
 
         # FOSS clients for proprietary software
         telegram-desktop # application is open source, it connects to Telegram however, which is proprietary
-        prismlauncher
 
         # Media
         mpv # video player
@@ -234,6 +233,7 @@ inputs,
         dwt1-shell-color-scripts # DistroTube colour scripts :)
         tor-browser # private browser
         notesnook # note taking client
+        appimage-run # appimage launceher
     ];
 
     # home manager setup

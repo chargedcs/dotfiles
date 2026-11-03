@@ -161,6 +161,41 @@ in
         };
     };
 
+    # open-webui 0.12.3 needs mcp 1.x (mcp 2.x dropped streamablehttp_client)
+    nixpkgs.overlays = [
+        (final: prev: {
+            pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+                (pyfinal: pyprev: {
+                    # standalone mcp 1.x (nixpkgs' 2.x is split into mcp + mcp-types, so overriding it breaks)
+                    mcp = pyfinal.buildPythonPackage rec {
+                        pname = "mcp";
+                        version = "1.30.0";
+                        pyproject = true;
+
+                        src = prev.fetchFromGitHub {
+                            owner = "modelcontextprotocol";
+                            repo = "python-sdk";
+                            tag = "v${version}";
+                            hash = "sha256-EkmTqsK+vBJcURuwFkhtNJMFgtzgw/7Cd+Fpav4P/ko="; # rebuild once, paste the real hash from the error
+                        };
+
+                        env.UV_DYNAMIC_VERSIONING_BYPASS = version;
+
+                        build-system = with pyfinal; [ hatchling uv-dynamic-versioning ];
+                        dependencies = with pyfinal; [
+                            anyio httpx httpx-sse jsonschema pydantic pydantic-settings
+                            pyjwt cryptography python-multipart sse-starlette starlette
+                            typing-extensions typing-inspection uvicorn
+                        ];
+
+                        doCheck = false;
+                        pythonImportsCheck = [ "mcp" ];
+                    };
+                })
+            ];
+        })
+    ];
+
     # accessing it
     services.open-webui = {
         enable = true;
