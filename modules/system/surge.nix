@@ -45,7 +45,7 @@ in
         supportedFilesystems = [ "ntfs" ]; # NTFS support 
     };
 
-    programs.hyprland.enable = true; # hyprland for surge
+    programs.hyprland.enable = false; # hyprland for surge
     programs.dux-shell.enable = true; # dank material shell for niri | the configuration for it isn't in this repo since I basically use the defaults
     programs.xwayland.enable = true; # idk bro
 

@@ -9,7 +9,7 @@ username,
 
 {
     wayland.windowManager.hyprland = {
-        enable = true;
+        enable = false;
 
         configType = "hyprlang";
 
