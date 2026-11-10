@@ -9,6 +9,8 @@ inputs,
 {
     imports = [
         ./${hostname}.nix
+        ./packages.nix
+        ./overlays.nix
         inputs.niri.nixosModules.niri
     ];
 
@@ -83,9 +85,7 @@ inputs,
             "wheel"
             "networkmanager"
             "input"
-            "libvirtd"
-            "openrazer"
-        ]; # openrazer, libvirtd are only for surge
+        ];
     };
 
     services.xserver.enable = true; # don't use x11, but needed for xwayland fallback
@@ -128,113 +128,18 @@ inputs,
         nerd-fonts.iosevka # main font for volt
     ];
 
-    nixpkgs = {
-        config = {
-            allowUnfree = true; # allow nonfree :(
+    # artcraft
+    programs.craftapps = {
+        enable = true;
 
-            # 25/10/2026 error being ignored
-            problems.handlers = {
-                posthog.broken = "ignore"; # or "warn"
-            };
+        apps = {
+            pdfcraft.enable = true; # acrobat
+            wordcraft.enable = true; # word
+            effectcraft.enable = true; # ae
+            gridcraft.enable = true; # excel
+            deckcraft.enable = true; # slides
         };
-
-        overlays = [
-            (final: prev: {
-                pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-                    (pyFinal: pyPrev: {
-                        posthog = pyPrev.posthog.overridePythonAttrs (_: { doCheck = false; });
-                    })
-                ];
-            })
-        ];
     };
-
-    environment.systemPackages = with pkgs; [
-        # Packages for seamless file transfer with Android and iOS:
-        ifuse
-        libimobiledevice
-
-        # Packages to get Jekyll: a markdown to HTML site maker working:
-        ruby
-        bundler
-        jekyll
-
-        # Proprietary (nonfree) software:
-        discord # communication [cross | discord.com/app]
-        spotify # music
-
-        # Wayland screenshot software:
-        gscreenshot # GUI
-        wl-clipboard # required for gscreenshot to copy screenshot
-
-        # Compilers:
-        gcc # initially needed by nvim, but I'd assume this is useful for other compilation [cross | libc]
-        musl # permissive alternative to the above :) [check]
-        cmake # initially needed by Emacs, but I'd assume this is useful for other compilation
-
-        # FOSS clients for proprietary software
-        telegram-desktop # application is open source, it connects to Telegram however, which is proprietary
-
-        # Media
-        mpv # video player
-        swayimg # img viewer specifically for wayland
-        losslesscut # video editor
-
-        # Themes
-        capitaine-cursors # cursor theme
-
-        # File Management
-        pcmanfm # minimal file manager that isn't affiliated with any desktop environment
-        lsd # fancy ls replacement with colours and stuff
-        kdePackages.ark # KDE's archive tool
-
-        # Android USB tethering tools
-        android-tools
-        scrcpy # Android screen mirroring software
-
-        # Open source conversation
-        element-desktop # FOSS Discord alternative
-        gajim # XMPP clients
-
-        # Free & source games!
-        luanti # FOS Minecraft alternative
-        supertux # FOS Super Mario Bros alternative
-
-        # Syncing
-        rclone # mounting remote filesystems
-        openrsync # to send to OpenBSD
-
-        # Hardware
-        cpu-x # system info via GUI, but mainly used by me for CPU temp
-        wdisplays # GUI display software for wayland
-        gparted # partition manager
-        bottom # fancy top replacement
-        networkmanagerapplet # tray icon for wifi, etc.
-        pavucontrol # GUI pulseaudio volume control
-
-        # X11
-        xwayland-satellite # running X11 on niri
-        xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
-
-        # music
-        feishin # navidrome client
-        spotifast # spotify client
-
-        # My own program :)
-        inputs.cysinfo.packages.${pkgs.stdenv.hostPlatform.system}.default
-
-        # Misc Packages:
-        curl # downloads files from specified URLs
-        git # version control software
-        swaybg # background setting tool for wayland
-        xdg-ninja # CLI tool used to help me see how XDG compliant my configs are
-        obs-studio # screen recording software
-        efibootmgr # EFI boot manager
-        dwt1-shell-color-scripts # DistroTube colour scripts :)
-        tor-browser # private browser
-        notesnook # note taking client
-        appimage-run # appimage launceher
-    ];
 
     # home manager setup
     home-manager = {

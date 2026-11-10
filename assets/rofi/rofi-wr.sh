@@ -1,10 +1,8 @@
-#!/bin/sh
-
-# simple script to translate EN to FR
-if [ -z "$1" ]; then
-    word=$(rofi -dmenu -p "Traduction WordReference")
-else
-    word="$1"
+#!/usr/bin/env bash
+word=${1:-}
+if [[ -z "$word" ]]; then
+    word=$(rofi -dmenu -p 'Traduction WordReference') || exit 0
 fi
-
-[ -n "$word" ] && firefox "https://www.wordreference.com/enfr/$word"
+if [[ -n "$word" ]]; then
+    firefox "https://www.wordreference.com/enfr/$word"
+fi

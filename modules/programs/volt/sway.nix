@@ -105,7 +105,7 @@ in
             # Wallpaper, display & laptop scaling
             output = {
                 "*" = {
-                    bg = "${nixDotsDirectory}/assets/wallpapers/volt.jpg stretch";
+                    bg = "${../../../assets/wallpapers/volt.jpg} stretch";
                 };
                 "eDP-1" = {
                     mode = "1920x1080@60Hz";
@@ -126,8 +126,8 @@ in
             keybindings = lib.mkOptionDefault {
                 "${mod}+Return"      = "exec ${term}";
                 "${mod}+q"           = "kill";
-                "${mod}+Shift+s"     = "exec ${nixDotsDirectory}/assets/rofi/rofi-gscreenshot.sh";
-                "${mod}+Shift+q"     = "exec ${nixDotsDirectory}/assets/rofi/rofi-sleep.sh";
+                "${mod}+Shift+s"     = "exec rofi-gscreenshot";
+                "${mod}+Shift+q"     = "exec rofi-sleep";
                 "${mod}+d"           = "exec ${menu}";
                 "${mod}+Shift+d"     = "exec ${pkgs.rofi}/bin/rofi -show run";
                 "${mod}+w"           = "exec ${pkgs.rofi}/bin/rofi -show window";
@@ -206,8 +206,6 @@ in
                 { command = "${pkgs.waybar}/bin/waybar"; }
                 { command = "${pkgs.networkmanagerapplet}/bin/nm-applet"; }
                 { command = "${pkgs.fcitx5}/bin/fcitx5"; }
-                { command = "${pkgs.fuse}/bin/fusermount -u -z ~/.extra || true"; }
-                { command = "${pkgs.rclone}/bin/rclone mount jolt:/home/${username}/.extra/ ~/.extra/ --config ~/.config/rclone/rclone.conf --vfs-cache-mode writes --daemon"; }
                 { command = "${pkgs.autotiling}/bin/autotiling"; }
             ];
         };  

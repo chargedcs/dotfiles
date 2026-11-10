@@ -2,7 +2,7 @@
 
 {
     programs.neovide = {
-        enable = true;
+        enable = false;
 
         settings.font = {
             normal = [ "JetBrainsMono Nerd Font" ];

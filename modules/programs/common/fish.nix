@@ -1,9 +1,9 @@
-{ config, pkgs, nixDotsDirectory, ... }:
+{ hostname, nixDotsDirectory, ... }:
 
 {
     programs.fish = {
         enable = true;
-        shellInit = "set fish_greeting\nstarship init fish | source\ncolorscript random";
+        interactiveShellInit = "set -g fish_greeting\ncolorscript random";
         shellAliases = {
             colourscript = "colorscript";
 
@@ -24,13 +24,13 @@
 
             # System
             se  = "sudoedit";
-            sen = "nvim ${nixDotsDirectory}/hosts/$(hostname)/configuration.nix";
-            seh = "nvim ${nixDotsDirectory}/hosts/$(hostname)/home.nix";
-            sev = "nvim ${nixDotsDirectory}/programs/nixvim/default.nix";
-            nrs = "sudo nixos-rebuild switch --flake ${nixDotsDirectory}#$(hostname) --impure";
-            nrb = "sudo nixos-rebuild boot --flake ${nixDotsDirectory}#$(hostname) --impure";
+            sen = "nvim ${nixDotsDirectory}/modules/system/${hostname}.nix";
+            seh = "nvim ${nixDotsDirectory}/modules/home/${hostname}.nix";
+            sev = "nvim ${nixDotsDirectory}/modules/programs/common/nixvim/default.nix";
+            nrs = "sudo nixos-rebuild switch --flake ${nixDotsDirectory}#${hostname} --impure";
+            nrb = "sudo nixos-rebuild boot --flake ${nixDotsDirectory}#${hostname} --impure";
             cn = "cd ${nixDotsDirectory}";
-            paru = "cd ${nixDotsDirectory}; sudo nix flake update; sudo nixos-rebuild boot --flake ${nixDotsDirectory}#$(hostname) --impure; cd -";
+            paru = "nix flake update --flake ${nixDotsDirectory}; and sudo nixos-rebuild boot --flake ${nixDotsDirectory}#${hostname} --impure";
 
             # Feeding old habits ;)
             neofetch = "fastfetch";

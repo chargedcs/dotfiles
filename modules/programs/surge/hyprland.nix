@@ -34,13 +34,11 @@ username,
             # AUTOSTART
             exec-once = [
                 # "waybar"
-                "swaybg -i ${nixDotsDirectory}/assets/wallpapers/surge.jpg"
+                "swaybg -i ${../../../assets/wallpapers/surge.jpg}"
                 "nm-applet"
                 "openrgb --profile \"Duncan\""
                 "fcitx5"
                 "blueman-applet"
-                "fusermount -u ~/.extra" # clear any old mounts
-                "rclone mount jolt:/home/${username}/.extra/ ~/.extra/ --vfs-cache-mode writes --daemon" # mount
             ];
 
             # MISC
@@ -165,9 +163,9 @@ username,
                 "$mainmod, d, exec, $menu"
                 "$mainmod, w, exec, rofi -show window"
                 "$mainmod shift, d, exec, $menur"
-                "$mainmod shift, s, exec, ${nixDotsDirectory}/assets/rofi/rofi-gscreenshot.sh"
-                "$mainmod shift, q, exec, ${nixDotsDirectory}/assets/rofi/rofi-sleep.sh"
-                "$mainmod, t, exec, ${nixDotsDirectory}/assets/rofi/rofi-wr.sh"
+                "$mainmod shift, s, exec, rofi-gscreenshot"
+                "$mainmod shift, q, exec, rofi-sleep"
+                "$mainmod, t, exec, rofi-wr"
                 "$mainmod, f, fullscreen"
                 "$mainmod, e, exec, neovide"
                 "$mainmod, mouse_down, workspace, e+1"

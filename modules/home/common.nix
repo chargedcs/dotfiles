@@ -7,44 +7,19 @@ in
 
     {
     # Defining variables for later use
-    home.username = "${username}";
+    home.username = username;
     home.homeDirectory = "/home/${username}";
     home.stateVersion = "25.05"; # do not change, this is the first version I ever used 
 
-    #home.packages = with pkgs; [
-    #   
-    #];
+    _module.args.nixDotsDirectory = "${config.home.homeDirectory}/.nixdots";
 
-    _module.args.nixDotsDirectory = "${config.home.homeDirectory}/.nixdots"; # making a module thing variable idk
+    imports = [ ./${hostname}.nix ../default.nix ];
 
-    # NOTE TO SELF: these relative links only work when Nix knows all these files have been added to the repo. Until a new file has been git added to the repo, it won't be recognized.
-    imports = [
-        ./${hostname}.nix # depending on what the user is using
-
-        # Main programs
-        ../programs/common/starship.nix
-        ../programs/common/fastfetch.nix
-        ../programs/common/hyprlock.nix
-        ../programs/common/neovide.nix
-        ../programs/common/nixvim/default.nix
-        (import ../programs/common/fish.nix { inherit config pkgs nixDotsDirectory; }) # Programs that need access to the dotfiles directory will need this.
-        ../programs/${hostname}/alacritty.nix
-        ../programs/${hostname}/waybar.nix
-        ../programs/${hostname}/rofi.nix
-        ../programs/${hostname}/ghostty.nix
-        ../programs/${hostname}/niri.nix # relies on the flake
-
-        # Nixvim 
-        inputs.nixvim.homeModules.nixvim
-    ];
+    xdg.enable = true;
 
     # Rather than using fish or another shell's config to define environment variables, home manager can handle it.
     home.sessionVariables = {
         EDITOR = "nvim";
-        XDG_DATA_HOME = "${config.home.homeDirectory}/.local/share";
-        XDG_CONFIG_HOME = "${config.home.homeDirectory}/.config";
-        XDG_STATE_HOME = "${config.home.homeDirectory}/.local/state";
-        XDG_CACHE_HOME = "${config.home.homeDirectory}/.cache";
         XCURSOR_THEME = "capitaine-cursors-white";
         XCURSOR_SIZE = "24";
         NIX_CONFIG_HOME = "${nixDotsDirectory}";

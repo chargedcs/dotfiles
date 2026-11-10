@@ -1,15 +1,3 @@
-###############################################
-#      /  /       charged                     #
-#   /        /    --------                    #
-#  /          /   Find me through my website: #
-#  /          /   charged1.ca 	              #
-#   /        /    --------                    #
-#      /  /       Please read before you use. #
-# ------------------------------------------- #
-# This configuration is originally based off  #
-# Vimjoyer on YouTube. 	                      #
-###############################################
-
 {
     description = "NixOS config flake";
 
@@ -25,8 +13,15 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        # secure boot
         lanzaboote = {
             url = "github:nix-community/lanzaboote/v1.2.0";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        # artcaraft
+        nix-craftapps = {
+            url = "github:olafkfreund/nix-craftapps";
             inputs.nixpkgs.follows = "nixpkgs";
         };
     };
@@ -41,15 +36,20 @@
                 specialArgs = { inherit inputs username hostname; };
 
                 modules = [
-                    /etc/nixos/hardware-configuration.nix # hardcoded, but this file is usually here anyway
+                    (if builtins.pathExists ./hosts/hardware/${hostname}.nix
+                     then ./hosts/hardware/${hostname}.nix
+                     else /etc/nixos/hardware-configuration.nix) # Local fallback until hardware is captured.
                     ./hosts/${hostname}.nix
                     ./modules/system/common.nix
 
                     inputs.home-manager.nixosModules.default # home manager
                     inputs.lanzaboote.nixosModules.lanzaboote # lanzaboote
+                    inputs.nix-craftapps.nixosModules.default # artcraft
                 ];
             };
         in {
+            formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt;
+
             nixosConfigurations = {
                 surge = mkHost "surge";
                 volt = mkHost "volt";
