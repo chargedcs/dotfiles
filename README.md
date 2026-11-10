@@ -40,10 +40,6 @@ sudo nixos-rebuild switch --flake .#surge
 Dependencies remain pinned in `flake.lock`; update them deliberately with `nix flake update`.
 `nix fmt` provides the formatter from the pinned Nixpkgs input.
 
-### Volt hardware
-
-Volt currently retains the `/etc/nixos/hardware-configuration.nix` fallback and requires `--impure`. On **Volt**, copy its own generated hardware file to `hosts/hardware/volt.nix`, track it, and sync it to the other checkout. The flake automatically uses `hosts/hardware/${hostname}.nix` when present. Never use Surge's disk UUIDs for Volt. After this migration both hosts can evaluate purely. The shell rebuild aliases retain `--impure` while Volt needs the fallback.
-
 ### Declarative runtime configuration
 
 Desktop scripts are packaged with `writeShellApplication` and explicit runtime dependencies. Keybindings call installed commands, and wallpapers reference Nix store paths. Editing these assets takes effect on rebuild; the desktop no longer reads mutable copies from the checkout.

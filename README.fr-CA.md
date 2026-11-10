@@ -40,10 +40,6 @@ sudo nixos-rebuild switch --flake .#surge
 Les versions des dépendances restent fixées dans `flake.lock`; mettez-les à jour délibérément avec `nix flake update`.
 `nix fmt` utilise l’outil de formatage fourni par la version fixée de Nixpkgs.
 
-### Matériel de Volt
-
-Volt utilise encore le fichier local `/etc/nixos/hardware-configuration.nix` et nécessite `--impure`. Sur **Volt**, copiez son propre fichier matériel généré vers `hosts/hardware/volt.nix`, ajoutez-le à Git et synchronisez-le avec l’autre copie du dépôt. Le flake utilise automatiquement `hosts/hardware/${hostname}.nix` lorsque ce fichier est présent. N’utilisez jamais les UUID des disques de Surge pour Volt. Après cette migration, les deux hôtes pourront être évalués en mode pur. Les alias de reconstruction conservent `--impure` tant que Volt utilise le fichier local.
-
 ### Configuration déclarative à l’exécution
 
 Les scripts du bureau sont empaquetés avec `writeShellApplication` et des dépendances explicites. Les raccourcis exécutent les commandes installées, et les fonds d’écran utilisent des chemins du magasin Nix. Les modifications de ces ressources prennent effet à la reconstruction; le bureau ne lit plus leurs copies modifiables dans le dépôt.
