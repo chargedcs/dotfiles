@@ -14,6 +14,7 @@
             ./plugins/ts.nix
             ./plugins/noice.nix
             ./plugins/snacks.nix
+            ./plugins/claudecode.nix
             ./plugins/misc.nix
             ./plugins/orgmode.nix
         ];

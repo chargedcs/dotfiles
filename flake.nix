@@ -13,6 +13,12 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        # Official Linux Desktop package; share nixpkgs to match the host graphics ABI.
+        claude-desktop = {
+            url = "github:danielbodart/claude-desktop/57b132f1dfcf1b739e323bab8f13b5648ac8ed6e";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
         # secure boot
         lanzaboote = {
             url = "github:nix-community/lanzaboote/v1.2.0";

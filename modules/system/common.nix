@@ -10,6 +10,7 @@ inputs,
     imports = [
         ./${hostname}.nix
         ./packages.nix
+        ./claude.nix
         ./overlays.nix
         inputs.niri.nixosModules.niri
     ];

@@ -46,6 +46,47 @@ Desktop scripts are packaged with `writeShellApplication` and explicit runtime d
 
 Open WebUI retains `ENABLE_PERSISTENT_CONFIG=False`, so its declared environment settings win over saved UI preferences. Secure Boot key enrollment, private credentials, and Volt's missing hardware definition remain machine-local setup. Package compatibility overrides and application selections are preserved pending a successful full build.
 
+### Claude Desktop, CLI, and Neovim with ChatGPT models
+
+The shared `modules/system/claude.nix` module installs Claude Desktop and CLIProxyAPI on both hosts. Desktop follows this flake's nixpkgs to keep its graphics libraries compatible with the host. Launch **Claude (ChatGPT)** from the app menu, or run `claude-desktop-gpt` for Desktop. Run `claude` for the terminal CLI. Both launchers wait for the same local gateway, and its user service also starts at login.
+
+| Claude tier | Current GPT model |
+| --- | --- |
+| Fable | GPT-6 Astra (`gpt-6-astra`) |
+| Opus | GPT-6.1 Sol (`gpt-6.1-sol`), default |
+| Sonnet | GPT-6.1 Terra (`gpt-6.1-terra`) |
+| Haiku | GPT-6 Luna (`gpt-6-luna`) |
+
+The picker labels identify the actual GPT models. These are local compatibility aliases, not Anthropic model access. Model IDs were verified on 2026-11-15; update the `models` list in the module when newer versions become available. Model changes are deliberate and take effect on rebuild, rather than silently switching an existing conversation to another model.
+
+After applying the configuration, run `claude-gpt-login` once per machine and complete the ChatGPT device sign-in using an eligible account. Existing credentials from this setup are reused. OAuth tokens and the generated local gateway key live under `~/.local/share/cliproxyapi/` with private permissions; they are never put in Git or the Nix store. Account eligibility and subscription usage limits still apply.
+
+Desktop reads the non-secret policy at `/etc/claude-desktop/managed-settings.json` and obtains the local gateway key from a credential helper. No manual model imports are needed after rebuilding. Desktop's provider/model settings are managed by Nix; choose among the four GPT models in the normal model picker. Application updates are also managed by Nix. Auto permission mode remains disabled because its Anthropic classifier protocol is not supplied by these GPT routes; ordinary permission prompts remain available.
+
+Claude Code CLI reads its Nix-generated settings from `~/.config/cliproxyapi/cli-settings.json` through the wrapper; it uses the same credential helper as Desktop. CLI model pins, display labels, Desktop settings, and the Neovim model picker are generated from the single `models` list in `modules/system/claude.nix`. There are no global shell API-key exports or a second account login. Use `claude --model fable`, `opus`, `sonnet`, or `haiku`, or switch with `/model` inside a session. Versionless routes use a conservative 200K context window in the CLI.
+
+Nixvim enables [coder/claudecode.nvim](https://github.com/coder/claudecode.nvim), runs the exact gateway-backed CLI wrapper, and uses the existing Snacks terminal. Open a project in a fresh Neovim session and run `:ClaudeCode`. The shared model picker contains only the four configured GPT routes. Regular workspace-trust and tool-permission prompts still apply.
+
+| Neovim shortcut | Action |
+| --- | --- |
+| Space a c | Toggle Claude terminal |
+| Space a f | Focus terminal |
+| Space a m | Pick GPT model |
+| Space a r | Resume a session |
+| Space a b | Add current buffer |
+| Space a s (visual) | Send selection |
+| Space a a / Space a d | Accept / reject proposed diff |
+
+The proxy listens only on `127.0.0.1:8317`. For diagnostics:
+
+```bash
+nix shell --inputs-from . nixpkgs#jq nixpkgs#openssl --command bash scripts/check-claude-gpt.sh
+systemctl --user status cliproxyapi
+journalctl --user -u cliproxyapi -n 50
+```
+
+A standalone user-profile installation from the initial setup can be removed after the NixOS-managed version is working. Do not delete `~/.local/share/cliproxyapi`: it contains the account credentials and local key.
+
 Wallpapers are from [dharmx/walls](https://github.com/dharmx/walls/).
 
 ## AI transparency
