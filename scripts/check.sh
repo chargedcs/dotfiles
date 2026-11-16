@@ -4,8 +4,8 @@ cd "$(dirname "$0")/.."
 while IFS= read -r -d '' file; do
     nix-instantiate --parse "$file" >/dev/null
 done < <(find . -name '*.nix' -not -path './.git/*' -print0)
-for script in assets/rofi/*.sh assets/scripts/*.sh; do bash -n "$script"; done
-# Evaluate each host only with its own hardware. Volt is still machine-local.
+for script in assets/rofi/*.sh assets/scripts/*.sh scripts/*.sh; do bash -n "$script"; done
+# Use the tracked hardware, or Volt's guarded machine-local fallback.
 host=${1:-surge}
 extra_args=()
 case "$host" in

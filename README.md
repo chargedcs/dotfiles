@@ -1,71 +1,133 @@
 # NixOS Dotfiles
-Version française [ici](./README.fr-CA.md).
 
-This repository contains my personal dotfiles. As it is written declaratively in Nix, it should work on most systems with minimal modification!
+[Version française](./README.fr-CA.md)
 
-![Volt Scrot](./assets/screenshots/volt_01-03-2026.png)
-Above: My ThinkPad desktop setup with SwayFX, Waybar & Nixvim.
+My personal NixOS and Home Manager configuration for two `x86_64-linux` machines. The username is `sou`, set in [flake.nix](./flake.nix). Hardware, disks, displays, and private setup are machine-specific: review them before using this on another computer.
 
-## Configuration layout
+| Host | Desktop | Login | Main differences |
+| --- | --- | --- | --- |
+| `surge` | Niri with Dux Shell | SDDM | Secure Boot, gaming, virtualization, local AI services |
+| `volt` | Niri with Waybar | greetd / tuigreet | ThinkPad power management, brightness, printing, SSH server |
 
-- `flake.nix`: inputs, username, host construction, and formatter.
-- `hosts/`: login managers and hardware; `hosts/hardware/surge.nix` is Surge's generated hardware configuration.
-- `modules/system/common.nix`: shared operating system settings.
-- `modules/system/packages.nix`: shared applications, grouped by purpose.
-- `modules/system/overlays.nix`: shared package workarounds.
-- `modules/system/ai.nix`: Surge's Ollama, image server, Open WebUI, and related overrides.
-- `modules/system/{surge,volt}.nix`: hardware-specific services and packages.
-- `modules/home/common.nix`: user identity, XDG directories, environment, and input methods.
-- `modules/default.nix`: the single shared Home Manager import list.
-- `modules/programs/common/`: shared application settings; host directories hold differences.
-- `assets/`: store-backed wallpapers and scripts, plus screenshots.
+![Historical Volt desktop](./assets/screenshots/volt_01-03-2026.png)
+*Historical screenshot: Volt with SwayFX, Waybar, and Nixvim. Both hosts now use Niri.*
 
-Niri's shared layout and keybindings live in `modules/programs/common/niri.nix`; host modules select displays, colors, startup applications, and the existing case-sensitive Firefox profile names. Other compositor configurations remain available.
+## Where to edit
 
-## Validate and apply
+| File or directory | Purpose |
+| --- | --- |
+| [flake.nix](./flake.nix) / [flake.lock](./flake.lock) | Inputs, username, host construction, formatter / pinned dependency versions |
+| [hosts/](./hosts/) | Login managers and host-specific desktop portals |
+| [hosts/hardware/](./hosts/hardware/) | Tracked hardware definitions for **both** hosts; disk IDs, filesystems, kernel modules |
+| [modules/system/common.nix](./modules/system/common.nix) | Shared OS settings and Home Manager integration |
+| [modules/system/packages.nix](./modules/system/packages.nix) | Shared applications, grouped by purpose |
+| [modules/system/overlays.nix](./modules/system/overlays.nix) | Shared package compatibility workarounds |
+| [modules/system/surge.nix](./modules/system/surge.nix) / [volt.nix](./modules/system/volt.nix) | Host-specific services, hardware settings, and packages |
+| [modules/system/ai.nix](./modules/system/ai.nix) | Surge's Ollama, on-demand image server, Open WebUI, and related overrides |
+| [modules/system/claude.nix](./modules/system/claude.nix) | Shared Desktop/CLI/Neovim gateway and model list |
+| [modules/home/common.nix](./modules/home/common.nix) / [modules/home/](./modules/home/) | User identity, XDG directories, environment, input methods / host imports |
+| [modules/default.nix](./modules/default.nix) | Shared Home Manager application import list |
+| [modules/programs/common/](./modules/programs/common/) | Shared application settings, including Alacritty and Rofi |
+| [modules/programs/surge/](./modules/programs/surge/) / [volt/](./modules/programs/volt/) | Host-specific fonts, colors, displays, and application settings |
+| [Nixvim README](./modules/programs/common/nixvim/README.md) | Editor layout, keybindings, and integration guide |
+| [assets/](./assets/) / [scripts/](./scripts/) | Wallpapers and packaged desktop scripts / validation scripts |
 
-Keep Git history. New Nix modules and assets must be tracked for Git-backed flakes to include them. Review and add intended changes before evaluating:
+Alacritty and Rofi host modules import their common settings and define only the differences. Keep shared settings in `common/` and host-only values in the host files.
+
+Niri's shared layout and keybindings are in [common/niri.nix](./modules/programs/common/niri.nix). Its host modules select displays, colors, startup applications, and Firefox profiles; preserve the case-sensitive names `School` on Surge and `school` on Volt.
+
+Hyprland on Surge and SwayFX on Volt remain configured but disabled. Surge's Hyprpanel and Dunst files are retained but not imported. Volt uses Dunst; Neovide is currently disabled. Surge's Waybar configuration is retained, but its Niri startup uses Dux Shell rather than Waybar. A file's presence does not mean it is active: follow the imports and enable flags.
+
+## Validate, build, and apply
+
+From the checkout:
 
 ```bash
 cd ~/.nixdots
+```
+
+```bash
 git status --short
-git add hosts modules scripts assets flake.nix README.md README.fr-CA.md
-bash scripts/check.sh
-# Build without activating, then switch only after reviewing the result:
+```
+
+Git-backed flakes omit untracked files. Before evaluating or building, review and track only the new modules or assets you intend to deploy; do not add private credentials. Then run the checker for **each** host:
+
+```bash
+bash scripts/check.sh surge
+```
+
+```bash
+bash scripts/check.sh volt
+```
+
+The checker parses every Nix file, syntax-checks the asset and validation shell scripts, and evaluates the selected host's system derivation without updating `flake.lock`. With no host argument it checks Surge. Parsing an inactive module does not validate its options or runtime behavior.
+
+Both hardware definitions are tracked. If a host's file is absent, the flake falls back to `/etc/nixos/hardware-configuration.nix`; that requires impure evaluation. The checker allows this fallback for Volt only when running on Volt. Never validate one machine against the other machine's disk configuration.
+
+Build without activating first; replace `surge` with `volt` for the laptop:
+
+```bash
 nixos-rebuild build --flake .#surge
+```
+
+Only after reviewing the result, activate it on the matching host:
+
+```bash
 sudo nixos-rebuild switch --flake .#surge
 ```
 
-`system.stateVersion` and `home.stateVersion` intentionally stay at `25.05`.
-Dependencies remain pinned in `flake.lock`; update them deliberately with `nix flake update`.
-`nix fmt` provides the formatter from the pinned Nixpkgs input.
+Evaluation does not build packages or test hardware. A full Surge build can fetch large GPU and AI model dependencies. Secure Boot key enrollment and private account credentials still require machine-local setup.
 
-### Declarative runtime configuration
+`system.stateVersion` and `home.stateVersion` intentionally stay at `25.05`; do not bump them as part of routine updates. Dependencies stay pinned in `flake.lock`. Update them deliberately:
 
-Desktop scripts are packaged with `writeShellApplication` and explicit runtime dependencies. Keybindings call installed commands, and wallpapers reference Nix store paths. Editing these assets takes effect on rebuild; the desktop no longer reads mutable copies from the checkout.
+```bash
+nix flake update
+```
 
-Open WebUI retains `ENABLE_PERSISTENT_CONFIG=False`, so its declared environment settings win over saved UI preferences. Secure Boot key enrollment, private credentials, and Volt's missing hardware definition remain machine-local setup. Package compatibility overrides and application selections are preserved pending a successful full build.
+The flake provides the pinned Nixpkgs formatter. To format a specific file:
 
-### Claude Desktop, CLI, and Neovim with ChatGPT models
+```bash
+nix fmt -- modules/programs/common/alacritty.nix
+```
 
-The shared `modules/system/claude.nix` module installs Claude Desktop and CLIProxyAPI on both hosts. Desktop follows this flake's nixpkgs to keep its graphics libraries compatible with the host. Launch **Claude (ChatGPT)** from the app menu, or run `claude-desktop-gpt` for Desktop. Run `claude` for the terminal CLI. Both launchers wait for the same local gateway, and its user service also starts at login.
+### Runtime configuration
 
-| Claude tier | Current GPT model |
+Desktop scripts are packaged with `writeShellApplication` and explicit dependencies. Keybindings call installed commands, and wallpapers use Nix store paths. Asset changes take effect on rebuild, not by reading mutable copies from the checkout.
+
+On Surge, Open WebUI keeps `ENABLE_PERSISTENT_CONFIG=False`: declared environment settings win over saved UI preferences. The image server starts on demand through a local socket proxy and stops after the proxy becomes idle.
+
+## Claude Desktop, CLI, and Neovim with ChatGPT models
+
+The shared [gateway module](./modules/system/claude.nix) installs Claude Desktop and CLIProxyAPI on both hosts. Desktop shares the host's Nixpkgs input for graphics-library compatibility. Launch **Claude (ChatGPT)** from the app menu, or use the `claude-desktop-gpt` launcher. The terminal CLI is `claude`. Both launchers wait for the same local gateway, whose user service also starts at login.
+
+| Claude tier | Configured GPT model |
 | --- | --- |
 | Fable | GPT-6 Astra (`gpt-6-astra`) |
 | Opus | GPT-6.1 Sol (`gpt-6.1-sol`), default |
 | Sonnet | GPT-6.1 Terra (`gpt-6.1-terra`) |
 | Haiku | GPT-6 Luna (`gpt-6-luna`) |
 
-The picker labels identify the actual GPT models. These are local compatibility aliases, not Anthropic model access. Model IDs were verified on 2026-11-15; update the `models` list in the module when newer versions become available. Model changes are deliberate and take effect on rebuild, rather than silently switching an existing conversation to another model.
+These are local compatibility aliases, not Anthropic model access. The model IDs were verified on 2026-11-15. Edit the module's single `models` list to update the CLI routes, Desktop labels, and Neovim picker together. Update this list deliberately and rebuild to apply model changes.
 
-After applying the configuration, run `claude-gpt-login` once per machine and complete the ChatGPT device sign-in using an eligible account. Existing credentials from this setup are reused. OAuth tokens and the generated local gateway key live under `~/.local/share/cliproxyapi/` with private permissions; they are never put in Git or the Nix store. Account eligibility and subscription usage limits still apply.
+After applying the configuration, sign in once per machine with an eligible ChatGPT account:
 
-Desktop reads the non-secret policy at `/etc/claude-desktop/managed-settings.json` and obtains the local gateway key from a credential helper. No manual model imports are needed after rebuilding. Desktop's provider/model settings are managed by Nix; choose among the four GPT models in the normal model picker. Application updates are also managed by Nix. Auto permission mode remains disabled because its Anthropic classifier protocol is not supplied by these GPT routes; ordinary permission prompts remain available.
+```bash
+claude-gpt-login
+```
 
-Claude Code CLI reads its Nix-generated settings from `~/.config/cliproxyapi/cli-settings.json` through the wrapper; it uses the same credential helper as Desktop. CLI model pins, display labels, Desktop settings, and the Neovim model picker are generated from the single `models` list in `modules/system/claude.nix`. There are no global shell API-key exports or a second account login. Use `claude --model fable`, `opus`, `sonnet`, or `haiku`, or switch with `/model` inside a session. Versionless routes use a conservative 200K context window in the CLI.
+Complete the device sign-in. Existing credentials from this setup are reused; account eligibility and subscription usage limits still apply. OAuth tokens and the generated gateway key live under `~/.local/share/cliproxyapi/` with private permissions, never in Git or the Nix store. **Do not delete that directory.**
 
-Nixvim enables [coder/claudecode.nvim](https://github.com/coder/claudecode.nvim), runs the exact gateway-backed CLI wrapper, and uses the existing Snacks terminal. Open a project in a fresh Neovim session and run `:ClaudeCode`. The shared model picker contains only the four configured GPT routes. Regular workspace-trust and tool-permission prompts still apply.
+Desktop reads the non-secret policy at `/etc/claude-desktop/managed-settings.json` and gets the key from a credential helper. No manual model imports are needed. Provider/model settings and application updates are managed by Nix. Auto permission mode is disabled because the GPT routes do not provide Anthropic's classifier protocol; ordinary permission prompts remain available.
+
+The CLI wrapper loads `~/.config/cliproxyapi/cli-settings.json` and uses the same helper. No global shell API-key exports or second login are needed. For example:
+
+```bash
+claude --model fable
+```
+
+The other tier names are `opus`, `sonnet`, and `haiku`; use `/model` inside a session to switch. Versionless routes use a conservative 200K context window in the CLI.
+
+Nixvim enables [coder/claudecode.nvim](https://github.com/coder/claudecode.nvim), runs the same gateway-backed CLI wrapper, and uses the Snacks terminal. Open a project in a fresh Neovim session and run `:ClaudeCode`. Normal workspace-trust and tool-permission prompts still apply.
 
 | Neovim shortcut | Action |
 | --- | --- |
@@ -77,27 +139,34 @@ Nixvim enables [coder/claudecode.nvim](https://github.com/coder/claudecode.nvim)
 | Space a s (visual) | Send selection |
 | Space a a / Space a d | Accept / reject proposed diff |
 
-The proxy listens only on `127.0.0.1:8317`. For diagnostics:
+The proxy listens only on `127.0.0.1:8317`. Run the isolated setup regression test without signing in or using real credentials:
 
 ```bash
 nix shell --inputs-from . nixpkgs#jq nixpkgs#openssl --command bash scripts/check-claude-gpt.sh
+```
+
+For service diagnostics:
+
+```bash
 systemctl --user status cliproxyapi
+```
+
+```bash
 journalctl --user -u cliproxyapi -n 50
 ```
 
-A standalone user-profile installation from the initial setup can be removed after the NixOS-managed version is working. Do not delete `~/.local/share/cliproxyapi`: it contains the account credentials and local key.
+A standalone user-profile installation from the initial setup can be removed after the NixOS-managed version works. Keep the credential directory.
+
+## Credits and AI transparency
+
+Most of this configuration was created by me. Codex assisted with earlier module organization, shared settings, declarative assets, shell fixes, and documentation. Further AI-assisted cleanup shares Alacritty/Rofi settings and improves validation and these guides. Evaluation and before/after comparisons check declared build outputs; they do not replace a full build or hardware testing.
 
 Wallpapers are from [dharmx/walls](https://github.com/dharmx/walls/).
 
-## AI transparency
+## Legacy configurations
 
-Most of this configuration was created by me. Codex assisted with a cleanup: reorganizing modules, consolidating shared settings, packaging scripts and wallpapers declaratively, fixing shell aliases, removing obsolete mounts, and updating documentation. Syntax and targeted comparisons passed; a full NixOS evaluation/build was blocked by sandbox access to the Nix daemon.
+Before NixOS (2025 and earlier), I managed configurations with a bare Git repository. Those configurations are [here](https://codeberg.org/charged/Dotfiles/src/branch/legacy).
 
-## Legacy Configurations
-Before using NixOS (2025 & earlier), I managed configurations using the Git bare method. Those configurations are located [here](https://codeberg.org/charged/Dotfiles/src/branch/legacy).
+## Unlicense
 
-# Unlicense
-Full text can be found in the [UNLICENSE](./UNLICENSE) file.
-
-This is free and unencumbered software released into the public domain.<br>
-For more information, please refer to <https://unlicense.org/>
+This is free and unencumbered software released into the public domain. See [UNLICENSE](./UNLICENSE) and [unlicense.org](https://unlicense.org/).
