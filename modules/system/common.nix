@@ -10,6 +10,7 @@
   imports = [
     ./${hostname}.nix
     ./packages.nix
+    ./minecraft.nix
     ./claude.nix
     ./overlays.nix
     inputs.niri.nixosModules.niri

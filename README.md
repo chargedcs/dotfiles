@@ -84,6 +84,8 @@ Evaluation does not build packages or test hardware. A full Surge build can fetc
 nix flake update
 ```
 
+The shared [Minecraft module](./modules/system/minecraft.nix) installs Horizon and Cinnabar in the app menu. Their [release tags and hashes](./modules/system/minecraft-releases.json) are refreshed by the `paru` Fish alias before it updates `flake.lock` and builds the next boot generation. If the game release check fails, the upgrade uses the previous pins. For a manual upgrade, run `bash scripts/update-minecraft.sh` before the flake update. Horizon's launcher handles the game download and account setup.
+
 The flake provides the pinned Nixpkgs formatter. To format a specific file:
 
 ```bash

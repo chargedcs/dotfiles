@@ -8,8 +8,8 @@ let
     # Current model versions, verified against the ChatGPT account on 2026-11-15.
     # Keep aliases stable when updating the upstream model IDs.
     models = [
-        { tier = "opus"; model = "gpt-6.1-sol"; label = "GPT-6.1 Sol"; aliases = [ "claude-opus" "opus" "claude-opus-4-8" ]; }
-        { tier = "fable"; model = "gpt-6-astra"; label = "GPT-6 Astra"; aliases = [ "claude-fable" "fable" ]; }
+        { tier = "opus"; model = "gpt-6.2-sol"; label = "GPT-6.2 Sol"; aliases = [ "claude-opus" "opus" "claude-opus-4-8" ]; }
+        { tier = "fable"; model = "gpt-6.2-astra"; label = "GPT-6.2 Astra"; aliases = [ "claude-fable" "fable" ]; }
         { tier = "sonnet"; model = "gpt-6.1-terra"; label = "GPT-6.1 Terra"; aliases = [ "claude-sonnet" "sonnet" "claude-sonnet-5" "claude-sonnet-4-5" ]; }
         { tier = "haiku"; model = "gpt-6-luna"; label = "GPT-6 Luna"; aliases = [ "claude-haiku" "haiku" "claude-haiku-4-5" ]; }
     ];

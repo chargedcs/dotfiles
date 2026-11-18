@@ -30,7 +30,7 @@
             nrs = "sudo nixos-rebuild switch --flake ${nixDotsDirectory}#${hostname} --impure";
             nrb = "sudo nixos-rebuild boot --flake ${nixDotsDirectory}#${hostname} --impure";
             cn = "cd ${nixDotsDirectory}";
-            paru = "nix flake update --flake ${nixDotsDirectory}; and sudo nixos-rebuild boot --flake ${nixDotsDirectory}#${hostname} --impure";
+            paru = "bash ${nixDotsDirectory}/scripts/update-minecraft.sh; nix flake update --flake ${nixDotsDirectory}; and sudo nixos-rebuild boot --flake ${nixDotsDirectory}#${hostname} --impure";
 
             # Feeding old habits ;)
             neofetch = "fastfetch";
