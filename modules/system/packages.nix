@@ -14,7 +14,10 @@
         discord # communication [cross | discord.com/app]
         spotify # music
         soloist # CLI for Spotify
+
+        # openai
         chatgpt 
+        codex # the cli
 
         # Wayland screenshot software:
         gscreenshot # GUI
