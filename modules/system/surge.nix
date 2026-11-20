@@ -6,7 +6,7 @@
 }:
 
 {
-  imports = [ ./ai.nix ];
+  imports = [ ./ai.nix ./nhl24.nix ];
 
   boot = {
     loader = {
