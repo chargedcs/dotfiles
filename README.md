@@ -23,7 +23,7 @@ My personal NixOS and Home Manager configuration for two `x86_64-linux` machines
 | [modules/system/packages.nix](./modules/system/packages.nix) | Shared applications, grouped by purpose |
 | [modules/system/overlays.nix](./modules/system/overlays.nix) | Shared package compatibility workarounds |
 | [modules/system/surge.nix](./modules/system/surge.nix) / [volt.nix](./modules/system/volt.nix) | Host-specific services, hardware settings, and packages |
-| [modules/system/ai.nix](./modules/system/ai.nix) | Surge's Ollama, on-demand image server, Open WebUI, and related overrides |
+| [modules/system/ai.nix](./modules/system/ai.nix) | Surge’s Ollama, on-demand image server, and Open WebUI |
 | [modules/system/claude.nix](./modules/system/claude.nix) | Shared Desktop/CLI/Neovim gateway and model list |
 | [modules/home/common.nix](./modules/home/common.nix) / [modules/home/](./modules/home/) | User identity, XDG directories, environment, input methods / host imports |
 | [modules/default.nix](./modules/default.nix) | Shared Home Manager application import list |
@@ -84,7 +84,9 @@ Evaluation does not build packages or test hardware. A full Surge build can fetc
 nix flake update
 ```
 
-The shared [Minecraft module](./modules/system/minecraft.nix) installs Horizon and Cinnabar in the app menu. Their [release tags and hashes](./modules/system/minecraft-releases.json) are refreshed by the `paru` Fish alias before it updates `flake.lock` and builds the next boot generation. If the game release check fails, the upgrade uses the previous pins. For a manual upgrade, run `bash scripts/update-minecraft.sh` before the flake update. Horizon's launcher handles the game download and account setup.
+The `paru` Fish alias refreshes the pinned releases for Chat On Steroids and the Minecraft launchers before updating `flake.lock` and building the next boot generation. If a release check fails, the upgrade uses the previous pins for that app group. For a manual upgrade, run `bash scripts/update-releases.sh` before `nix flake update`.
+
+Open **Chat On Steroids** from the app menu or run `chat-on-steroids`. The [NixOS module](./modules/system/chat-on-steroids.nix) installs the desktop app on Surge and Volt. The app's **Settings → Setup** handles browser pairing and account setup.
 
 The flake provides the pinned Nixpkgs formatter. To format a specific file:
 
@@ -96,7 +98,9 @@ nix fmt -- modules/programs/common/alacritty.nix
 
 Desktop scripts are packaged with `writeShellApplication` and explicit dependencies. Keybindings call installed commands, and wallpapers use Nix store paths. Asset changes take effect on rebuild, not by reading mutable copies from the checkout.
 
-On Surge, Open WebUI keeps `ENABLE_PERSISTENT_CONFIG=False`: declared environment settings win over saved UI preferences. The image server starts on demand through a local socket proxy and stops after the proxy becomes idle.
+On Surge, Open WebUI, Ollama, and the image server follow the Nixpkgs pin refreshed by `paru`. NixOS pulls the declared Ollama model tags when the Ollama service starts. The image server uses hash-pinned model files.
+
+Open WebUI keeps `ENABLE_PERSISTENT_CONFIG=False`: declared environment settings win over saved UI preferences. The image server starts on demand through a local socket proxy and stops after the proxy becomes idle.
 
 ## Claude Desktop, CLI, and Neovim with ChatGPT models
 

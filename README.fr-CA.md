@@ -23,7 +23,7 @@ Ma configuration personnelle de NixOS et de Home Manager pour deux machines `x86
 | [modules/system/packages.nix](./modules/system/packages.nix) | Applications communes, regroupées par usage |
 | [modules/system/overlays.nix](./modules/system/overlays.nix) | Correctifs communs de compatibilité des paquets |
 | [modules/system/surge.nix](./modules/system/surge.nix) / [volt.nix](./modules/system/volt.nix) | Services, réglages matériels et paquets propres à chaque hôte |
-| [modules/system/ai.nix](./modules/system/ai.nix) | Ollama, serveur d’images à la demande, Open WebUI et correctifs associés sur Surge |
+| [modules/system/ai.nix](./modules/system/ai.nix) | Ollama, serveur d’images à la demande et Open WebUI sur Surge |
 | [modules/system/claude.nix](./modules/system/claude.nix) | Passerelle et liste de modèles communes à Desktop, au terminal et à Neovim |
 | [modules/home/common.nix](./modules/home/common.nix) / [modules/home/](./modules/home/) | Identité, dossiers XDG, environnement, méthodes de saisie / imports des hôtes |
 | [modules/default.nix](./modules/default.nix) | Liste commune des imports d’applications Home Manager |
@@ -90,11 +90,17 @@ Le flake fournit l’outil de formatage de la version fixée de Nixpkgs. Pour fo
 nix fmt -- modules/programs/common/alacritty.nix
 ```
 
+L’alias Fish `paru` actualise les versions et les empreintes de Chat On Steroids et des lanceurs Minecraft avant de mettre à jour `flake.lock` et de préparer la prochaine génération. Si une vérification échoue, la mise à niveau conserve les versions précédentes du groupe concerné. Pour une mise à niveau manuelle, exécutez `bash scripts/update-releases.sh` avant `nix flake update`.
+
+Ouvrez **Chat On Steroids** depuis le menu des applications ou avec la commande `chat-on-steroids`. Le [module NixOS](./modules/system/chat-on-steroids.nix) installe l’application sur Surge et Volt. L’assistant de configuration de l’application permet d’associer le navigateur et de configurer le compte.
+
 ### Configuration à l’exécution
 
 Les scripts du bureau sont empaquetés avec `writeShellApplication` et des dépendances explicites. Les raccourcis exécutent les commandes installées et les fonds d’écran utilisent des chemins du magasin Nix. Les changements aux ressources prennent effet à la reconstruction; le bureau ne lit pas leurs copies modifiables dans le dépôt.
 
-Sur Surge, Open WebUI conserve `ENABLE_PERSISTENT_CONFIG=False` : les paramètres déclarés priment sur les préférences enregistrées dans son interface. Le serveur d’images démarre à la demande par un mandataire de socket local et s’arrête après que celui-ci devient inactif.
+Sur Surge, Open WebUI, Ollama et le serveur d’images suivent la révision de Nixpkgs mise à jour par `paru`. NixOS télécharge les modèles Ollama déclarés au démarrage du service. Les fichiers de modèles du serveur d’images sont épinglés par leur empreinte.
+
+Open WebUI conserve `ENABLE_PERSISTENT_CONFIG=False` : les paramètres déclarés priment sur les préférences enregistrées dans son interface. Le serveur d’images démarre à la demande par un mandataire de socket local et s’arrête après que celui-ci devient inactif.
 
 ## Claude Desktop, terminal et Neovim avec les modèles ChatGPT
 

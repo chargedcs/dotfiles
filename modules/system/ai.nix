@@ -1,15 +1,7 @@
-{ pkgs, username, hostname, inputs, lib, ... }:
+{ pkgs, ... }:
 
 let
-    sdcpp = (pkgs.stable-diffusion-cpp.override { rocmSupport = true; }).overrideAttrs (old: {
-        src = pkgs.fetchFromGitHub {
-            owner = "leejet";
-            repo = "stable-diffusion.cpp";
-            rev = "2988060a4338a5dcd94721c964a8e87003c1ac8b";
-            fetchSubmodules = true;
-            hash = "sha256-uzc4z2TxHyC1dJmMvJJDEywCV8zXcNdWa8UYFWryDpg=";
-        };
-    });
+    sdcpp = pkgs.stable-diffusion-cpp.override { rocmSupport = true; };
 
     qwenImage = {
         model = pkgs.fetchurl {
@@ -34,11 +26,12 @@ in
     services.ollama = {
         enable = true;
         package = pkgs.ollama-rocm;
-        # rocmOverrideGfx = "11.0.0";
+        loadModels = [ "qwen3.5:9b" "gemma4:e4b" "gemma4:12b" ];
         environmentVariables = {
             OLLAMA_FLASH_ATTENTION = "1";
             OLLAMA_KV_CACHE_TYPE = "q8_0";
-            OLLAMA_CONTEXT_LENGTH = "30720"; # 30k token context limit
+            OLLAMA_CONTEXT_LENGTH = "4096";
+            LLAMA_ARG_FIT_TARGET = "1536"; # Leave room for the desktop and vision projector.
             OLLAMA_MAX_LOADED_MODELS = "1"; # only run one model at a time
             OLLAMA_KEEP_ALIVE = "2m"; # turn off the model after 2 minutes
         };
@@ -78,52 +71,12 @@ in
         };
     };
 
-    # open-webui 0.12.3 needs mcp 1.x (mcp 2.x dropped streamablehttp_client)
-    nixpkgs.overlays = [
-        (final: prev: {
-            pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
-                (pyfinal: pyprev: {
-                    # standalone mcp 1.x (nixpkgs' 2.x is split into mcp + mcp-types, so overriding it breaks)
-                    mcp = pyfinal.buildPythonPackage rec {
-                        pname = "mcp";
-                        version = "1.30.0";
-                        pyproject = true;
-
-                        src = prev.fetchFromGitHub {
-                            owner = "modelcontextprotocol";
-                            repo = "python-sdk";
-                            tag = "v${version}";
-                            hash = "sha256-EkmTqsK+vBJcURuwFkhtNJMFgtzgw/7Cd+Fpav4P/ko="; # rebuild once, paste the real hash from the error
-                        };
-
-                        env.UV_DYNAMIC_VERSIONING_BYPASS = version;
-
-                        build-system = with pyfinal; [ hatchling uv-dynamic-versioning ];
-                        dependencies = with pyfinal; [
-                            anyio httpx httpx-sse jsonschema pydantic pydantic-settings
-                            pyjwt cryptography python-multipart sse-starlette starlette
-                            typing-extensions typing-inspection uvicorn
-                        ];
-
-                        doCheck = false;
-                        pythonImportsCheck = [ "mcp" ];
-                    };
-                })
-            ];
-        })
-    ];
-
-    # accessing it
     services.open-webui = {
         enable = true;
 
-        package = pkgs.open-webui.overrideAttrs (old: {
-            makeWrapperArgs = lib.concatMap (lib.splitString " ") (old.makeWrapperArgs or []);
-        });
-
         host = "0.0.0.0";
         port = 8080;
-        
+
         environment = {
             OLLAMA_BASE_URL = "http://127.0.0.1:11434";
 
@@ -134,6 +87,13 @@ in
             IMAGES_OPENAI_API_KEY = "none";
             IMAGE_SIZE = "1024x1024";
             ENABLE_PERSISTENT_CONFIG = "False"; # Nix config always wins over UI-saved settings
+            # Require explicit model opt-in for tools that can schedule work.
+            DEFAULT_MODEL_METADATA = builtins.toJSON {
+                builtinTools = {
+                    automations = false;
+                    calendar = false;
+                };
+            };
             ENABLE_TAGS_GENERATION = "False";
             ENABLE_FOLLOW_UP_GENERATION = "False";
             ENABLE_AUTOCOMPLETE_GENERATION = "False";

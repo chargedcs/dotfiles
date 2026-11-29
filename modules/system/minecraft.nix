@@ -36,18 +36,18 @@ let
 in
 {
   environment.systemPackages = [
-    (appImage "horizon-launcher" {
-      icon = "horizon";
-      iconSize = "512x512";
-      profile = ''
-        export HORIZON_LAUNCHER_NO_SELF_UPDATE=1
-        export HORIZON_LAUNCHER_DESKTOP_EXEC=horizon-launcher
-      '';
-      extraPkgs = pkgs: [
-        pkgs.gamemode
-        pkgs.procps
-      ];
-    })
+            #(appImage "horizon-launcher" {
+            #icon = "horizon";
+            #iconSize = "512x512";
+            #profile = ''
+            #export HORIZON_LAUNCHER_NO_SELF_UPDATE=1
+            #export HORIZON_LAUNCHER_DESKTOP_EXEC=horizon-launcher
+            #'';
+            #extraPkgs = pkgs: [
+            #pkgs.gamemode
+            #pkgs.procps
+        #];
+        #})
     (appImage "cinnabar" {
       icon = "cinnabar";
       iconSize = "256x256";

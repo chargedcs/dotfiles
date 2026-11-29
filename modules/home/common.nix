@@ -16,6 +16,10 @@ in
   home.homeDirectory = "/home/${username}";
   home.stateVersion = "25.05"; # do not change, this is the first version I ever used
 
+  # shortcut: Suppress the 26.11/27.05 warning until Home Manager advances to 27.05.
+  home.enableNixpkgsReleaseCheck =
+    config.home.version.release != "26.11" || pkgs.lib.trivial.release != "27.05";
+
   _module.args.nixDotsDirectory = nixDotsDirectory;
 
   imports = [

@@ -5,7 +5,7 @@
     "tag": "v0.2.1",
     "sha256": "0a042102e8f11dc648ba9d251757e3bd06c143dbef085423296b768d7ab1d136"
   },
-  "horizon-launcher": {
+  "_horizon-launcher": {
     "repo": "horizon-rust/horizon",
     "asset": "horizon-launcher-linux-x86_64.AppImage",
     "tag": "launcher@0.2.105",
