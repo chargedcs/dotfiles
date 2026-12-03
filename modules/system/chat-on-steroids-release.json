@@ -2,7 +2,7 @@
   "chat-on-steroids": {
     "repo": "totec448-spec/chat-on-steroids",
     "asset": "Chat-On-Steroids-Linux-x64.AppImage",
-    "tag": "v2.1.56",
-    "sha256": "e9267961744ae85eebbd6e88c765e627723d411be884055a37b62693117514ac"
+    "tag": "v2.1.58",
+    "sha256": "41ec20f688d935d98ad7b8e81fb9b6a66081fac0b231d286df5840a48fa9ba34"
   }
 }
