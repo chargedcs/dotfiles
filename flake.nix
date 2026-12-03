@@ -19,9 +19,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # secure boot
-    lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.2.0";
+    # signed Fortnite boot
+    chaotic = {
+      url = "github:chaotic-cx/nyx/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -55,7 +55,6 @@
             ./modules/system/common.nix
 
             inputs.home-manager.nixosModules.default # home manager
-            inputs.lanzaboote.nixosModules.lanzaboote # lanzaboote
             inputs.nix-craftapps.nixosModules.default # artcraft
           ];
         };

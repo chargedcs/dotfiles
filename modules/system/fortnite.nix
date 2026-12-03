@@ -1,0 +1,79 @@
+{
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+
+let
+  nyx = inputs.chaotic.unrestrictedPackages.${pkgs.stdenv.hostPlatform.system};
+  eacBinary = "/usr/local/bin/easyanticheat_eos";
+  eacLibraries = [ pkgs.systemd pkgs.stdenv.cc.cc.lib ];
+in
+{
+  # The regular systemd-boot installer uses the CachyOS-signed EFI binary.
+  systemd.package = nyx.systemd_cachyos-eac;
+
+  boot = {
+    # Generate the module index that CachyOS normally builds during installation.
+    kernelPackages = nyx.linuxPackages_cachyos-eac-bin.extend (_: prev: {
+      kernel = prev.kernel.overrideAttrs (old: {
+        nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.kmod ];
+        postInstall = (old.postInstall or "") + ''
+          depmod -b "$out" ${prev.kernel.modDirVersion}
+        '';
+      });
+    });
+
+    kernelParams = [
+      "lockdown=integrity"
+      "module.sig_enforce=1"
+      "intel_iommu=on" # EAC checks for this argument even on AMD.
+      "iommu.passthrough=0"
+      "sysctl.kernel.kexec_load_disabled=1"
+    ];
+  };
+
+  security.lsm = lib.mkForce [ "landlock" "lockdown" "yama" "integrity" "bpf" ];
+  environment.systemPackages = [ nyx.epic-games-launcher nyx.linux_cachyos-eac-bin.enroll pkgs.tpm2-tools ];
+
+  # Keep Nyx's on-demand EAC service in the main system instead of a specialisation.
+  security.polkit = {
+    enable = true;
+    enablePkexecWrapper = true;
+  };
+
+  programs.nix-ld = {
+    enable = true;
+    libraries = eacLibraries;
+  };
+
+  systemd.tmpfiles.rules = [
+    "d /usr/local/bin 0755 root root -"
+    "d /usr/lib/systemd/system/sockets.target.d 0755 root root -"
+  ];
+
+  systemd.sockets.easyanticheat_eos = {
+    wantedBy = [ "sockets.target" ];
+    socketConfig.ListenSequentialPacket = "@easyanticheat_eos";
+  };
+
+  systemd.services.easyanticheat_eos = {
+    description = "Easy Anti-Cheat (Epic Online Services)";
+    requires = [ "easyanticheat_eos.socket" ];
+    startLimitIntervalSec = 10;
+    startLimitBurst = 20;
+    unitConfig.ConditionPathExists = eacBinary;
+    environment = {
+      EAC_MODE_SERVICE = "1";
+      NIX_LD = pkgs.stdenv.cc.bintools.dynamicLinker;
+      NIX_LD_LIBRARY_PATH = lib.makeLibraryPath eacLibraries;
+    };
+    serviceConfig = {
+      ExecStart = eacBinary;
+      Type = "notify";
+      NonBlocking = true;
+      TimeoutStartSec = 10;
+    };
+  };
+}

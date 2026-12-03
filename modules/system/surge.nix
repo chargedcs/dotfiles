@@ -1,27 +1,14 @@
 {
   pkgs,
   username,
-  lib,
   ...
 }:
 
 {
-  imports = [ ./ai.nix ./nhl24.nix ];
+  imports = [ ./ai.nix ./fortnite.nix ./nhl24.nix ];
 
   boot = {
-    loader = {
-      timeout = 3; # 3 second wait time
-
-      # secure boot
-      systemd-boot.enable = lib.mkForce false;
-    };
-
-    # secure boot
-    lanzaboote = {
-      enable = true;
-      pkiBundle = "/var/lib/sbctl";
-    };
-
+    loader.timeout = 3; # 3 second wait time
     supportedFilesystems = [ "ntfs" ]; # NTFS support
   };
 
