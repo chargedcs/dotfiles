@@ -1,4 +1,22 @@
 { pkgs, inputs, ... }:
+let
+    # Remove this backport once the nixpkgs pin includes the build_info.json fix
+    # for Discord's switch away from the legacy module loader.
+    discordPackage = pkgs.discord.override {
+        unwrappedDiscord = (pkgs.discord.unwrappedDiscord.override {
+            disableUpdates = false;
+        }).overrideAttrs (old: {
+            stageModules = "${pkgs.coreutils}/bin/true";
+            postInstall = old.postInstall + ''
+                discordRoot="$out/opt/Discord"
+                ${pkgs.lib.getExe pkgs.jq} --arg root "$discordRoot/modules" \
+                    '. + { disableUpdater: true, localModulesRoot: $root }' \
+                    "$discordRoot/resources/build_info.json" > build_info.json
+                install -m444 build_info.json "$discordRoot/resources/build_info.json"
+            '';
+        });
+    };
+in
 {
     environment.systemPackages = with pkgs; [
         # Packages for seamless file transfer with Android and iOS:
@@ -11,7 +29,7 @@
         jekyll
 
         # Proprietary (nonfree) software:
-        discord # communication [cross | discord.com/app]
+        discordPackage # communication [cross | discord.com/app]
         spotify # music
         soloist # CLI for Spotify
 
