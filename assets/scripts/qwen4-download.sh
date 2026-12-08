@@ -15,11 +15,10 @@ fi
 fetch() {
     local file=$1 checksum=$2
     [[ -f "$file" ]] && return 0
-    curl --fail --location --show-error --retry 3 --continue-at - --output "$file.part" "$base/$file"
-    if ! printf '%s  %s\n' "$checksum" "$file.part" | sha256sum --check; then
-        rm -- "$file.part"
-        return 1
-    fi
+    aria2c --continue=true --allow-overwrite=false --auto-file-renaming=false \
+        --file-allocation=none --max-connection-per-server=16 --split=16 --min-split-size=128M \
+        --max-tries=5 --retry-wait=3 --check-integrity=true --checksum="sha-256=$checksum" \
+        --out="$file.part" "$base/$file"
     mv -- "$file.part" "$file"
 }
 

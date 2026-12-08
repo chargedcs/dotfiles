@@ -41,7 +41,7 @@ let
   });
   fetchModel = pkgs.writeShellApplication {
     name = "qwen4-download";
-    runtimeInputs = with pkgs; [ coreutils curl openssl util-linux ];
+    runtimeInputs = with pkgs; [ coreutils aria2 openssl util-linux ];
     text = builtins.readFile ../../assets/scripts/qwen4-download.sh;
   };
 in
