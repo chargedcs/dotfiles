@@ -23,27 +23,6 @@
         "type": "github"
       }
     },
-    "claude-desktop": {
-      "inputs": {
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1794626694,
-        "narHash": "sha256-HARRDK3PHA+J4sIak1bZ1Ku73qRdcUX9Q9/bHen9iPE=",
-        "owner": "danielbodart",
-        "repo": "claude-desktop",
-        "rev": "57b132f1dfcf1b739e323bab8f13b5648ac8ed6e",
-        "type": "github"
-      },
-      "original": {
-        "owner": "danielbodart",
-        "repo": "claude-desktop",
-        "rev": "57b132f1dfcf1b739e323bab8f13b5648ac8ed6e",
-        "type": "github"
-      }
-    },
     "cysinfo": {
       "inputs": {
         "nixpkgs": "nixpkgs"
@@ -317,7 +296,6 @@
     "root": {
       "inputs": {
         "chaotic": "chaotic",
-        "claude-desktop": "claude-desktop",
         "cysinfo": "cysinfo",
         "home-manager": "home-manager_2",
         "niri": "niri",

@@ -11,8 +11,6 @@
     ./${hostname}.nix
     ./packages.nix
     ./minecraft.nix
-    ./chat-on-steroids.nix
-    ./claude.nix
     ./overlays.nix
     inputs.niri.nixosModules.niri
   ];

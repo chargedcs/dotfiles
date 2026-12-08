@@ -23,8 +23,7 @@ My personal NixOS and Home Manager configuration for two `x86_64-linux` machines
 | [modules/system/packages.nix](./modules/system/packages.nix) | Shared applications, grouped by purpose |
 | [modules/system/overlays.nix](./modules/system/overlays.nix) | Shared package compatibility workarounds |
 | [modules/system/surge.nix](./modules/system/surge.nix) / [volt.nix](./modules/system/volt.nix) | Host-specific services, hardware settings, and packages |
-| [modules/system/ai.nix](./modules/system/ai.nix) | Surge’s Ollama, on-demand image server, and Open WebUI |
-| [modules/system/claude.nix](./modules/system/claude.nix) | Shared Desktop/CLI/Neovim gateway and model list |
+| [modules/system/ai.nix](./modules/system/ai.nix) | Local Qwen inference on Surge |
 | [modules/home/common.nix](./modules/home/common.nix) / [modules/home/](./modules/home/) | User identity, XDG directories, environment, input methods / host imports |
 | [modules/default.nix](./modules/default.nix) | Shared Home Manager application import list |
 | [modules/programs/common/](./modules/programs/common/) | Shared application settings, including Alacritty and Rofi |
@@ -84,9 +83,7 @@ Evaluation does not build packages or test hardware. A full Surge build can fetc
 nix flake update
 ```
 
-The `paru` Fish alias refreshes the pinned releases for Chat On Steroids and the Minecraft launchers before updating `flake.lock` and building the next boot generation. If a release check fails, the upgrade uses the previous pins for that app group. For a manual upgrade, run `bash scripts/update-releases.sh` before `nix flake update`.
-
-Open **Chat On Steroids** from the app menu or run `chat-on-steroids`. The [NixOS module](./modules/system/chat-on-steroids.nix) installs the desktop app on Surge and Volt. The app's **Settings → Setup** handles browser pairing and account setup.
+The `paru` Fish alias refreshes the pinned releases for the Minecraft launchers before updating `flake.lock` and building the next boot generation. If a release check fails, the upgrade uses the previous pins for that app group. For a manual upgrade, run `bash scripts/update-releases.sh` before `nix flake update`.
 
 The flake provides the pinned Nixpkgs formatter. To format a specific file:
 
@@ -98,70 +95,31 @@ nix fmt -- modules/programs/common/alacritty.nix
 
 Desktop scripts are packaged with `writeShellApplication` and explicit dependencies. Keybindings call installed commands, and wallpapers use Nix store paths. Asset changes take effect on rebuild, not by reading mutable copies from the checkout.
 
-On Surge, Open WebUI, Ollama, and the image server follow the Nixpkgs pin refreshed by `paru`. NixOS pulls the declared Ollama model tags when the Ollama service starts. The image server uses hash-pinned model files.
+## Local Qwen 4 on Surge
 
-Open WebUI keeps `ENABLE_PERSISTENT_CONFIG=False`: declared environment settings win over saved UI preferences. The image server starts on demand through a local socket proxy and stops after the proxy becomes idle.
+The [Qwen4-35B-A3B release](https://huggingface.co/Qwen/Qwen4-35B-A3B) runs in llama.cpp with [its launch-partner GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF), Vulkan offload, image input, and one 32K context shared by coding and chat. The Radeon handles part of the model, system memory holds CPU weights, and the n-gram lookup table is memory-mapped from the SSD.
 
-## Claude Desktop, CLI, and Neovim with ChatGPT models
-
-The shared [gateway module](./modules/system/claude.nix) installs Claude Desktop and CLIProxyAPI on both hosts. Desktop shares the host's Nixpkgs input for graphics-library compatibility. Launch **Claude (ChatGPT)** from the app menu, or use the `claude-desktop-gpt` launcher. The terminal CLI is `claude`. Both launchers wait for the same local gateway, whose user service also starts at login.
-
-| Claude tier | Configured GPT model |
-| --- | --- |
-| Fable | GPT-6 Astra (`gpt-6-astra`) |
-| Opus | GPT-6.1 Sol (`gpt-6.1-sol`), default |
-| Sonnet | GPT-6.1 Terra (`gpt-6.1-terra`) |
-| Haiku | GPT-6 Luna (`gpt-6-luna`) |
-
-These are local compatibility aliases, not Anthropic model access. The model IDs were verified on 2026-11-15. Edit the module's single `models` list to update the CLI routes, Desktop labels, and Neovim picker together. Update this list deliberately and rebuild to apply model changes.
-
-After applying the configuration, sign in once per machine with an eligible ChatGPT account:
+After applying the Surge configuration, download the pinned weights and vision projector as `sou` (about 34 GB):
 
 ```bash
-claude-gpt-login
+qwen4-download
 ```
 
-Complete the device sign-in. Existing credentials from this setup are reused; account eligibility and subscription usage limits still apply. OAuth tokens and the generated gateway key live under `~/.local/share/cliproxyapi/` with private permissions, never in Git or the Nix store. **Do not delete that directory.**
+The service starts when the verified files are in place.
 
-Desktop reads the non-secret policy at `/etc/claude-desktop/managed-settings.json` and gets the key from a credential helper. No manual model imports are needed. Provider/model settings and application updates are managed by Nix. Auto permission mode is disabled because the GPT routes do not provide Anthropic's classifier protocol; ordinary permission prompts remain available.
+- **Coding.** Run `opencode` in a project and select **Local Qwen / Qwen4-35B-A3B**. The provider summarizes older turns as the session approaches its context limit. Use OpenCode's web interface for screenshot input.
+- **Personal chat.** Open `http://127.0.0.1:8777/` in a browser. In Settings, enter the API key from `~/.local/share/qwen4/api-key`. Conversation history is stored in the browser on each device. A long thread can continue in a new chat with a short recap.
 
-The CLI wrapper loads `~/.config/cliproxyapi/cli-settings.json` and uses the same helper. No global shell API-key exports or second login are needed. For example:
+For phone or PC access, with HTTPS enabled in your tailnet, share the two existing loopback listeners privately from Surge:
 
 ```bash
-claude --model fable
+sudo tailscale serve --bg 8777
+opencode service start
+sudo tailscale serve --bg --https=8443 49374
+tailscale serve status
 ```
 
-The other tier names are `opus`, `sonnet`, and `haiku`; use `/model` inside a session to switch. Versionless routes use a conservative 200K context window in the CLI.
-
-Nixvim enables [coder/claudecode.nvim](https://github.com/coder/claudecode.nvim), runs the same gateway-backed CLI wrapper, and uses the Snacks terminal. Open a project in a fresh Neovim session and run `:ClaudeCode`. Normal workspace-trust and tool-permission prompts still apply.
-
-| Neovim shortcut | Action |
-| --- | --- |
-| Space a c | Toggle Claude terminal |
-| Space a f | Focus terminal |
-| Space a m | Pick GPT model |
-| Space a r | Resume a session |
-| Space a b | Add current buffer |
-| Space a s (visual) | Send selection |
-| Space a a / Space a d | Accept / reject proposed diff |
-
-The proxy listens only on `127.0.0.1:8317`. Run the isolated setup regression test without signing in or using real credentials:
-
-```bash
-nix shell --inputs-from . nixpkgs#jq nixpkgs#openssl --command bash scripts/check-claude-gpt.sh
-```
-
-For service diagnostics:
-
-```bash
-systemctl --user status cliproxyapi
-```
-
-```bash
-journalctl --user -u cliproxyapi -n 50
-```
-
-A standalone user-profile installation from the initial setup can be removed after the NixOS-managed version works. Keep the credential directory.
+Open the chat URL in your browser through Tailscale. To pair OpenCode's phone app, run `opencode pair --url https://<surge-tailnet-name>:8443` locally and scan the one-time code. The `qwen4` service releases its model and context after ten idle minutes. Check it with `journalctl -u qwen4 -n 50`.
 
 ## Credits and AI transparency
 

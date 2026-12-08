@@ -1,104 +1,110 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  username,
+  ...
+}:
 
 let
-    sdcpp = pkgs.stable-diffusion-cpp.override { rocmSupport = true; };
+  # Qwen 4 support landed in 1.1.1. Use the Nixpkgs update until the flake pin includes it.
+  base = pkgs.llama-cpp.override { vulkanSupport = true; };
+  llamaCpp =
+    if lib.versionAtLeast base.version "1.1.1" then
+      base
+    else
+      base.overrideAttrs (old: {
+        version = "1.1.1";
+        src = pkgs.fetchFromGitHub {
+          owner = "ggml-org";
+          repo = "llama.cpp";
+          tag = "v1.1.1";
+          hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
+        };
+        npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
+        preConfigure = lib.replaceStrings [ "12774" ] [ "12977" ] old.preConfigure;
+        cmakeFlags = builtins.map (lib.replaceStrings [ "12774" "1715275" ] [ "12977" "1579b02" ]) old.cmakeFlags;
+      });
 
-    qwenImage = {
-        model = pkgs.fetchurl {
-            url = "https://huggingface.co/unsloth/Qwen-Image-2.1-GGUF/resolve/main/qwen-image-2.1-Q4_K_M.gguf";
-            hash = "sha256-Yx1TLnynHo2QqHxx02mXYagSA50i4zcOh0mNh3VGYP4=";
-        };
-        vae = pkgs.fetchurl {
-            url = "https://huggingface.co/unsloth/Qwen-Image-2.1-FP8/resolve/main/vae/qwen_image_2.1_vae_bf16.safetensors";
-            hash = "sha256-cYef/VMh5tEMPIdRPitHSxJS76fz3sKWkhSpvwam3Vw=";
-        };
-        llm = pkgs.fetchurl {
-            url = "https://huggingface.co/unsloth/Qwen3-VL-8B-Instruct-GGUF/resolve/main/Qwen3-VL-8B-Instruct-UD-Q4_K_XL.gguf";
-            hash = "sha256-49Gm6Hxcsx4FTyw7wN2C/94FL2E95e7zZlt70zybcD4=";
-        };
-    };
-
+  modelId = "qwen4-35b-a3b";
+  modelDirectory = "${config.users.users.${username}.home}/.local/share/qwen4";
+  modelFile = "${modelDirectory}/Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf";
+  projector = "${modelDirectory}/mmproj-Qwen4-35B-A3B-Q8_0.gguf";
+  apiKey = "${modelDirectory}/api-key";
+  context = 32768;
+  port = 8777;
+  chatPreferences = pkgs.writeText "qwen4-chat.json" (builtins.toJSON {
+    systemMessage = ''
+      Help the user think through life situations with warmth, honesty, and practical judgment. Acknowledge how they feel without assuming their interpretation is the whole story. Offer alternative explanations gently when the facts support them. Ask one useful question when details matter. Give concrete options and leave the choice with the user. Encourage trusted human support when a situation is serious. Be clear about what you know and what you can do.
+    '';
+    excludeReasoningFromContext = true;
+  });
+  fetchModel = pkgs.writeShellApplication {
+    name = "qwen4-download";
+    runtimeInputs = with pkgs; [ coreutils curl openssl util-linux ];
+    text = builtins.readFile ../../assets/scripts/qwen4-download.sh;
+  };
 in
 {
-    environment.systemPackages = [ sdcpp ];
+  environment.systemPackages = [ llamaCpp fetchModel ];
 
-    # local AI
-    services.ollama = {
-        enable = true;
-        package = pkgs.ollama-rocm;
-        loadModels = [ "qwen3.5:9b" "gemma4:e4b" "gemma4:12b" ];
-        environmentVariables = {
-            OLLAMA_FLASH_ATTENTION = "1";
-            OLLAMA_KV_CACHE_TYPE = "q8_0";
-            OLLAMA_CONTEXT_LENGTH = "4096";
-            LLAMA_ARG_FIT_TARGET = "1536"; # Leave room for the desktop and vision projector.
-            OLLAMA_MAX_LOADED_MODELS = "1"; # only run one model at a time
-            OLLAMA_KEEP_ALIVE = "2m"; # turn off the model after 2 minutes
+  # Start the service when the last verified download is moved into place.
+  systemd.paths.qwen4 = {
+    wantedBy = [ "multi-user.target" ];
+    pathConfig.PathChanged = modelDirectory;
+  };
+
+  systemd.services.qwen4 = {
+
+    description = "Qwen 4 local inference and chat";
+    wantedBy = [ "multi-user.target" ];
+    unitConfig.ConditionPathExists = [
+      apiKey
+      modelFile
+      "${modelDirectory}/Qwen4-35B-A3B-Q4_K_M-00002-of-00003.gguf"
+      "${modelDirectory}/Qwen4-35B-A3B-Q4_K_M-00003-of-00003.gguf"
+      projector
+    ];
+    serviceConfig = {
+      User = username;
+      NoNewPrivileges = true;
+      MemoryHigh = "18G";
+      MemoryMax = "22G";
+      MemorySwapMax = "0";
+      ExecStart = lib.concatStringsSep " " [
+        "${llamaCpp}/bin/llama-server"
+        "--host 127.0.0.1 --port ${toString port} --api-key-file ${apiKey}"
+        "--model ${modelFile} --mmproj ${projector} --alias ${modelId}"
+        "--ctx-size ${toString context} --parallel 1 --threads 8 --batch-size 256 --ubatch-size 128"
+        "--device Vulkan0 --fit on --fit-target 2304 --load-mode mmap --lazy-mode on --no-mmproj-offload"
+        "--jinja --sleep-idle-seconds 600 --ui-config-file ${chatPreferences}"
+      ];
+    };
+  };
+
+  environment.etc."opencode/opencode.json".text = builtins.toJSON {
+    model = "local-qwen/${modelId}";
+    compaction.auto = true;
+    providers.local-qwen = {
+      name = "Local Qwen";
+      package = "@ai-sdk/openai-compatible";
+      settings = {
+        baseURL = "http://127.0.0.1:${toString port}/v1";
+        apiKey = "{file:${apiKey}}";
+        compaction.type = "summary";
+      };
+      models.${modelId} = {
+        name = "Qwen4-35B-A3B";
+        capabilities = {
+          input = [ "text" "image" ];
+          output = [ "text" ];
+          tools = true;
         };
-    };
-
-    systemd.sockets.sd-proxy = {
-        wantedBy = [ "sockets.target" ];
-        listenStreams = [ "127.0.0.1:1234" ]; # Open WebUI keeps using this port
-    };
-
-    systemd.services.sd-proxy = {
-        requires = [ "sd-server.service" ];
-        after = [ "sd-server.service" ];
-        serviceConfig = {
-            ExecStart = "${pkgs.systemd}/lib/systemd/systemd-socket-proxyd --exit-idle-time=2min 127.0.0.1:1235";
-            PrivateTmp = true;
+        limit = {
+          inherit context;
+          output = 4096;
         };
+      };
     };
-
-    systemd.services.sd-server = {
-        description = "Qwen-Image 2.1 (sd.cpp OpenAI-compatible server)";
-        unitConfig.StopWhenUnneeded = true; # stops when the proxy exits
-        environment.HIP_VISIBLE_DEVICES = "0";
-        serviceConfig = {
-            DynamicUser = true;
-            SupplementaryGroups = [ "video" "render" ];
-            ExecStart = ''
-                ${sdcpp}/bin/sd-server \
-                --listen-ip 127.0.0.1 --listen-port 1235 \
-                --diffusion-model ${qwenImage.model} \
-                --vae ${qwenImage.vae} \
-                --llm ${qwenImage.llm} \
-                --diffusion-fa --offload-to-cpu
-            '';
-            # wait until the server is actually listening before the proxy forwards
-            ExecStartPost = "${pkgs.bash}/bin/bash -c 'until (echo > /dev/tcp/127.0.0.1/1235) 2>/dev/null; do sleep 0.5; done'";
-        };
-    };
-
-    services.open-webui = {
-        enable = true;
-
-        host = "0.0.0.0";
-        port = 8080;
-
-        environment = {
-            OLLAMA_BASE_URL = "http://127.0.0.1:11434";
-
-            # image generation through sd-server
-            ENABLE_IMAGE_GENERATION = "True";
-            IMAGE_GENERATION_ENGINE = "openai";
-            IMAGES_OPENAI_API_BASE_URL = "http://127.0.0.1:1234/v1";
-            IMAGES_OPENAI_API_KEY = "none";
-            IMAGE_SIZE = "1024x1024";
-            ENABLE_PERSISTENT_CONFIG = "False"; # Nix config always wins over UI-saved settings
-            # Require explicit model opt-in for tools that can schedule work.
-            DEFAULT_MODEL_METADATA = builtins.toJSON {
-                builtinTools = {
-                    automations = false;
-                    calendar = false;
-                };
-            };
-            ENABLE_TAGS_GENERATION = "False";
-            ENABLE_FOLLOW_UP_GENERATION = "False";
-            ENABLE_AUTOCOMPLETE_GENERATION = "False";
-        };
-    };
-
-    networking.firewall.interfaces."tailscale0".allowedTCPPorts = [ 8080 ];
+  };
 }

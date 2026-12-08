@@ -61,7 +61,7 @@ def refresh_pins(path)
   pins.each { |name, pin| puts "#{name}: #{pin.fetch("tag")}" }
 end
 
-paths = ARGV.empty? ? %w[modules/system/minecraft-releases.json modules/system/chat-on-steroids-release.json] : ARGV
+paths = ARGV.empty? ? %w[modules/system/minecraft-releases.json] : ARGV
 failed = false
 paths.each do |path|
   begin

@@ -23,8 +23,7 @@ Ma configuration personnelle de NixOS et de Home Manager pour deux machines `x86
 | [modules/system/packages.nix](./modules/system/packages.nix) | Applications communes, regroupées par usage |
 | [modules/system/overlays.nix](./modules/system/overlays.nix) | Correctifs communs de compatibilité des paquets |
 | [modules/system/surge.nix](./modules/system/surge.nix) / [volt.nix](./modules/system/volt.nix) | Services, réglages matériels et paquets propres à chaque hôte |
-| [modules/system/ai.nix](./modules/system/ai.nix) | Ollama, serveur d’images à la demande et Open WebUI sur Surge |
-| [modules/system/claude.nix](./modules/system/claude.nix) | Passerelle et liste de modèles communes à Desktop, au terminal et à Neovim |
+| [modules/system/ai.nix](./modules/system/ai.nix) | Inférence Qwen locale sur Surge |
 | [modules/home/common.nix](./modules/home/common.nix) / [modules/home/](./modules/home/) | Identité, dossiers XDG, environnement, méthodes de saisie / imports des hôtes |
 | [modules/default.nix](./modules/default.nix) | Liste commune des imports d’applications Home Manager |
 | [modules/programs/common/](./modules/programs/common/) | Réglages communs des applications, dont Alacritty et Rofi |
@@ -90,78 +89,37 @@ Le flake fournit l’outil de formatage de la version fixée de Nixpkgs. Pour fo
 nix fmt -- modules/programs/common/alacritty.nix
 ```
 
-L’alias Fish `paru` actualise les versions et les empreintes de Chat On Steroids et des lanceurs Minecraft avant de mettre à jour `flake.lock` et de préparer la prochaine génération. Si une vérification échoue, la mise à niveau conserve les versions précédentes du groupe concerné. Pour une mise à niveau manuelle, exécutez `bash scripts/update-releases.sh` avant `nix flake update`.
-
-Ouvrez **Chat On Steroids** depuis le menu des applications ou avec la commande `chat-on-steroids`. Le [module NixOS](./modules/system/chat-on-steroids.nix) installe l’application sur Surge et Volt. L’assistant de configuration de l’application permet d’associer le navigateur et de configurer le compte.
+L’alias Fish `paru` actualise les versions et les empreintes des lanceurs Minecraft avant de mettre à jour `flake.lock` et de préparer la prochaine génération. Si une vérification échoue, la mise à niveau conserve les versions précédentes du groupe concerné. Pour une mise à niveau manuelle, exécutez `bash scripts/update-releases.sh` avant `nix flake update`.
 
 ### Configuration à l’exécution
 
 Les scripts du bureau sont empaquetés avec `writeShellApplication` et des dépendances explicites. Les raccourcis exécutent les commandes installées et les fonds d’écran utilisent des chemins du magasin Nix. Les changements aux ressources prennent effet à la reconstruction; le bureau ne lit pas leurs copies modifiables dans le dépôt.
 
-Sur Surge, Open WebUI, Ollama et le serveur d’images suivent la révision de Nixpkgs mise à jour par `paru`. NixOS télécharge les modèles Ollama déclarés au démarrage du service. Les fichiers de modèles du serveur d’images sont épinglés par leur empreinte.
+## Qwen 4 local sur Surge
 
-Open WebUI conserve `ENABLE_PERSISTENT_CONFIG=False` : les paramètres déclarés priment sur les préférences enregistrées dans son interface. Le serveur d’images démarre à la demande par un mandataire de socket local et s’arrête après que celui-ci devient inactif.
+[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) tourne dans llama.cpp avec [le GGUF du partenaire de lancement](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF), l’accélération Vulkan, la prise en charge des images et une fenêtre de contexte de 32 768 jetons partagée entre le code et la discussion. La Radeon charge une partie du modèle, la mémoire vive accueille les poids traités par le processeur et la table de n-grammes est mappée en mémoire depuis le SSD.
 
-## Claude Desktop, terminal et Neovim avec les modèles ChatGPT
-
-Le [module de passerelle](./modules/system/claude.nix) installe Claude Desktop et CLIProxyAPI sur les deux hôtes. Desktop partage le Nixpkgs de l’hôte pour garder ses bibliothèques graphiques compatibles. Lancez **Claude (ChatGPT)** depuis le menu des applications ou utilisez le lanceur `claude-desktop-gpt`. Le client en terminal est `claude`. Les deux lanceurs attendent la même passerelle locale, dont le service utilisateur démarre aussi à la connexion.
-
-| Niveau Claude | Modèle GPT configuré |
-| --- | --- |
-| Fable | GPT-6 Astra (`gpt-6-astra`) |
-| Opus | GPT-6.1 Sol (`gpt-6.1-sol`), par défaut |
-| Sonnet | GPT-6.1 Terra (`gpt-6.1-terra`) |
-| Haiku | GPT-6 Luna (`gpt-6-luna`) |
-
-Il s’agit d’alias de compatibilité locaux, pas d’un accès aux modèles Anthropic. Les identifiants ont été vérifiés le 2026-11-15. Modifiez l’unique liste `models` du module pour mettre à jour ensemble les routes du client en terminal, les étiquettes Desktop et le sélecteur Neovim. Mettez cette liste à jour délibérément, puis reconstruisez pour appliquer les changements de modèles.
-
-Après avoir appliqué la configuration, connectez-vous une fois par machine avec un compte ChatGPT admissible :
+Après avoir appliqué la configuration de Surge, téléchargez les poids épinglés et le projecteur visuel avec le compte `sou` (environ 34 Go) :
 
 ```bash
-claude-gpt-login
+qwen4-download
 ```
 
-Terminez la connexion par code d’appareil. Les identifiants existants de cette installation sont réutilisés; l’admissibilité du compte et les limites d’utilisation de l’abonnement s’appliquent toujours. Les jetons OAuth et la clé locale générée sont dans `~/.local/share/cliproxyapi/`, avec des permissions privées, jamais dans Git ni dans le magasin Nix. **Ne supprimez pas ce dossier.**
+Le service démarre lorsque les fichiers vérifiés sont en place.
 
-Desktop lit la politique non secrète dans `/etc/claude-desktop/managed-settings.json` et obtient la clé par un programme auxiliaire. Aucun import manuel de modèles n’est nécessaire. Nix gère les réglages du fournisseur et des modèles ainsi que les mises à jour de l’application. Le mode d’autorisation Auto est désactivé, car les routes GPT ne fournissent pas le protocole de classification d’Anthropic; les demandes d’autorisation ordinaires restent disponibles.
+- **Programmation.** Lancez `opencode` dans un projet et choisissez **Local Qwen / Qwen4-35B-A3B**. Le fournisseur résume les échanges les plus anciens lorsque la session approche de sa limite de contexte. Pour joindre une capture d’écran, utilisez l’interface Web d’OpenCode.
+- **Discussion personnelle.** Ouvrez `http://127.0.0.1:8777/` dans un navigateur. Dans les réglages, saisissez la clé d’API contenue dans `~/.local/share/qwen4/api-key`. L’historique est conservé dans le navigateur de chaque appareil. Vous pouvez poursuivre une longue discussion dans un nouvel échange à partir d’un court résumé.
 
-Le lanceur du client en terminal charge `~/.config/cliproxyapi/cli-settings.json` et utilise le même programme auxiliaire. Aucun export global de clé d’API ni deuxième connexion n’est nécessaire. Par exemple :
+Pour accéder aux deux interfaces depuis un téléphone ou un autre PC, activez HTTPS sur votre réseau Tailscale et partagez les deux ports locaux depuis Surge :
 
 ```bash
-claude --model fable
+sudo tailscale serve --bg 8777
+opencode service start
+sudo tailscale serve --bg --https=8443 49374
+tailscale serve status
 ```
 
-Les autres niveaux sont `opus`, `sonnet` et `haiku`; utilisez `/model` dans une session pour changer de modèle. Les routes sans numéro de version utilisent une fenêtre de contexte prudente de 200 000 jetons dans le client en terminal.
-
-Nixvim active [coder/claudecode.nvim](https://github.com/coder/claudecode.nvim), exécute le même lanceur relié à la passerelle et utilise le terminal Snacks. Ouvrez un projet dans une nouvelle session Neovim, puis lancez `:ClaudeCode`. Les demandes habituelles de confiance du projet et d’autorisation des outils s’appliquent toujours.
-
-| Raccourci Neovim | Action |
-| --- | --- |
-| Espace a c | Afficher ou masquer le terminal Claude |
-| Espace a f | Donner le focus au terminal |
-| Espace a m | Choisir le modèle GPT |
-| Espace a r | Reprendre une session |
-| Espace a b | Ajouter le tampon courant |
-| Espace a s (mode visuel) | Envoyer la sélection |
-| Espace a a / Espace a d | Accepter ou refuser les changements proposés |
-
-La passerelle écoute seulement sur `127.0.0.1:8317`. Lancez le test isolé de configuration, sans connexion au compte ni vrais identifiants :
-
-```bash
-nix shell --inputs-from . nixpkgs#jq nixpkgs#openssl --command bash scripts/check-claude-gpt.sh
-```
-
-Pour diagnostiquer le service :
-
-```bash
-systemctl --user status cliproxyapi
-```
-
-```bash
-journalctl --user -u cliproxyapi -n 50
-```
-
-Une installation autonome dans le profil utilisateur, issue de la configuration initiale, peut être retirée une fois que la version gérée par NixOS fonctionne. Gardez le dossier des identifiants.
+Ouvrez le lien de la discussion dans un navigateur connecté à Tailscale. Pour associer l’application mobile OpenCode, lancez `opencode pair --url https://<nom-tailscale-de-surge>:8443` sur Surge et balayez le code à usage unique. Le service `qwen4` libère le modèle et son contexte après dix minutes d’inactivité. Consultez son journal avec `journalctl -u qwen4 -n 50`.
 
 ## Crédits et transparence sur l’utilisation de l’IA
 
