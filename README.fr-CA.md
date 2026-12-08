@@ -108,7 +108,7 @@ qwen4-download
 Le service démarre lorsque les fichiers vérifiés sont en place.
 
 - **Programmation.** Ouvrez **OpenCode** depuis le menu des applications ou lancez `opencode` dans un projet. Choisissez **Local Qwen / Qwen4-35B-A3B**. Le fournisseur résume les échanges les plus anciens lorsque la session approche de sa limite de contexte. Joignez des captures d’écran dans l’application de bureau ou l’interface Web. Choisissez **Qwen Build** pour réduire le contexte initial tout en gardant les outils de fichiers et de terminal.
-- **Discussion personnelle.** Ouvrez `http://127.0.0.1:8777/` dans un navigateur. Dans les réglages, saisissez la clé d’API contenue dans `~/.local/share/qwen4/api-key`. L’historique est conservé dans le navigateur de chaque appareil. Vous pouvez poursuivre une longue discussion dans un nouvel échange à partir d’un court résumé.
+- **Discussion personnelle.** Ouvrez `http://127.0.0.1:8777/` dans un navigateur. Dans les réglages, saisissez la clé d’API contenue dans `~/.local/share/qwen4/api-key`. L’historique est conservé dans le navigateur. À environ 75 % de la fenêtre de contexte, `qwen4-chat-proxy` résume les échanges plus anciens pour Qwen. L’historique complet demeure accessible et les messages récents sont conservés mot pour mot.
 
 Pour accéder aux deux interfaces depuis un téléphone ou un autre PC, activez HTTPS sur votre réseau Tailscale et partagez les deux ports locaux depuis Surge :
 
@@ -119,7 +119,7 @@ sudo tailscale serve --bg --https=8443 49374
 tailscale serve status
 ```
 
-Ouvrez le lien de la discussion dans un navigateur connecté à Tailscale. Pour associer l’application mobile OpenCode, lancez `opencode pair --url https://<nom-tailscale-de-surge>:8443` sur Surge et balayez le code à usage unique. Le service `qwen4` libère le modèle et son contexte après dix minutes d’inactivité. Consultez son journal avec `journalctl -u qwen4 -n 50`.
+Ouvrez le lien de la discussion dans un navigateur connecté à Tailscale. Pour retrouver les mêmes échanges que sur le téléphone, activez l’authentification dans **Paramètres → Serveur Web** de RikkaHub, démarrez le serveur et ouvrez l’adresse locale depuis un PC sur le même réseau. L’interface Web de RikkaHub utilise l’historique du téléphone. Pour associer l’application mobile OpenCode, lancez `opencode pair --url https://<nom-tailscale-de-surge>:8443` sur Surge et balayez le code à usage unique. Le service `qwen4` libère le modèle et son contexte après dix minutes d’inactivité. Consultez son journal avec `journalctl -u qwen4 -n 50`.
 
 ## Crédits et transparence sur l’utilisation de l’IA
 

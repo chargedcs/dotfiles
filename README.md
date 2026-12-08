@@ -108,7 +108,7 @@ qwen4-download
 The service starts when the verified files are in place.
 
 - **Coding.** Open **OpenCode** from the app menu, or run `opencode` in a project. Select **Local Qwen / Qwen4-35B-A3B**. The provider summarizes older turns as the session approaches its context limit. Attach screenshots in the desktop or web app. Use **Qwen Build** for a smaller coding prompt with file and shell tools.
-- **Personal chat.** Open `http://127.0.0.1:8777/` in a browser. In Settings, enter the API key from `~/.local/share/qwen4/api-key`. Conversation history is stored in the browser on each device. A long thread can continue in a new chat with a short recap.
+- **Personal chat.** Open `http://127.0.0.1:8777/` in a browser. In Settings, enter the API key from `~/.local/share/qwen4/api-key`. Conversation history is stored in the browser. Near 75% of the context window, `qwen4-chat-proxy` summarizes older turns for Qwen. The transcript stays available, and recent messages stay verbatim.
 
 For phone or PC access, with HTTPS enabled in your tailnet, share the two existing loopback listeners privately from Surge:
 
@@ -119,7 +119,7 @@ sudo tailscale serve --bg --https=8443 49374
 tailscale serve status
 ```
 
-Open the chat URL in your browser through Tailscale. To pair OpenCode's phone app, run `opencode pair --url https://<surge-tailnet-name>:8443` locally and scan the one-time code. The `qwen4` service releases its model and context after ten idle minutes. Check it with `journalctl -u qwen4 -n 50`.
+Open the chat URL in your browser through Tailscale. To use the same threads as your phone, enable authentication in RikkaHub’s **Settings → Web Server**, start it, and open its LAN address from a PC on the same network. RikkaHub’s web view uses the phone’s history. To pair OpenCode's phone app, run `opencode pair --url https://<surge-tailnet-name>:8443` locally and scan the one-time code. The `qwen4` service releases its model and context after ten idle minutes. Check it with `journalctl -u qwen4 -n 50`.
 
 ## Credits and AI transparency
 

@@ -33,6 +33,7 @@ let
   apiKey = "${modelDirectory}/api-key";
   context = 32768;
   port = 8777;
+  backendPort = 8778;
   chatPreferences = pkgs.writeText "qwen4-chat.json" (builtins.toJSON {
     systemMessage = ''
       Help the user think through life situations with warmth, honesty, and practical judgment. Acknowledge how they feel without assuming their interpretation is the whole story. Offer alternative explanations gently when the facts support them. Ask one useful question when details matter. Give concrete options and leave the choice with the user. Encourage trusted human support when a situation is serious. Be clear about what you know and what you can do.
@@ -79,12 +80,27 @@ in
       MemorySwapMax = "0";
       ExecStart = lib.concatStringsSep " " [
         "${llamaCpp}/bin/llama-server"
-        "--host 127.0.0.1 --port ${toString port} --api-key-file ${apiKey}"
+        "--host 127.0.0.1 --port ${toString backendPort} --api-key-file ${apiKey}"
         "--model ${modelFile} --mmproj ${projector} --alias ${modelId}"
         "--ctx-size ${toString context} --parallel 1 --threads 8 --batch-size 256 --ubatch-size 128"
         "--device Vulkan0 --fit on --fit-target 2304 --load-mode mmap --lazy-mode on --no-mmproj-offload"
         "--jinja --sleep-idle-seconds 600 --ui-config-file ${chatPreferences}"
       ];
+    };
+  };
+
+  systemd.services.qwen4-chat-proxy = {
+    description = "Llama Chat conversation compaction";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "qwen4.service" ];
+    serviceConfig = {
+      DynamicUser = true;
+      NoNewPrivileges = true;
+      ProtectSystem = "strict";
+      IPAddressDeny = "any";
+      IPAddressAllow = "127.0.0.1/32";
+      Restart = "on-failure";
+      ExecStart = "${pkgs.nodejs-slim}/bin/node ${../../assets/scripts/qwen4-chat-proxy.mjs} ${toString port} ${toString backendPort} ${toString context}";
     };
   };
 
@@ -99,7 +115,7 @@ in
       name = "Local Qwen";
       package = "@ai-sdk/openai-compatible";
       settings = {
-        baseURL = "http://127.0.0.1:${toString port}/v1";
+        baseURL = "http://127.0.0.1:${toString backendPort}/v1";
         apiKey = "{file:${apiKey}}";
         compaction.type = "summary";
       };
