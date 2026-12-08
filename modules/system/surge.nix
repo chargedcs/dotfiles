@@ -74,6 +74,7 @@
 
     # AI
     opencode # coding harness
+    opencode-desktop
     amdgpu_top # monitor GPU while running AI
 
     # Misc
