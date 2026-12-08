@@ -107,7 +107,7 @@ qwen4-download
 
 The service starts when the verified files are in place.
 
-- **Coding.** Open **OpenCode** from the app menu, or run `opencode` in a project. Select **Local Qwen / Qwen4-35B-A3B**. The provider summarizes older turns as the session approaches its context limit. Attach screenshots in the desktop or web app.
+- **Coding.** Open **OpenCode** from the app menu, or run `opencode` in a project. Select **Local Qwen / Qwen4-35B-A3B**. The provider summarizes older turns as the session approaches its context limit. Attach screenshots in the desktop or web app. Use **Qwen Build** for a smaller coding prompt with file and shell tools.
 - **Personal chat.** Open `http://127.0.0.1:8777/` in a browser. In Settings, enter the API key from `~/.local/share/qwen4/api-key`. Conversation history is stored in the browser on each device. A long thread can continue in a new chat with a short recap.
 
 For phone or PC access, with HTTPS enabled in your tailnet, share the two existing loopback listeners privately from Surge:

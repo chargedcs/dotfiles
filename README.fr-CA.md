@@ -107,7 +107,7 @@ qwen4-download
 
 Le service démarre lorsque les fichiers vérifiés sont en place.
 
-- **Programmation.** Ouvrez **OpenCode** depuis le menu des applications ou lancez `opencode` dans un projet. Choisissez **Local Qwen / Qwen4-35B-A3B**. Le fournisseur résume les échanges les plus anciens lorsque la session approche de sa limite de contexte. Joignez des captures d’écran dans l’application de bureau ou l’interface Web.
+- **Programmation.** Ouvrez **OpenCode** depuis le menu des applications ou lancez `opencode` dans un projet. Choisissez **Local Qwen / Qwen4-35B-A3B**. Le fournisseur résume les échanges les plus anciens lorsque la session approche de sa limite de contexte. Joignez des captures d’écran dans l’application de bureau ou l’interface Web. Choisissez **Qwen Build** pour réduire le contexte initial tout en gardant les outils de fichiers et de terminal.
 - **Discussion personnelle.** Ouvrez `http://127.0.0.1:8777/` dans un navigateur. Dans les réglages, saisissez la clé d’API contenue dans `~/.local/share/qwen4/api-key`. L’historique est conservé dans le navigateur de chaque appareil. Vous pouvez poursuivre une longue discussion dans un nouvel échange à partir d’un court résumé.
 
 Pour accéder aux deux interfaces depuis un téléphone ou un autre PC, activez HTTPS sur votre réseau Tailscale et partagez les deux ports locaux depuis Surge :

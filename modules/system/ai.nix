@@ -38,6 +38,12 @@ let
       Help the user think through life situations with warmth, honesty, and practical judgment. Acknowledge how they feel without assuming their interpretation is the whole story. Offer alternative explanations gently when the facts support them. Ask one useful question when details matter. Give concrete options and leave the choice with the user. Encourage trusted human support when a situation is serious. Be clear about what you know and what you can do.
     '';
     excludeReasoningFromContext = true;
+    customJson = builtins.toJSON {
+      chat_template_kwargs = {
+        enable_thinking = false;
+        reasoning_effort = "off";
+      };
+    };
   });
   fetchModel = pkgs.writeShellApplication {
     name = "qwen4-download";
@@ -82,7 +88,11 @@ in
     };
   };
 
+  home-manager.users.${username}.xdg.configFile."opencode/agents/qwen-build.md".source =
+    ../../assets/opencode/qwen-build.md;
+
   environment.etc."opencode/opencode.json".text = builtins.toJSON {
+    default_agent = "qwen-build";
     model = "local-qwen/${modelId}";
     compaction.auto = true;
     providers.local-qwen = {
