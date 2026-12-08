@@ -7,6 +7,25 @@
 
 let
   nyx = inputs.chaotic.unrestrictedPackages.${pkgs.stdenv.hostPlatform.system};
+  # shortcut: Epic requires 0.130.0, use the Nyx package again when it catches up.
+  launcher =
+    if lib.versionOlder nyx.epic-games-launcher.version "0.130.0" then
+      let
+        version = "0.130.0+ge0f031e";
+        src = pkgs.fetchurl {
+          url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.130.0%2Bge0f031e/Linux/EpicGamesLauncher-x86_64.AppImage";
+          hash = "sha256-90JImWtCgARa4uLMTEXJhZRioAm7LFW39KMuJ3DqYT4=";
+        };
+      in
+      nyx.epic-games-launcher.override {
+        appimageTools = pkgs.appimageTools // {
+          extract = args: pkgs.appimageTools.extract (args // { inherit version src; });
+          wrapType2 = args: pkgs.appimageTools.wrapType2 (args // { inherit version src; });
+        };
+      }
+    else
+      nyx.epic-games-launcher;
+
   eacBinary = "/usr/local/bin/easyanticheat_eos";
   eacLibraries = [ pkgs.systemd pkgs.stdenv.cc.cc.lib ];
 in
@@ -35,7 +54,7 @@ in
   };
 
   security.lsm = lib.mkForce [ "landlock" "lockdown" "yama" "integrity" "bpf" ];
-  environment.systemPackages = [ nyx.epic-games-launcher nyx.linux_cachyos-eac-bin.enroll pkgs.tpm2-tools ];
+  environment.systemPackages = [ launcher nyx.linux_cachyos-eac-bin.enroll pkgs.tpm2-tools ];
 
   # Keep Nyx's on-demand EAC service in the main system instead of a specialisation.
   security.polkit = {
