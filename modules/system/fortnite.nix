@@ -34,15 +34,7 @@ in
   systemd.package = nyx.systemd_cachyos-eac;
 
   boot = {
-    # Generate the module index that CachyOS normally builds during installation.
-    kernelPackages = nyx.linuxPackages_cachyos-eac-bin.extend (_: prev: {
-      kernel = prev.kernel.overrideAttrs (old: {
-        nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.kmod ];
-        postInstall = (old.postInstall or "") + ''
-          depmod -b "$out" ${prev.kernel.modDirVersion}
-        '';
-      });
-    });
+    kernelPackages = nyx.linuxPackages_cachyos-eac-bin;
 
     kernelParams = [
       "lockdown=integrity"
