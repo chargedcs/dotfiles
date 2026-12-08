@@ -97,20 +97,25 @@ Desktop scripts are packaged with `writeShellApplication` and explicit dependenc
 
 ## Local Qwen 4 on Surge
 
-The [Qwen4-35B-A3B release](https://huggingface.co/Qwen/Qwen4-35B-A3B) runs in llama.cpp with [its launch-partner GGUF](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF), Vulkan offload, image input, and one 32K context shared by coding and chat. The Radeon handles part of the model, system memory holds CPU weights, and the n-gram lookup table is memory-mapped from the SSD.
+[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) runs in llama.cpp using the [launch-partner Q4_K_M GGUF and vision projector](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF). The Vulkan configuration leaves headroom on the 16 GB Radeon and uses system RAM for the remaining weights. One 32,768-token inference slot serves both coding and chat, so a long request can make another client wait. The service unloads the model after ten idle minutes. The next request has to load it again.
 
-After applying the Surge configuration, download the pinned weights and vision projector as `sou` (about 34 GB):
+### Clients and history
 
-```bash
-qwen4-download
-```
+| Client | Connect to | History and compaction |
+| --- | --- | --- |
+| OpenCode Desktop or CLI | Choose **Local Qwen / Qwen4-35B-A3B** and the **Qwen Build** agent. Open a project before starting work. | OpenCode manages its own sessions and summarizes older turns near the configured context limit. The desktop and web clients accept screenshots. |
+| Llama Chat in a browser | `http://127.0.0.1:8777/` on Surge or `https://<surge-tailnet-name>/` on the tailnet. Enter the local API key in Settings. | Each browser origin and profile has its own transcript. Surge summarizes older turns in the prompt around 24,576 tokens. Recent turns and the visible transcript stay intact. |
+| RikkaHub on Android | Add an OpenAI-compatible provider with base URL `https://<surge-tailnet-name>/v1`, model `qwen4-35b-a3b`, and the same API key. | RikkaHub stores chats and handles context compaction on the phone. Its Web Server opens that history on a PC. |
 
-The service starts when the verified files are in place.
+For the same RikkaHub chats on PC and Android, go to **Settings → Web Server** on the phone. Enable authentication, set an access password, turn off **Only localhost**, and start the server. Open the displayed LAN address from a PC on the same trusted network. Keep the phone reachable while using the web view. Llama Chat conversations live in a separate browser store.
 
-- **Coding.** Open **OpenCode** from the app menu, or run `opencode` in a project. Select **Local Qwen / Qwen4-35B-A3B**. The provider summarizes older turns as the session approaches its context limit. Attach screenshots in the desktop or web app. Use **Qwen Build** for a smaller coding prompt with file and shell tools.
-- **Personal chat.** Open `http://127.0.0.1:8777/` in a browser. In Settings, enter the API key from `~/.local/share/qwen4/api-key`. Conversation history is stored in the browser. Near 75% of the context window, `qwen4-chat-proxy` summarizes older turns for Qwen. The transcript stays available, and recent messages stay verbatim.
+### Setup and updates
 
-For phone or PC access, with HTTPS enabled in your tailnet, share the two existing loopback listeners privately from Surge:
+[The Surge AI module](./modules/system/ai.nix) declares the two systemd services, model path, API key path, Llama Chat defaults, and OpenCode provider. The default Llama Chat profile uses a conversational system prompt and disables extended reasoning for everyday replies.
+
+After applying the Surge generation, run `qwen4-download` as `sou`. It creates the API key and downloads about 34 GB of pinned, checksummed model files into `~/.local/share/qwen4/`. Re-run it to resume an interrupted download. Systemd starts `qwen4` when the model files and key exist. The API key stays in `~/.local/share/qwen4/api-key`.
+
+On a new install, with HTTPS enabled in your tailnet, set up these persistent private routes on Surge:
 
 ```bash
 sudo tailscale serve --bg 8777
@@ -119,7 +124,29 @@ sudo tailscale serve --bg --https=8443 49374
 tailscale serve status
 ```
 
-Open the chat URL in your browser through Tailscale. To use the same threads as your phone, enable authentication in RikkaHub’s **Settings → Web Server**, start it, and open its LAN address from a PC on the same network. RikkaHub’s web view uses the phone’s history. To pair OpenCode's phone app, run `opencode pair --url https://<surge-tailnet-name>:8443` locally and scan the one-time code. The `qwen4` service releases its model and context after ten idle minutes. Check it with `journalctl -u qwen4 -n 50`.
+The default HTTPS route serves Llama Chat and RikkaHub's API. Port 8443 serves the OpenCode web app. To pair the OpenCode phone app, run `opencode pair --url https://<surge-tailnet-name>:8443` on Surge and scan the one-time code.
+
+Normal flake updates and NixOS rebuilds update OpenCode, Node, and llama.cpp. The AI module temporarily supplies llama.cpp 1.1.1 if Nixpkgs is older. Once the repository's pin meets that minimum, the standard Vulkan package is selected automatically. Remove the fallback once the repository no longer needs to support older pins. A model change is deliberate. Update the file names and verified hashes in [the downloader](./assets/scripts/qwen4-download.sh), the corresponding model and context settings in the AI module, and the model ID in [Qwen Build](./assets/opencode/qwen-build.md) if it changes. Rebuild, run the downloader, and check the clients below.
+
+### How Llama Chat compaction works
+
+`qwen4` binds to `127.0.0.1:8778` for inference. OpenCode calls it directly. `qwen4-chat-proxy` binds to `127.0.0.1:8777` and forwards the web UI, API calls, and authentication to llama.cpp. [The proxy](./assets/scripts/qwen4-chat-proxy.mjs) uses Node's standard library and the upstream llama.cpp API, so the bundled web UI can update with llama.cpp.
+
+The proxy compacts authenticated chat requests carrying Llama Chat's `X-Conversation-Id` header. It checks the templated prompt size, asks Qwen to summarize older turns, and forwards the summary with the recent messages. Older attachments become text placeholders. RikkaHub API calls, tool calls, and response continuations pass through unchanged. Summary checkpoints are bounded and held in memory. Restarting the service clears these checkpoints, and the next long request can rebuild them from the browser transcript.
+
+### Verification and troubleshooting
+
+```bash
+bash scripts/check.sh surge
+nix shell --inputs-from . nixpkgs#nodejs-slim -c node --test scripts/check-qwen4-chat-proxy.mjs
+systemctl is-active qwen4 qwen4-chat-proxy
+curl --fail http://127.0.0.1:8777/health
+journalctl -u qwen4 -u qwen4-chat-proxy -n 50 --no-pager
+opencode models
+tailscale serve status
+```
+
+Run the first two checks from the repo. After an update, send a short prompt through Llama Chat and confirm OpenCode lists `local-qwen/qwen4-35b-a3b`. The proxy test simulates a long conversation and covers compaction, streaming, and API pass-through. If the model is missing, check the downloads and the journal. If only remote access fails, check the Tailscale routes. If the upstream web UI changes its conversation header or llama.cpp changes its API, check the browser request and update the proxy and its test together.
 
 ## Credits and AI transparency
 

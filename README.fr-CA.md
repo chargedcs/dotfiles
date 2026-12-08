@@ -97,20 +97,25 @@ Les scripts du bureau sont empaquetés avec `writeShellApplication` et des dépe
 
 ## Qwen 4 local sur Surge
 
-[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) tourne dans llama.cpp avec [le GGUF du partenaire de lancement](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF), l’accélération Vulkan, la prise en charge des images et une fenêtre de contexte de 32 768 jetons partagée entre le code et la discussion. La Radeon charge une partie du modèle, la mémoire vive accueille les poids traités par le processeur et la table de n-grammes est mappée en mémoire depuis le SSD.
+[Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) tourne dans llama.cpp avec [le GGUF Q4_K_M et le projecteur visuel du partenaire de lancement](https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF). La configuration Vulkan garde de la marge sur la Radeon de 16 Go et utilise la mémoire vive pour le reste des poids. Une seule session d’inférence de 32 768 jetons sert au code et à la discussion. Une longue requête peut donc faire attendre un autre client. Le service décharge le modèle après dix minutes d’inactivité. La requête suivante doit le recharger.
 
-Après avoir appliqué la configuration de Surge, téléchargez les poids épinglés et le projecteur visuel avec le compte `sou` (environ 34 Go) :
+### Clients et historique
 
-```bash
-qwen4-download
-```
+| Client | Connexion | Historique et résumé |
+| --- | --- | --- |
+| OpenCode, application de bureau ou terminal | Choisissez **Local Qwen / Qwen4-35B-A3B** et l’agent **Qwen Build**. Ouvrez un projet avant de commencer. | OpenCode gère ses propres sessions et résume les anciens échanges à l’approche de la limite configurée. Les interfaces de bureau et Web acceptent les captures d’écran. |
+| Llama Chat dans un navigateur | `http://127.0.0.1:8777/` sur Surge ou `https://<nom-tailscale-de-surge>/` sur le réseau Tailscale. Saisissez la clé d’API locale dans les réglages. | L’historique est propre à l’adresse et au profil du navigateur. Surge résume les anciens échanges dans le contexte transmis au modèle vers 24 576 jetons. Les messages récents et l’historique affiché restent intacts. |
+| RikkaHub sur Android | Ajoutez un fournisseur compatible OpenAI avec l’URL de base `https://<nom-tailscale-de-surge>/v1`, le modèle `qwen4-35b-a3b` et la même clé d’API. | RikkaHub conserve les discussions et résume les anciens échanges sur le téléphone. Son serveur Web donne accès à cet historique sur un PC. |
 
-Le service démarre lorsque les fichiers vérifiés sont en place.
+Pour retrouver les mêmes discussions RikkaHub sur PC et Android, ouvrez **Paramètres → Serveur Web** sur le téléphone. Activez l’authentification, définissez un mot de passe d’accès, désactivez l’option qui limite l’accès à l’hôte local et démarrez le serveur. Ouvrez l’adresse locale affichée depuis un PC sur le même réseau de confiance. Gardez le téléphone accessible pendant l’utilisation de l’interface Web. L’historique Llama Chat reste dans un espace distinct du navigateur.
 
-- **Programmation.** Ouvrez **OpenCode** depuis le menu des applications ou lancez `opencode` dans un projet. Choisissez **Local Qwen / Qwen4-35B-A3B**. Le fournisseur résume les échanges les plus anciens lorsque la session approche de sa limite de contexte. Joignez des captures d’écran dans l’application de bureau ou l’interface Web. Choisissez **Qwen Build** pour réduire le contexte initial tout en gardant les outils de fichiers et de terminal.
-- **Discussion personnelle.** Ouvrez `http://127.0.0.1:8777/` dans un navigateur. Dans les réglages, saisissez la clé d’API contenue dans `~/.local/share/qwen4/api-key`. L’historique est conservé dans le navigateur. À environ 75 % de la fenêtre de contexte, `qwen4-chat-proxy` résume les échanges plus anciens pour Qwen. L’historique complet demeure accessible et les messages récents sont conservés mot pour mot.
+### Installation et mises à jour
 
-Pour accéder aux deux interfaces depuis un téléphone ou un autre PC, activez HTTPS sur votre réseau Tailscale et partagez les deux ports locaux depuis Surge :
+[Le module d’IA de Surge](./modules/system/ai.nix) déclare les deux services systemd, les chemins du modèle et de la clé d’API, les réglages de Llama Chat et le fournisseur OpenCode. Le profil Llama Chat par défaut utilise une consigne adaptée à la discussion et désactive le raisonnement prolongé pour les réponses courantes.
+
+Après avoir appliqué la génération de Surge, exécutez `qwen4-download` avec le compte `sou`. La commande crée la clé d’API et télécharge environ 34 Go de fichiers épinglés dont elle vérifie les sommes de contrôle, dans `~/.local/share/qwen4/`. Relancez-la pour reprendre un téléchargement interrompu. Systemd démarre `qwen4` lorsque les fichiers du modèle et la clé sont présents. La clé demeure dans `~/.local/share/qwen4/api-key`.
+
+Pour une nouvelle installation, activez HTTPS sur votre réseau Tailscale, puis configurez ces routes privées persistantes sur Surge.
 
 ```bash
 sudo tailscale serve --bg 8777
@@ -119,7 +124,29 @@ sudo tailscale serve --bg --https=8443 49374
 tailscale serve status
 ```
 
-Ouvrez le lien de la discussion dans un navigateur connecté à Tailscale. Pour retrouver les mêmes échanges que sur le téléphone, activez l’authentification dans **Paramètres → Serveur Web** de RikkaHub, démarrez le serveur et ouvrez l’adresse locale depuis un PC sur le même réseau. L’interface Web de RikkaHub utilise l’historique du téléphone. Pour associer l’application mobile OpenCode, lancez `opencode pair --url https://<nom-tailscale-de-surge>:8443` sur Surge et balayez le code à usage unique. Le service `qwen4` libère le modèle et son contexte après dix minutes d’inactivité. Consultez son journal avec `journalctl -u qwen4 -n 50`.
+La route HTTPS par défaut dessert Llama Chat et l’API de RikkaHub. Le port 8443 dessert l’application Web OpenCode. Pour associer l’application mobile OpenCode, lancez `opencode pair --url https://<nom-tailscale-de-surge>:8443` sur Surge et balayez le code à usage unique.
+
+Les mises à jour habituelles du flake et les reconstructions de NixOS actualisent OpenCode, Node et llama.cpp. Le module fournit temporairement llama.cpp 1.1.1 si Nixpkgs est plus ancien. Dès que la version épinglée dans le dépôt atteint ce minimum, le module sélectionne automatiquement le paquet Vulkan standard. Retirez la solution de repli quand le dépôt n’aura plus à prendre en charge les versions antérieures. Un changement de modèle se fait explicitement. Mettez à jour les noms des fichiers et les sommes de contrôle vérifiées dans [le script de téléchargement](./assets/scripts/qwen4-download.sh), les réglages du modèle et du contexte dans le module d’IA et l’identifiant dans [Qwen Build](./assets/opencode/qwen-build.md) s’il change. Reconstruisez le système, lancez le téléchargement et vérifiez les clients ci-dessous.
+
+### Fonctionnement du résumé dans Llama Chat
+
+`qwen4` écoute sur `127.0.0.1:8778` pour l’inférence. OpenCode l’appelle directement. `qwen4-chat-proxy` écoute sur `127.0.0.1:8777` et transmet à llama.cpp les requêtes de l’interface Web et de l’API avec leurs données d’authentification. [Le service mandataire](./assets/scripts/qwen4-chat-proxy.mjs) utilise la bibliothèque standard de Node et l’API de llama.cpp. L’interface Web intégrée peut ainsi être mise à jour avec llama.cpp.
+
+Le service résume les échanges des requêtes authentifiées qui portent l’en-tête `X-Conversation-Id` de Llama Chat. Il mesure la taille du contexte mis en forme, demande à Qwen de résumer les anciens échanges et joint le résumé aux messages récents. Les anciennes pièces jointes sont signalées par un marqueur textuel. Les appels API de RikkaHub, les appels d’outils et les reprises de réponse passent tels quels. Le nombre de résumés gardés en mémoire est limité. Au redémarrage du service, ils sont effacés et peuvent être régénérés à partir de l’historique du navigateur lors de la prochaine longue requête.
+
+### Vérification et dépannage
+
+```bash
+bash scripts/check.sh surge
+nix shell --inputs-from . nixpkgs#nodejs-slim -c node --test scripts/check-qwen4-chat-proxy.mjs
+systemctl is-active qwen4 qwen4-chat-proxy
+curl --fail http://127.0.0.1:8777/health
+journalctl -u qwen4 -u qwen4-chat-proxy -n 50 --no-pager
+opencode models
+tailscale serve status
+```
+
+Exécutez les deux premières vérifications depuis le dépôt. Après une mise à jour, envoyez un court message dans Llama Chat et confirmez qu’OpenCode affiche `local-qwen/qwen4-35b-a3b`. Le test du service mandataire simule une longue discussion et vérifie le résumé, la diffusion de la réponse en continu et la transmission des appels API. Si le modèle n’est pas disponible, vérifiez les téléchargements et le journal. Si seul l’accès à distance échoue, vérifiez les routes Tailscale. Si l’interface Web change son en-tête de conversation ou que l’API de llama.cpp change, vérifiez la requête du navigateur et mettez à jour le service mandataire et son test ensemble.
 
 ## Crédits et transparence sur l’utilisation de l’IA
 
