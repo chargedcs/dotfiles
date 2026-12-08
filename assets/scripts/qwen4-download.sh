@@ -15,11 +15,24 @@ fi
 fetch() {
     local file=$1 checksum=$2
     [[ -f "$file" ]] && return 0
-    aria2c --continue=true --allow-overwrite=false --auto-file-renaming=false \
-        --file-allocation=none --max-connection-per-server=16 --split=16 --min-split-size=128M \
-        --max-tries=5 --retry-wait=3 --check-integrity=true --checksum="sha-256=$checksum" \
-        --out="$file.part" "$base/$file"
-    mv -- "$file.part" "$file"
+    local attempt status
+    for attempt in 1 2 3; do
+        if aria2c --continue=true --allow-overwrite=false --auto-file-renaming=false \
+            --file-allocation=none --max-connection-per-server=16 --split=16 --min-split-size=128M \
+            --max-tries=5 --retry-wait=3 --check-integrity=true --checksum="sha-256=$checksum" \
+            --out="$file.part" "$base/$file"; then
+            mv -- "$file.part" "$file"
+            return
+        else
+            status=$?
+        fi
+        if (( status != 22 || attempt == 3 )); then
+            return "$status"
+        fi
+        # A long transfer can outlive the CDN URL. Reopen the publisher URL to resume.
+        printf 'Retrying %s with a fresh URL.\n' "$file" >&2
+        sleep 3
+    done
 }
 
 fetch Qwen4-35B-A3B-Q4_K_M-00001-of-00003.gguf 3541f3a49fa532033534566924d059f408365636fb0bb7e43743e3a1868e972c
