@@ -123,6 +123,10 @@ Le port 8777 dessert Open WebUI, et le port HTTPS 8443 de Tailscale dessert Open
 
 Open WebUI, OpenCode et llama.cpp suivent les mises à jour habituelles du flake. Le module fournit llama.cpp 1.1.1 en attendant que Nixpkgs atteigne cette version. Pour changer de modèle, mettez à jour les noms et les sommes de contrôle dans [le script de téléchargement](./assets/scripts/qwen4-download.sh), les réglages du modèle et du contexte dans le module d’IA et [Qwen Build](./assets/opencode/qwen-build.md) si l’identifiant du modèle change.
 
+### Recherche Web pour la programmation
+
+Qwen Build interroge l’instance SearXNG du réseau local avec le paquet `mcp-searxng` de Nixpkgs. Chaque appel renvoie au plus six résultats courts pour économiser le contexte. L’ouverture d’un résultat par HTTPS demande une autorisation. L’adresse est déclarée dans le module d’IA de Surge et doit accepter les requêtes de recherche JSON depuis Surge. Exécutez `opencode mcp list` pour vérifier le connecteur, puis demandez à Qwen Build de rechercher de la documentation à jour.
+
 ### Réglages de discussion
 
 La consigne de discussion favorise des réponses chaleureuses, franches et pratiques. Le raisonnement prolongé et la génération de titres, d’étiquettes et de questions de suivi en arrière-plan sont désactivés. Les images et le comptage des jetons sont activés. Vers 24 576 jetons, Open WebUI résume les échanges anciens, garde les 20 % de messages les plus récents mot pour mot, conserve l’historique complet et accorde au modèle jusqu’à 512 jetons pour le résumé. Ces réglages du serveur sont déclarés dans Nix.

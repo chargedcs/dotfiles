@@ -176,6 +176,17 @@ in
     default_agent = "qwen-build";
     model = "local-qwen/${modelId}";
     compaction.auto = true;
+    mcp.servers.searxng = {
+      type = "local";
+      command = [ (lib.getExe pkgs.mcp-searxng) ];
+      codemode = false;
+      environment = {
+        SEARXNG_URL = "http://192.168.86.160:909";
+        SEARXNG_LITE_TOOLS = "true";
+        SEARXNG_MAX_RESULTS = "6";
+        SEARXNG_MAX_RESULT_CHARS = "450";
+      };
+    };
     providers.local-qwen = {
       name = "Local Qwen";
       package = "@ai-sdk/openai-compatible";

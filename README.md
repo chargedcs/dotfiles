@@ -123,6 +123,10 @@ Port 8777 serves Open WebUI, while 8443 is the Tailscale HTTPS port for OpenCode
 
 Open WebUI, OpenCode, and llama.cpp follow normal flake updates. The AI module falls back to llama.cpp 1.1.1 until the Nixpkgs pin reaches that version. For a deliberate model upgrade, update the file names and verified hashes in [the downloader](./assets/scripts/qwen4-download.sh), the model and context settings in the AI module, and [Qwen Build](./assets/opencode/qwen-build.md) if the model ID changes.
 
+### Coding web search
+
+Qwen Build searches the LAN SearXNG instance through the Nixpkgs `mcp-searxng` package. Each call returns up to six short results to save context. Opening a result over HTTPS asks for approval. The endpoint is declared in the Surge AI module and must allow JSON search requests from Surge. Run `opencode mcp list` to check the connector, then ask Qwen Build to search for current documentation.
+
 ### Personal chat defaults
 
 The chat system prompt asks for warm, candid, practical replies. Extended thinking and background title, tag, and follow-up generation are off. Vision and token reporting are on. Open WebUI compacts around 24,576 tokens, keeps the most recent 20% of messages verbatim, retains the full transcript, and gives the local summarizer up to 512 output tokens. These server defaults are declared in Nix.
