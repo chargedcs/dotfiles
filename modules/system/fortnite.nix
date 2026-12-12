@@ -8,7 +8,7 @@
 let
   nyx = inputs.chaotic.unrestrictedPackages.${pkgs.stdenv.hostPlatform.system};
   # shortcut: Epic requires 0.134.0, use the Nyx package again when it catches up.
-  launcher =
+  launcherBase =
     if lib.versionOlder nyx.epic-games-launcher.version "0.134.0" then
       let
         version = "0.134.0+gbf12404";
@@ -25,6 +25,32 @@ let
       }
     else
       nyx.epic-games-launcher;
+
+  # GE-Proton's bundled xkbcommon 0.9.2 breaks SDL3's input path on NixOS.
+  launcher =
+    let
+      wrappedLauncher = pkgs.writeShellApplication {
+        name = "epic-games-launcher";
+        runtimeInputs = [ pkgs.coreutils ];
+        text = ''
+          runtimeDir="''${HOME:-}/.local/share/com.epicgames.eglv2/compat/runtime"
+          for library in "$runtimeDir"/GE-Proton*/files/lib/*/libxkbcommon.so.0.9.2; do
+            if [ -f "$library" ]; then
+              mv -f -- "$library" "$library.disabled"
+            fi
+          done
+          exec ${launcherBase}/bin/epic-games-launcher "$@"
+        '';
+      };
+    in
+    pkgs.symlinkJoin {
+      name = "epic-games-launcher-with-input-library-fix";
+      paths = [ launcherBase ];
+      postBuild = ''
+        rm -f "$out/bin/epic-games-launcher"
+        ln -s ${wrappedLauncher}/bin/epic-games-launcher "$out/bin/epic-games-launcher"
+      '';
+    };
 
   eacBinary = "/usr/local/bin/easyanticheat_eos";
   eacLibraries = [ pkgs.systemd pkgs.stdenv.cc.cc.lib ];
