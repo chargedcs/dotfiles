@@ -7,14 +7,14 @@
 
 let
   nyx = inputs.chaotic.unrestrictedPackages.${pkgs.stdenv.hostPlatform.system};
-  # shortcut: Epic requires 0.130.0, use the Nyx package again when it catches up.
+  # shortcut: Epic requires 0.134.0, use the Nyx package again when it catches up.
   launcher =
-    if lib.versionOlder nyx.epic-games-launcher.version "0.130.0" then
+    if lib.versionOlder nyx.epic-games-launcher.version "0.134.0" then
       let
-        version = "0.130.0+ge0f031e";
+        version = "0.134.0+gbf12404";
         src = pkgs.fetchurl {
-          url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.130.0%2Bge0f031e/Linux/EpicGamesLauncher-x86_64.AppImage";
-          hash = "sha256-90JImWtCgARa4uLMTEXJhZRioAm7LFW39KMuJ3DqYT4=";
+          url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Linux/EpicGamesLauncher-x86_64.AppImage?launcherfilename=EpicGamesLauncher-x86_64.AppImage";
+          hash = "sha256-ioc7iCLSI9WW7iVOiUISyX/7Y/PG0fYdyOXD2qfBTk0=";
         };
       in
       nyx.epic-games-launcher.override {
