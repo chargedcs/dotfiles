@@ -33,9 +33,8 @@ in
         spotify # music
         soloist # CLI for Spotify
 
-        # openai
-        chatgpt 
-        codex # the cli
+        # deepmind
+        antigravity-hub
 
         # Wayland screenshot software:
         gscreenshot # GUI
