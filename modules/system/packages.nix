@@ -34,7 +34,7 @@ in
         soloist # CLI for Spotify
 
         # deepmind
-        antigravity-hub
+        inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
 
         # Wayland screenshot software:
         gscreenshot # GUI
