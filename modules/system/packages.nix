@@ -29,7 +29,7 @@ in
         jekyll
 
         # Proprietary (nonfree) software:
-        discordPackage # communication [cross | discord.com/app]
+        # discordPackage # communication [cross | discord.com/app]
         spotify # music
         soloist # CLI for Spotify
 
