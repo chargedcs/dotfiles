@@ -9,7 +9,7 @@ My Neovim configuration, written in Nix and integrated through Home Manager. Its
 | File | Purpose |
 | --- | --- |
 | [default.nix](./default.nix) | Enable Nixvim, import modules, and choose the host theme: Tokyonight on Surge, Gruvbox Material on Volt |
-| [options.nix](./options.nix) | Editor options, indentation, line numbers, and NetRW behavior |
+| [options.nix](./options.nix) | Editor options, indentation, line numbers, and NetRW behaviour |
 | [keymaps.nix](./keymaps.nix) | Shared shortcuts; the leader key is Space |
 | [plugins/](./plugins/) | Completion, language servers, syntax, navigation, UI, and Org mode |
 | [plugins/misc.nix](./plugins/misc.nix) | Other enabled plugins, including Neo-tree |
@@ -17,7 +17,7 @@ My Neovim configuration, written in Nix and integrated through Home Manager. Its
 
 Only modules in the import list are loaded. The separate `plugins/neotree.nix` file is a placeholder; the active Neo-tree configuration is in `plugins/misc.nix`.
 
-Some shortcuts deliberately replace normal Vim behavior. In particular, **Ctrl w** force-closes the current buffer instead of opening Vim's window-command prefix; unsaved changes in that buffer can be discarded. See `keymaps.nix` before changing shortcuts.
+Some shortcuts deliberately replace normal Vim behaviour. In particular, **Ctrl w** force-closes the current buffer instead of opening Vim's window-command prefix; unsaved changes in that buffer can be discarded. See `keymaps.nix` before changing shortcuts.
 
 ## Validation
 

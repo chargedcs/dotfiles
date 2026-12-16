@@ -27,13 +27,13 @@ My personal NixOS and Home Manager configuration for two `x86_64-linux` machines
 | [modules/home/common.nix](./modules/home/common.nix) / [modules/home/](./modules/home/) | User identity, XDG directories, environment, input methods / host imports |
 | [modules/default.nix](./modules/default.nix) | Shared Home Manager application import list |
 | [modules/programs/common/](./modules/programs/common/) | Shared application settings, including Alacritty and Rofi |
-| [modules/programs/surge/](./modules/programs/surge/) / [volt/](./modules/programs/volt/) | Host-specific fonts, colors, displays, and application settings |
+| [modules/programs/surge/](./modules/programs/surge/) / [volt/](./modules/programs/volt/) | Host-specific fonts, colours, displays, and application settings |
 | [Nixvim README](./modules/programs/common/nixvim/README.md) | Editor layout, keybindings, and integration guide |
 | [assets/](./assets/) / [scripts/](./scripts/) | Wallpapers and packaged desktop scripts / validation scripts |
 
 Alacritty and Rofi host modules import their common settings and define only the differences. Keep shared settings in `common/` and host-only values in the host files.
 
-Niri's shared layout and keybindings are in [common/niri.nix](./modules/programs/common/niri.nix). Its host modules select displays, colors, startup applications, and Firefox profiles; preserve the case-sensitive names `School` on Surge and `school` on Volt.
+Niri's shared layout and keybindings are in [common/niri.nix](./modules/programs/common/niri.nix). Its host modules select displays, colours, startup applications, and Firefox profiles; preserve the case-sensitive names `School` on Surge and `school` on Volt.
 
 Hyprland on Surge and SwayFX on Volt remain configured but disabled. Surge's Hyprpanel and Dunst files are retained but not imported. Volt uses Dunst; Neovide is currently disabled. Surge's Waybar configuration is retained, but its Niri startup uses Dux Shell rather than Waybar. A file's presence does not mean it is active: follow the imports and enable flags.
 
@@ -59,7 +59,7 @@ bash scripts/check.sh surge
 bash scripts/check.sh volt
 ```
 
-The checker parses every Nix file, syntax-checks the asset and validation shell scripts, and evaluates the selected host's system derivation without updating `flake.lock`. With no host argument it checks Surge. Parsing an inactive module does not validate its options or runtime behavior.
+The checker parses every Nix file, syntax-checks the asset and validation shell scripts, and evaluates the selected host's system derivation without updating `flake.lock`. With no host argument it checks Surge. Parsing an inactive module does not validate its options or runtime behaviour.
 
 Both hardware definitions are tracked. If a host's file is absent, the flake falls back to `/etc/nixos/hardware-configuration.nix`; that requires impure evaluation. The checker allows this fallback for Volt only when running on Volt. Never validate one machine against the other machine's disk configuration.
 
@@ -75,7 +75,7 @@ Only after reviewing the result, activate it on the matching host:
 sudo nixos-rebuild switch --flake .#surge
 ```
 
-Evaluation does not build packages or test hardware. A full Surge build can fetch large GPU and AI model dependencies. Secure Boot key enrollment and private account credentials still require machine-local setup.
+Evaluation does not build packages or test hardware. A full Surge build can fetch large GPU and AI model dependencies. Secure Boot key enrolment and private account credentials still require machine-local setup.
 
 `system.stateVersion` and `home.stateVersion` intentionally stay at `25.05`; do not bump them as part of routine updates. Dependencies stay pinned in `flake.lock`. Update them deliberately:
 
