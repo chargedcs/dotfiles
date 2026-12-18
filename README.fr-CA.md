@@ -89,7 +89,7 @@ Le flake fournit l’outil de formatage de la version fixée de Nixpkgs. Pour fo
 nix fmt -- modules/programs/common/alacritty.nix
 ```
 
-L’alias Fish `paru` actualise les versions et les empreintes des lanceurs Minecraft avant de mettre à jour `flake.lock` et de préparer la prochaine génération. Si une vérification échoue, la mise à niveau conserve les versions précédentes du groupe concerné. Pour une mise à niveau manuelle, exécutez `bash scripts/update-releases.sh` avant `nix flake update`.
+L’alias Fish `paru` actualise les versions et les empreintes des lanceurs Minecraft et du lanceur Epic Games avant de mettre à jour `flake.lock` et de préparer la prochaine génération. Si une vérification échoue, la mise à niveau conserve les versions précédentes du groupe concerné. Pour une mise à niveau manuelle, exécutez `bash scripts/update-releases.sh` avant `nix flake update`.
 
 ### Configuration à l’exécution
 

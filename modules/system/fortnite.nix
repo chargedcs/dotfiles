@@ -7,24 +7,52 @@
 
 let
   nyx = inputs.chaotic.unrestrictedPackages.${pkgs.stdenv.hostPlatform.system};
-  # shortcut: Epic requires 0.134.0, use the Nyx package again when it catches up.
-  launcherBase =
-    if lib.versionOlder nyx.epic-games-launcher.version "0.134.0" then
-      let
-        version = "0.134.0+gbf12404";
-        src = pkgs.fetchurl {
-          url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/0.134.0%2Bgbf12404/Linux/EpicGamesLauncher-x86_64.AppImage?launcherfilename=EpicGamesLauncher-x86_64.AppImage";
-          hash = "sha256-ioc7iCLSI9WW7iVOiUISyX/7Y/PG0fYdyOXD2qfBTk0=";
+  epicRelease = lib.importJSON ./epic-games-release.json;
+  epicVersion = lib.head (lib.splitString "+" epicRelease.version);
+  # Override nixpkgs' .deb package with the pinned Epic release when nixpkgs lags behind.
+  launcherBase = pkgs.epic-games-launcher.override (
+    let
+      # EAC can fail under forced WoW64 mode.
+      baseArgs = {
+        extraEnv.PROTON_USE_WOW64 = "0";
+      };
+      epicSrc = pkgs.fetchurl {
+        url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${
+          lib.replaceStrings [ "+" ] [ "%2B" ] epicRelease.version
+        }/Linux/EpicGamesLauncher-x86_64.deb";
+        inherit (epicRelease) hash;
+      };
+    in
+    if lib.versionOlder pkgs.epic-games-launcher.version epicVersion then
+      baseArgs
+      // {
+        fetchurl =
+          args:
+          if lib.hasSuffix "EpicGamesLauncher-x86_64.deb" args.url then epicSrc else pkgs.fetchurl args;
+        stdenv = pkgs.stdenv // {
+          mkDerivation =
+            args:
+            pkgs.stdenv.mkDerivation (
+              args
+              // lib.optionalAttrs (args.pname or "" == "epic-games-launcher-unwrapped") {
+                version = epicVersion;
+              }
+            );
         };
-      in
-      nyx.epic-games-launcher.override {
-        appimageTools = pkgs.appimageTools // {
-          extract = args: pkgs.appimageTools.extract (args // { inherit version src; });
-          wrapType2 = args: pkgs.appimageTools.wrapType2 (args // { inherit version src; });
+        steam = pkgs.steam // {
+          buildRuntimeEnv =
+            args:
+            pkgs.steam.buildRuntimeEnv (
+              args
+              // lib.optionalAttrs (args.pname or "" == "epic-games-launcher") {
+                version = epicVersion;
+              }
+            );
         };
       }
     else
-      nyx.epic-games-launcher;
+      baseArgs
+  );
 
   # GE-Proton's bundled xkbcommon 0.9.2 breaks SDL3's input path on NixOS.
   launcher =

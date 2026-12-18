@@ -83,7 +83,7 @@ Evaluation does not build packages or test hardware. A full Surge build can fetc
 nix flake update
 ```
 
-The `paru` Fish alias refreshes the pinned releases for the Minecraft launchers before updating `flake.lock` and building the next boot generation. If a release check fails, the upgrade uses the previous pins for that app group. For a manual upgrade, run `bash scripts/update-releases.sh` before `nix flake update`.
+The `paru` Fish alias refreshes the pinned releases for the Minecraft launchers and Epic Games Launcher before updating `flake.lock` and building the next boot generation. If a release check fails, the upgrade uses the previous pins for that app group. For a manual upgrade, run `bash scripts/update-releases.sh` before `nix flake update`.
 
 The flake provides the pinned Nixpkgs formatter. To format a specific file:
 
