@@ -16,6 +16,24 @@ let
             '';
         });
     };
+
+    # Remove this temporary workaround once jacopone/antigravity-nix merges
+    # PR #183 (https://github.com/jacopone/antigravity-nix/pull/183) and flake.lock
+    # is updated past rev 687e190d8b35eeba4511aaffce75265866d09241.
+    # Future agents: check whether upstream pkgs/package.nix sets binaryRelPath
+    # to "antigravity-app" for Antigravity 2.0, then delete this patch and
+    # restore inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default.
+    antigravitySrc = pkgs.applyPatches {
+        name = "antigravity-nix-patched";
+        src = inputs.antigravity-nix;
+        postPatch = ''
+            substituteInPlace pkgs/package.nix \
+                --replace-quiet \
+                'binaryRelPath = if isIde then "bin/antigravity-ide" else "antigravity";' \
+                'binaryRelPath = if isIde then "bin/antigravity-ide" else "antigravity-app";'
+        '';
+    };
+    antigravityPackage = pkgs.callPackage "${antigravitySrc}/pkgs/google-antigravity2.nix" { };
 in
 {
     environment.systemPackages = with pkgs; [
@@ -34,7 +52,7 @@ in
         soloist # CLI for Spotify
 
         # deepmind
-        inputs.antigravity-nix.packages.${pkgs.stdenv.hostPlatform.system}.default
+        antigravityPackage
 
         # Wayland screenshot software:
         gscreenshot # GUI
