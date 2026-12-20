@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+ }:
 let
     # Remove this backport once the nixpkgs pin includes the build_info.json fix
     # for Discord's switch away from the legacy module loader.
@@ -47,7 +47,7 @@ in
         jekyll
 
         # Proprietary (nonfree) software:
-        # discordPackage # communication [cross | discord.com/app]
+        discordPackage # communication [cross | discord.com/app]
         spotify # music
         soloist # CLI for Spotify
 
