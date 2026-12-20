@@ -1,4 +1,4 @@
- }:
+{ pkgs, inputs, ... }:
 let
     # Remove this backport once the nixpkgs pin includes the build_info.json fix
     # for Discord's switch away from the legacy module loader.
