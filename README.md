@@ -232,7 +232,7 @@ After an update, confirm both clients list `qwen4-35b-a3b` and send a short mess
 
 ## Credits and AI transparency
 
-Most of this configuration was created by me. Codex assisted with earlier module organization, shared settings, declarative assets, shell fixes, and documentation. Further AI-assisted cleanup shares Alacritty/Rofi settings and improves validation and these guides. Evaluation and before/after comparisons check declared build outputs; they do not replace a full build or hardware testing.
+Most of this configuration was created by me. Several AI coding harnesses have assisted over time: **Codex** helped with earlier module organization, shared settings, declarative assets, shell fixes, and documentation; **Antigravity (Gemini)** handles ongoing refactors, validation, desktop workflows, and documentation updates (including this README redesign); and **Claude** has also contributed earlier edits. Evaluation and before/after comparisons check declared build outputs; they do not replace a full build or hardware testing.
 
 Wallpapers are from [dharmx/walls](https://github.com/dharmx/walls/).
 

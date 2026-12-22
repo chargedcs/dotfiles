@@ -232,7 +232,7 @@ Après une mise à jour, vérifiez que les deux clients affichent `qwen4-35b-a3b
 
 ## Crédits et transparence sur l’utilisation de l’IA
 
-J’ai créé moi-même la majeure partie de cette configuration. Codex a aidé à organiser les modules, regrouper les réglages, intégrer les ressources déclarativement et corriger les scripts et la documentation. Un nettoyage ultérieur assisté par l’IA partage les réglages Alacritty/Rofi et améliore la validation et ces guides. L’évaluation et les comparaisons avant/après vérifient les résultats de construction déclarés; elles ne remplacent pas une construction complète ni des essais matériels.
+J’ai créé moi-même la majeure partie de cette configuration. Plusieurs assistants de programmation par IA ont participé au fil du temps : **Codex** a aidé à organiser les modules, regrouper les réglages, intégrer les ressources déclarativement et corriger les scripts et la documentation; **Antigravity (Gemini)** prend en charge les remaniements continus, la validation, les flux de travail sur le bureau et la documentation (dont cette refonte des README); et **Claude** a aussi apporté quelques modifications antérieures. L’évaluation et les comparaisons avant/après vérifient les résultats de construction déclarés; elles ne remplacent pas une construction complète ni des essais matériels.
 
 Les fonds d’écran proviennent de [dharmx/walls](https://github.com/dharmx/walls/).
 

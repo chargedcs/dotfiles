@@ -37,3 +37,13 @@ app_id = "antigravity-app"
 name = "spotify"
 argv = ["/run/current-system/sw/bin/spotify"]
 app_id = "spotify"
+
+[[preset]]
+name = "alacritty"
+argv = ["/etc/profiles/per-user/sou/bin/alacritty"]
+app_id = "Alacritty"
+
+[[preset]]
+name = "ghostty"
+argv = ["/etc/profiles/per-user/sou/bin/ghostty"]
+app_id = "com.mitchellh.ghostty"
