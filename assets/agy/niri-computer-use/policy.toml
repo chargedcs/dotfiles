@@ -12,3 +12,28 @@ launch_desktop_entries = true
 
 # Save screenshots requested with save_path under this directory.
 capture_dir = "~/Pictures/niri-computer-use"
+
+[[preset]]
+name = "epic"
+argv = ["/run/current-system/sw/bin/epic-games-launcher"]
+app_id = "EpicGamesLauncher"
+
+[[preset]]
+name = "steam"
+argv = ["/run/current-system/sw/bin/steam"]
+app_id = "steam"
+
+[[preset]]
+name = "firefox"
+argv = ["/run/current-system/sw/bin/firefox"]
+app_id = "firefox"
+
+[[preset]]
+name = "antigravity"
+argv = ["/run/current-system/sw/bin/antigravity"]
+app_id = "antigravity-app"
+
+[[preset]]
+name = "spotify"
+argv = ["/run/current-system/sw/bin/spotify"]
+app_id = "spotify"
