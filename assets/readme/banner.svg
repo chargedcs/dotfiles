@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="100%" role="img" aria-label="NixOS Dotfiles — Surge and Volt">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0f1a"/>
+      <stop offset="48%" stop-color="#191724"/>
+      <stop offset="78%" stop-color="#1e1824"/>
+      <stop offset="100%" stop-color="#21171a"/>
+    </linearGradient>
+
+    <radialGradient id="surgeGlow" cx="14%" cy="22%" r="52%">
+      <stop offset="0%" stop-color="#8a63d2" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#c4a7e7" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#11111b" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="horizonGlow" cx="46%" cy="98%" r="36%">
+      <stop offset="0%" stop-color="#ffc87f" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#191724" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="voltGlow" cx="92%" cy="76%" r="48%">
+      <stop offset="0%" stop-color="#d84e4a" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#d77777" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#1d1d1d" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#cdd6f4"/>
+      <stop offset="38%" stop-color="#cba6f7"/>
+      <stop offset="76%" stop-color="#f38ba8"/>
+      <stop offset="100%" stop-color="#d84e4a"/>
+    </linearGradient>
+
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c4a7e7" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#313244" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#d84e4a" stop-opacity="0.55"/>
+    </linearGradient>
+
+    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8a63d2"/>
+      <stop offset="35%" stop-color="#cba6f7"/>
+      <stop offset="68%" stop-color="#ffc87f"/>
+      <stop offset="100%" stop-color="#d84e4a"/>
+    </linearGradient>
+
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#cdd6f4" fill-opacity="0.045"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="330" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base canvas -->
+    <rect width="1200" height="330" fill="url(#bg)"/>
+    <rect width="1200" height="330" fill="url(#dots)"/>
+    <rect width="1200" height="330" fill="url(#surgeGlow)"/>
+    <rect width="1200" height="330" fill="url(#horizonGlow)"/>
+    <rect width="1200" height="330" fill="url(#voltGlow)"/>
+
+    <!-- Subtle mountain silhouette (Surge) -->
+    <path d="M 0 330 L 0 262 L 108 214 L 194 252 L 302 184 L 418 248 L 520 222 L 660 288 L 780 330 Z"
+          fill="#11111b" fill-opacity="0.38"/>
+    <path d="M 294 188 L 302 184 L 348 210 L 320 212 L 304 202 Z"
+          fill="#c4a7e7" fill-opacity="0.13"/>
+
+    <!-- Diagonal twilight-to-autumn wave -->
+    <path d="M 0 296 Q 340 248 640 284 T 1200 242 L 1200 330 L 0 330 Z"
+          fill="#11111b" fill-opacity="0.32"/>
+
+    <!-- Stars on Surge side -->
+    <g fill="#cdd6f4">
+      <circle cx="88" cy="48" r="1.4" opacity="0.55"/>
+      <circle cx="176" cy="34" r="1.0" opacity="0.4"/>
+      <circle cx="290" cy="52" r="1.6" opacity="0.6"/>
+      <circle cx="420" cy="38" r="1.1" opacity="0.45"/>
+      <circle cx="515" cy="64" r="1.3" opacity="0.38"/>
+      <circle cx="628" cy="40" r="1.0" opacity="0.3"/>
+      <circle cx="68" cy="128" r="1.0" opacity="0.35"/>
+      <circle cx="566" cy="118" r="1.2" opacity="0.32"/>
+    </g>
+
+    <!-- Drifting maple petals on Volt side -->
+    <g fill="#d84e4a" opacity="0.42">
+      <path d="M 1118 48 c 5 -4 10 2 5 7 c -5 5 -10 -2 -5 -7 z"/>
+      <path d="M 1054 276 c 4 -3 8 1 4 6 c -4 4 -8 -1 -4 -6 z" fill="#d77777"/>
+      <path d="M 1152 248 c 5 -4 9 2 4 7 c -4 4 -9 -2 -4 -7 z"/>
+      <path d="M 790 60 c 3 -3 7 1 3 5 c -3 3 -7 -1 -3 -5 z" fill="#f38ba8" opacity="0.7"/>
+      <path d="M 738 286 c 4 -3 8 1 4 5 c -4 4 -8 -1 -4 -5 z" fill="#d77777" opacity="0.65"/>
+    </g>
+
+    <!-- Crescent moon (Surge wallpaper nod) -->
+    <g transform="translate(708, 44)" opacity="0.72">
+      <path d="M 14 2 A 13 13 0 1 0 24 22 A 10.5 10.5 0 1 1 14 2 Z" fill="#cba6f7"/>
+    </g>
+
+    <!-- Top accent hairline -->
+    <rect x="0" y="0" width="1200" height="3.5" fill="url(#barGrad)"/>
+
+    <!-- Left column: minimal Nix emblem + title -->
+    <g transform="translate(64, 58)">
+      <!-- Subtle Nix snowflake emblem -->
+      <g transform="translate(0, 0)" fill="none" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 28 5 L 48 16.5 L 48 39.5 L 28 51 L 8 39.5 L 8 16.5 Z" stroke="#c4a7e7" stroke-opacity="0.32"/>
+        <line x1="28" y1="12" x2="28" y2="44" stroke="#cba6f7"/>
+        <line x1="14" y1="20" x2="42" y2="36" stroke="#8a63d2"/>
+        <line x1="42" y1="20" x2="14" y2="36" stroke="#d84e4a"/>
+        <circle cx="28" cy="28" r="4.5" fill="#191724" stroke="#ffc87f" stroke-width="2.4"/>
+      </g>
+      <text x="68" y="34" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
+            font-size="14" letter-spacing="2" fill="#a6adc8">~/.NIXDOTS</text>
+      <text x="68" y="52" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace"
+            font-size="11.5" fill="#7a81ad">worktree.ca/charged/dotfiles</text>
+    </g>
+
+    <!-- Main headline -->
+    <text x="64" y="176" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif"
+          font-size="56" font-weight="800" letter-spacing="-1.2" fill="url(#titleGrad)">NixOS Dotfiles</text>
+
+    <!-- Subtitle -->
+    <text x="64" y="216" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif"
+          font-size="19" font-weight="400" fill="#cdd6f4" opacity="0.9">
+      Declarative Niri desktops for two machines — twilight lavender meets autumn maple.
+    </text>
+
+    <!-- Bottom pill chips -->
+    <g transform="translate(64, 246)" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12.5" font-weight="600">
+      <rect x="0" y="0" width="118" height="30" rx="8" fill="#1e1e2e" stroke="#c4a7e7" stroke-opacity="0.45"/>
+      <circle cx="16" cy="15" r="4" fill="#c4a7e7"/>
+      <text x="28" y="19.5" fill="#cdd6f4">x86_64-linux</text>
+
+      <rect x="130" y="0" width="150" height="30" rx="8" fill="#1e1e2e" stroke="#8a63d2" stroke-opacity="0.5"/>
+      <circle cx="146" cy="15" r="4" fill="#8a63d2"/>
+      <text x="158" y="19.5" fill="#cdd6f4">NixOS Unstable</text>
+
+      <rect x="292" y="0" width="116" height="30" rx="8" fill="#1e1e2e" stroke="#ffc87f" stroke-opacity="0.45"/>
+      <circle cx="308" cy="15" r="4" fill="#ffc87f"/>
+      <text x="320" y="19.5" fill="#cdd6f4">state 25.05</text>
+
+      <rect x="420" y="0" width="104" height="30" rx="8" fill="#1e1e2e" stroke="#d84e4a" stroke-opacity="0.5"/>
+      <circle cx="436" cy="15" r="4" fill="#d84e4a"/>
+      <text x="448" y="19.5" fill="#cdd6f4">Unlicense</text>
+    </g>
+
+    <!-- Right column: Dual Host Cards -->
+    <g transform="translate(806, 62)">
+      <!-- Surge card -->
+      <rect x="0" y="0" width="330" height="96" rx="12" fill="#11111b" fill-opacity="0.82" stroke="#c4a7e7" stroke-opacity="0.55" stroke-width="1.5"/>
+      <rect x="16" y="18" width="10" height="10" rx="5" fill="#c4a7e7"/>
+      <text x="36" y="28" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#cdd6f4">surge</text>
+      <text x="312" y="27" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#c4a7e7">DESKTOP · SDDM</text>
+      <line x1="16" y1="42" x2="314" y2="42" stroke="#313244" stroke-width="1"/>
+      <text x="16" y="63" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#a6adc8">Niri · Dux Shell · 1080p 144 Hz</text>
+      <text x="16" y="81" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#a6adc8">RX 7600 · Qwen4-35B · Gaming</text>
+
+      <!-- Volt card -->
+      <rect x="0" y="114" width="330" height="96" rx="12" fill="#1d1d1d" fill-opacity="0.86" stroke="#d84e4a" stroke-opacity="0.6" stroke-width="1.5"/>
+      <rect x="16" y="132" width="10" height="10" rx="5" fill="#d84e4a"/>
+      <text x="36" y="142" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#f0ece2">volt</text>
+      <text x="312" y="141" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#d77777">THINKPAD · GREETD</text>
+      <line x1="16" y1="156" x2="314" y2="156" stroke="#3a2f2f" stroke-width="1"/>
+      <text x="16" y="177" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#d4cdc0">Niri · Waybar · 1080p 1.25×</text>
+      <text x="16" y="195" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#d4cdc0">auto-cpufreq · SSH · Printing</text>
+    </g>
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="0.75" y="0.75" width="1198.5" height="328.5" rx="18" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 190" width="100%" role="img" aria-label="Surge and Volt colour palettes">
+  <!-- Surge Palette Card -->
+  <rect x="0" y="0" width="548" height="190" rx="14" fill="#121318" stroke="#c4a7e7" stroke-opacity="0.4" stroke-width="1.2"/>
+  <circle cx="28" cy="30" r="6" fill="#c4a7e7"/>
+  <text x="44" y="35" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#cdd6f4">surge</text>
+  <text x="524" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#a2abe6">Twilight Lavender · JetBrains Mono</text>
+
+  <g transform="translate(24, 56)" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <!-- 8 swatches: 500px total / 8 => width 56, gap 7.4 -->
+    <rect x="0" y="0" width="56" height="72" rx="8" fill="#11111b" stroke="#45475a" stroke-width="1"/>
+    <text x="28" y="92" fill="#a6adc8">#11111b</text>
+    <text x="28" y="108" fill="#7a81ad">crust</text>
+
+    <rect x="63.5" y="0" width="56" height="72" rx="8" fill="#191724" stroke="#45475a" stroke-width="1"/>
+    <text x="91.5" y="92" fill="#a6adc8">#191724</text>
+    <text x="91.5" y="108" fill="#7a81ad">rofi</text>
+
+    <rect x="127" y="0" width="56" height="72" rx="8" fill="#1e1e2e" stroke="#45475a" stroke-width="1"/>
+    <text x="155" y="92" fill="#a6adc8">#1e1e2e</text>
+    <text x="155" y="108" fill="#7a81ad">base</text>
+
+    <rect x="190.5" y="0" width="56" height="72" rx="8" fill="#8a63d2"/>
+    <text x="218.5" y="92" fill="#cdd6f4">#8a63d2</text>
+    <text x="218.5" y="108" fill="#7a81ad">violet</text>
+
+    <rect x="254" y="0" width="56" height="72" rx="8" fill="#c4a7e7"/>
+    <text x="282" y="92" fill="#c4a7e7">#c4a7e7</text>
+    <text x="282" y="108" fill="#7a81ad">ring</text>
+
+    <rect x="317.5" y="0" width="56" height="72" rx="8" fill="#cba6f7"/>
+    <text x="345.5" y="92" fill="#cba6f7">#cba6f7</text>
+    <text x="345.5" y="108" fill="#7a81ad">mauve</text>
+
+    <rect x="381" y="0" width="56" height="72" rx="8" fill="#ffc87f"/>
+    <text x="409" y="92" fill="#ffc87f">#ffc87f</text>
+    <text x="409" y="108" fill="#7a81ad">amber</text>
+
+    <rect x="444.5" y="0" width="56" height="72" rx="8" fill="#f38ba8"/>
+    <text x="472.5" y="92" fill="#f38ba8">#f38ba8</text>
+    <text x="472.5" y="108" fill="#7a81ad">alert</text>
+  </g>
+
+  <!-- Volt Palette Card -->
+  <rect x="572" y="0" width="548" height="190" rx="14" fill="#1d1d1d" stroke="#d84e4a" stroke-opacity="0.45" stroke-width="1.2"/>
+  <circle cx="600" cy="30" r="6" fill="#d84e4a"/>
+  <text x="616" y="35" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="15" font-weight="700" fill="#f0ece2">volt</text>
+  <text x="1096" y="34" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#d77777">Autumn Maple (紅葉) · Iosevka</text>
+
+  <g transform="translate(596, 56)" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" text-anchor="middle">
+    <!-- 6 swatches evenly spaced over 500px => width 74, gap 11.2 -->
+    <rect x="0" y="0" width="74" height="72" rx="8" fill="#1d1d1d" stroke="#473c3c" stroke-width="1"/>
+    <text x="37" y="92" fill="#d4cdc0">#1d1d1d</text>
+    <text x="37" y="108" fill="#9a9186">ink</text>
+
+    <rect x="85" y="0" width="74" height="72" rx="8" fill="#21222c" stroke="#473c3c" stroke-width="1"/>
+    <text x="122" y="92" fill="#d4cdc0">#21222c</text>
+    <text x="122" y="108" fill="#9a9186">select</text>
+
+    <rect x="170" y="0" width="74" height="72" rx="8" fill="#f0ece2"/>
+    <text x="207" y="92" fill="#f0ece2">#f0ece2</text>
+    <text x="207" y="108" fill="#9a9186">washi</text>
+
+    <rect x="255" y="0" width="74" height="72" rx="8" fill="#d77777"/>
+    <text x="292" y="92" fill="#d77777">#d77777</text>
+    <text x="292" y="108" fill="#9a9186">petal</text>
+
+    <rect x="340" y="0" width="74" height="72" rx="8" fill="#d84e4a"/>
+    <text x="377" y="92" fill="#d84e4a">#d84e4a</text>
+    <text x="377" y="108" fill="#9a9186">maple</text>
+
+    <rect x="425" y="0" width="74" height="72" rx="8" fill="#d22222"/>
+    <text x="462" y="92" fill="#ef6b6b">#d22222</text>
+    <text x="462" y="108" fill="#9a9186">urgent</text>
+  </g>
+</svg>

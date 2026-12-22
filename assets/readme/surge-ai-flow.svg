@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 272" width="100%" role="img" aria-label="Local Qwen 4 architecture on Surge">
+  <defs>
+    <linearGradient id="aiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#11111b"/>
+      <stop offset="100%" stop-color="#191724"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c4a7e7"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#ffc87f"/>
+    </marker>
+  </defs>
+
+  <rect width="1120" height="272" rx="14" fill="url(#aiBg)" stroke="#313244" stroke-width="1.2"/>
+
+  <!-- Column headers -->
+  <g font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" letter-spacing="1.6" fill="#7a81ad">
+    <text x="128" y="28" text-anchor="middle">CLIENTS</text>
+    <text x="380" y="28" text-anchor="middle">TAILSCALE HTTPS</text>
+    <text x="790" y="28" text-anchor="middle">SURGE · LOCAL INFERENCE</text>
+  </g>
+
+  <!-- Loopback dashed box -->
+  <rect x="520" y="42" width="570" height="210" rx="12" fill="#1e1e2e" fill-opacity="0.45" stroke="#8a63d2" stroke-opacity="0.45" stroke-dasharray="5 5" stroke-width="1.2"/>
+
+  <!-- Clients -->
+  <g transform="translate(30, 58)">
+    <rect width="196" height="68" rx="10" fill="#1e1e2e" stroke="#c4a7e7" stroke-opacity="0.5"/>
+    <text x="18" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#cdd6f4">Browser &amp; Conduit</text>
+    <text x="18" y="48" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#a6adc8">Chat · vision · history</text>
+  </g>
+
+  <g transform="translate(30, 148)">
+    <rect width="196" height="68" rx="10" fill="#1e1e2e" stroke="#cba6f7" stroke-opacity="0.5"/>
+    <text x="18" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#cdd6f4">OpenCode &amp; Mobile</text>
+    <text x="18" y="48" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#a6adc8">Coding · Qwen Build</text>
+  </g>
+
+  <!-- Tailscale Serve -->
+  <g transform="translate(284, 58)">
+    <rect width="192" height="68" rx="10" fill="#191724" stroke="#8a63d2" stroke-opacity="0.65"/>
+    <text x="18" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#cba6f7">Open WebUI</text>
+    <text x="18" y="48" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#a6adc8">HTTPS → :8777</text>
+  </g>
+
+  <g transform="translate(284, 148)">
+    <rect width="192" height="68" rx="10" fill="#191724" stroke="#8a63d2" stroke-opacity="0.65"/>
+    <text x="18" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#cba6f7">OpenCode Serve</text>
+    <text x="18" y="48" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#a6adc8">:8443 → :49374</text>
+  </g>
+
+  <!-- llama.cpp node -->
+  <g transform="translate(546, 58)">
+    <rect width="268" height="158" rx="10" fill="#121318" stroke="#c4a7e7" stroke-width="1.4"/>
+    <text x="20" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="15" font-weight="700" fill="#cdd6f4">llama.cpp</text>
+    <text x="248" y="29" text-anchor="end" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#c4a7e7">127.0.0.1:8778</text>
+    <line x1="20" y1="42" x2="248" y2="42" stroke="#313244"/>
+    <text x="20" y="68" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="12" fill="#cba6f7">Qwen4-35B-A3B</text>
+    <text x="20" y="88" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#a6adc8">Q4_K_M · mmproj Q8_0</text>
+    <text x="20" y="108" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11.5" fill="#a6adc8">1 shared slot · 32,768 ctx</text>
+    <text x="20" y="138" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#7a81ad">unloads after 10 min idle</text>
+  </g>
+
+  <!-- RX 7600 node -->
+  <g transform="translate(856, 58)">
+    <rect width="210" height="72" rx="10" fill="#121318" stroke="#ffc87f" stroke-opacity="0.65"/>
+    <text x="18" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#ffc87f">Radeon RX 7600</text>
+    <text x="18" y="47" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#a6adc8">Vulkan · 0000:03:00.0</text>
+    <text x="18" y="62" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7a81ad">8 GB VRAM + system RAM</text>
+  </g>
+
+  <!-- SearXNG node -->
+  <g transform="translate(856, 144)">
+    <rect width="210" height="72" rx="10" fill="#121318" stroke="#a2abe6" stroke-opacity="0.5"/>
+    <text x="18" y="28" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" fill="#a2abe6">LAN SearXNG</text>
+    <text x="18" y="47" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="11" fill="#a6adc8">mcp-searxng connector</text>
+    <text x="18" y="62" font-family="ui-monospace, SFMono-Regular, 'JetBrains Mono', Menlo, Consolas, monospace" font-size="10.5" fill="#7a81ad">up to 6 short results / call</text>
+  </g>
+
+  <!-- Connectors -->
+  <line x1="226" y1="92" x2="280" y2="92" stroke="#c4a7e7" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="226" y1="182" x2="280" y2="182" stroke="#c4a7e7" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 476 92 L 542 110" fill="none" stroke="#c4a7e7" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <path d="M 476 182 L 542 158" fill="none" stroke="#c4a7e7" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <line x1="814" y1="96" x2="852" y2="96" stroke="#ffc87f" stroke-width="1.6" marker-end="url(#arrowAmber)"/>
+  <path d="M 380 216 L 380 232 Q 380 240 388 240 L 826 240 Q 834 240 834 232 L 834 198 Q 834 190 842 190 L 852 190" fill="none" stroke="#a2abe6" stroke-opacity="0.75" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+</svg>
