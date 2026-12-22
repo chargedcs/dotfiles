@@ -10,21 +10,61 @@
 { config, lib, pkgs, ... }:
 
 let
-  sddmTheme =
-    (pkgs.catppuccin-sddm.override {
-      flavor = "mocha";
-      accent = "mauve";
-      font = "Ubuntu Sans";
-      fontSize = "11";
-      background = "backgrounds/surge.jpg";
-      loginBackground = true;
-    }).overrideAttrs
-      (old: {
-        postInstall = (old.postInstall or "") + ''
-          install -Dm644 ${../assets/wallpapers/surge.jpg} \
-            "$out/share/sddm/themes/catppuccin-mocha-mauve/backgrounds/surge.jpg"
-        '';
-      });
+  sddmTheme = pkgs.sddm-astronaut.override {
+    embeddedTheme = "purple_leaves";
+    themeConfig = {
+      Font = "Ubuntu Sans";
+      HourFormat = "HH:mm";
+      DateFormat = "dddd d MMMM";
+      RoundCorners = "20";
+
+      DimBackground = "0.1";
+      DimBackgroundColor = "#11111b";
+      HaveFormBackground = "true";
+      PartialBlur = "true";
+      FullBlur = "false";
+      BlurMax = "64";
+      Blur = "1.0";
+      FormPosition = "center";
+
+      HeaderTextColor = "#c4a7e7";
+      DateTextColor = "#cba6f7";
+      TimeTextColor = "#cdd6f4";
+
+      FormBackgroundColor = "#1e1e2e";
+      BackgroundColor = "#1e1e2e";
+
+      LoginFieldBackgroundColor = "#11111b";
+      PasswordFieldBackgroundColor = "#11111b";
+      LoginFieldTextColor = "#cdd6f4";
+      PasswordFieldTextColor = "#cdd6f4";
+      UserIconColor = "#c4a7e7";
+      PasswordIconColor = "#c4a7e7";
+
+      PlaceholderTextColor = "#a6adc8";
+      WarningColor = "#f38ba8";
+
+      LoginButtonTextColor = "#ffffff";
+      LoginButtonBackgroundColor = "#8a63d2";
+      SystemButtonsIconsColor = "#cdd6f4";
+      SessionButtonTextColor = "#cdd6f4";
+      VirtualKeyboardButtonTextColor = "#cdd6f4";
+
+      DropdownTextColor = "#cdd6f4";
+      DropdownSelectedBackgroundColor = "#8a63d2";
+      DropdownBackgroundColor = "#1e1e2e";
+
+      HighlightTextColor = "#11111b";
+      HighlightBackgroundColor = "#cba6f7";
+      HighlightBorderColor = "#c4a7e7";
+
+      HoverUserIconColor = "#cba6f7";
+      HoverPasswordIconColor = "#cba6f7";
+      HoverSystemButtonsIconsColor = "#cba6f7";
+      HoverSessionButtonTextColor = "#cba6f7";
+      HoverVirtualKeyboardButtonTextColor = "#cba6f7";
+    };
+  };
 
   cursorTheme = "capitaine-cursors-white";
   cursorSize = 24;
@@ -61,7 +101,7 @@ in
       kdePackages.qtmultimedia
       kdePackages.qtvirtualkeyboard
     ];
-    theme = "catppuccin-mocha-mauve"; # SDDM theme, installed via systemPackages below
+    theme = "sddm-astronaut-theme"; # SDDM theme, installed via systemPackages below
     settings = {
       General = {
         GreeterEnvironment = "XCURSOR_THEME=${cursorTheme},XCURSOR_SIZE=${toString cursorSize},XCURSOR_PATH=/run/current-system/sw/share/icons";
