@@ -8,6 +8,7 @@
         ./programs/common/nixvim
         ./programs/common/fish.nix
         ./programs/common/desktop-scripts.nix
+        ./programs/common/agy-updates.nix
         ./programs/${hostname}/alacritty.nix
         ./programs/${hostname}/waybar.nix
         ./programs/${hostname}/rofi.nix
