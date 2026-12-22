@@ -1,0 +1,11 @@
+{
+  "context-budget-guard": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "/home/sou/.config/Antigravity/bin/agy-node ./scripts/context-guard.mjs",
+        "timeout": 5
+      }
+    ]
+  }
+}

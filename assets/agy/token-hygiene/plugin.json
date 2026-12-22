@@ -1,0 +1,11 @@
+{
+  "name": "token-hygiene",
+  "displayName": "Token Hygiene",
+  "version": "1.0.0",
+  "description": "Always-on Ponytail minimalism, concise output discipline, real-bottleneck context hygiene, and a zero-token PreInvocation context-budget guard.",
+  "suggestedPrompts": [
+    "Review my latest changes for bugs, bloat, and missing checks",
+    "Audit this project for dead code, slow paths, and unnecessary complexity",
+    "Check how bloated my Antigravity setup is and what to tighten"
+  ]
+}

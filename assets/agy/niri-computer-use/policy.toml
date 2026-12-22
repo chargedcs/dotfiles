@@ -1,0 +1,14 @@
+# Refuse input while common password managers have keyboard focus.
+deny_input_app_ids = [
+  "org.keepassxc.KeePassXC",
+  "Bitwarden",
+  "1Password",
+  "com.onepassword.OnePassword",
+  "org.gnome.Settings",
+]
+
+# Allow launching system-installed apps by desktop entry ID (root-owned only).
+launch_desktop_entries = true
+
+# Save screenshots requested with save_path under this directory.
+capture_dir = "~/Pictures/niri-computer-use"

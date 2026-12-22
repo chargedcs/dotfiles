@@ -222,6 +222,10 @@
             #"Alt+Print".action.screenshot-window = {};
 
             "Mod+Escape" = { allow-inhibiting = false; action.toggle-keyboard-shortcuts-inhibit = {}; };
+            "Mod+Shift+Escape" = {
+                allow-inhibiting = false;
+                action.spawn = [ "/home/sou/.local/bin/niri-computer-use" "stop" ];
+            };
             "Mod+Shift+P".action.power-off-monitors = {};
         };
     };

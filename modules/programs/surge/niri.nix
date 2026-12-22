@@ -17,13 +17,7 @@
             };
         };
 
-        binds = {
-            "Mod+Shift+V".action.spawn-sh = "firefox -P School";
-            "Mod+Shift+Escape" = {
-                allow-inhibiting = false;
-                action.spawn = [ "/home/sou/.local/bin/niri-computer-use" "stop" ];
-            };
-        };
+        binds."Mod+Shift+V".action.spawn-sh = "firefox -P School";
 
         layout = {
             background-color = "#1e1e2e";

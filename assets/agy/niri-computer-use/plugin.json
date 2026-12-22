@@ -1,0 +1,12 @@
+{
+  "name": "niri-computer-use",
+  "displayName": "Niri Computer Use",
+  "description": "Observe and drive the live niri Wayland desktop (windows, screenshots, accessible elements, clicks, and typing) under lease and stop-key guardrails.",
+  "homepage": "https://ayagmar.github.io/niri-computer-use/",
+  "repository": "https://github.com/ayagmar/niri-computer-use",
+  "suggestedPrompts": [
+    "Take a look at what windows are currently open on my desktop",
+    "Check my screen and describe what is currently in focus",
+    "Open an app on my desktop and test its UI"
+  ]
+}
