@@ -1,10 +1,8 @@
 {
   "mcpServers": {
     "niri": {
-      "command": "/home/sou/.local/bin/niri-computer-use",
-      "args": [
-        "serve"
-      ]
+      "command": "/etc/profiles/per-user/sou/bin/niri-computer-use-serve",
+      "args": []
     }
   }
 }

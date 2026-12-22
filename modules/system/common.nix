@@ -102,8 +102,11 @@
   programs.firefox.enable = true;
   # KDE Connect to integrate with my phone.
   programs.kdeconnect.enable = true;
-  # Done for Universal Android Debloater GUI
-  programs.nix-ld.enable = true;
+  # Done for Universal Android Debloater GUI and niri-computer-use
+  programs.nix-ld = {
+    enable = true;
+    libraries = [ pkgs.libxkbcommon ];
+  };
 
   programs.niri = {
     enable = true; # niri for surge & volt

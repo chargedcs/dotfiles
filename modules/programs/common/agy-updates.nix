@@ -15,10 +15,23 @@ let
         ];
         text = builtins.readFile ../../../assets/scripts/agy-update-all.sh;
     };
+    # Run niri-computer-use in the host user namespace (outside antigravity-app's
+    # bwrap namespace) so logind lock-state and stop-key verification succeed with
+    # kernel.yama.ptrace_scope = 1.
+    niriComputerUseServe = pkgs.writeShellApplication {
+        name = "niri-computer-use-serve";
+        runtimeInputs = [ pkgs.systemd ];
+        text = ''
+            exec systemd-run --user --pipe --wait --quiet \
+                --setenv="PATH=${pkgs.grim}/bin:/run/current-system/sw/bin:/usr/bin:/bin" \
+                "$HOME/.local/bin/niri-computer-use" serve "$@"
+        '';
+    };
 in
 {
     home.packages = [
         agyUpdateAll
+        niriComputerUseServe
         pkgs.grim
     ];
 
