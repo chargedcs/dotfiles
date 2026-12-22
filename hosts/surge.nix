@@ -7,7 +7,7 @@
 #      /  /       Please read before you use. #
 ###############################################
 
-{ config, lib, pkgs, ... }:
+{ pkgs, ... }:
 
 let
   sddmTheme = pkgs.sddm-astronaut.override {
@@ -68,31 +68,14 @@ let
 
   cursorTheme = "capitaine-cursors-white";
   cursorSize = 24;
-
-  westonIni = (pkgs.formats.ini { }).generate "weston.ini" {
-    libinput = {
-      enable-tap = config.services.libinput.mouse.tapping;
-      left-handed = config.services.libinput.mouse.leftHanded;
-    };
-    keyboard = {
-      keymap_model = config.services.xserver.xkb.model;
-      keymap_layout = config.services.xserver.xkb.layout;
-      keymap_variant = config.services.xserver.xkb.variant;
-      keymap_options = config.services.xserver.xkb.options;
-    };
-    output = {
-      name = "DP-1";
-      mode = "1920x1080@144";
-    };
-  };
 in
 {
   # Setup SDDM
   services.displayManager.sddm = {
     enable = true;
-    wayland = {
-      enable = true; # force wayland version of SDDM
-    };
+    # Use X11 for the greeter: Weston 16 + Qt 6.12 left the cursor invisible on RX 7600.
+    # Niri itself still launches as a native Wayland session.
+    wayland.enable = false;
     package = pkgs.kdePackages.sddm; # specify which package to use as SDDM
 
     # Dependencies for SDDM
@@ -110,13 +93,19 @@ in
         CursorTheme = cursorTheme;
         CursorSize = cursorSize;
       };
-      Wayland = {
-        CompositorCommand = "${lib.getExe pkgs.weston} --shell=kiosk -c ${westonIni}";
-      };
     };
   };
 
-  # Ensure Weston also inherits the cursor theme and lookup path.
+  # Ensure the X11 greeter opens at 144 Hz with a visible cursor and dark purple backdrop.
+  services.xserver.displayManager.setupCommands = ''
+    out="$(${pkgs.xrandr}/bin/xrandr --query | ${pkgs.gawk}/bin/awk '/ connected/ { print $1; exit }')"
+    if [ -n "$out" ]; then
+      ${pkgs.xrandr}/bin/xrandr --output "$out" --mode 1920x1080 --rate 144 --primary || true
+    fi
+    ${pkgs.xsetroot}/bin/xsetroot -cursor_name left_ptr -solid '#1e1e2e' || true
+  '';
+
+  # Export cursor variables to the X server wrapper as well.
   systemd.services.display-manager.environment = {
     XCURSOR_THEME = cursorTheme;
     XCURSOR_SIZE = toString cursorSize;

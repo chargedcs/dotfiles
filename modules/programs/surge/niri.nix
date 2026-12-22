@@ -20,6 +20,7 @@
         binds."Mod+Shift+V".action.spawn-sh = "firefox -P School";
 
         layout = {
+            background-color = "#1e1e2e";
             focus-ring.active.color = "#c4a7e7";
             focus-ring.inactive.color = "#505050";
             border = {
