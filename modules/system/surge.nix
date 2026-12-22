@@ -78,7 +78,6 @@
     amdgpu_top # monitor GPU while running AI
 
     # Misc
-    sddm-astronaut # SDDM theme
     gamescope # compositor
     krita # painting
     sbctl # secure boot control
