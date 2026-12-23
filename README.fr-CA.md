@@ -27,10 +27,10 @@
 ## Aperçu
 
 <p align="center">
-  <a href="./assets/screenshots/surge_desktop_22-12-2026.png"><img src="./assets/screenshots/surge_desktop_22-12-2026.png" width="49%" alt="Bureau Surge avec Niri et Dux Shell sur un fond d’écran de port crépusculaire violet"></a>
-  <a href="./assets/screenshots/surge_tiled_22-12-2026.png"><img src="./assets/screenshots/surge_tiled_22-12-2026.png" width="49%" alt="Surge en mosaïque défilante Niri 50/50 avec chargedcs/dotfiles dans Firefox à côté d’amdgpu_top pour la Radeon RX 7600"></a>
+  <a href="./assets/screenshots/surge_rice_22-12-2026.png"><img src="./assets/screenshots/surge_rice_22-12-2026.png" width="49%" alt="Surge avec Niri, Dux Shell et Alacritty affichant Nixvim (tokyonight et neo-tree) sur flake.nix à côté de fastfetch et bottom"></a>
+  <a href="./assets/screenshots/surge_rofi_22-12-2026.png"><img src="./assets/screenshots/surge_rofi_22-12-2026.png" width="49%" alt="Bureau Surge avec Niri, Dux Shell et le lanceur Rofi lavande crépusculaire sur un fond d’écran de port violet"></a>
 </p>
-<p align="center"><sub><strong>Surge</strong> — bureau épuré Niri + Dux Shell et mosaïque défilante 50/50 avec Firefox et <code>amdgpu_top</code> (Radeon RX 7600). Captures réalisées sur DP-1 (1920×1080).</sub></p>
+<p align="center"><sub><strong>Surge</strong> — Niri + Dux Shell avec Alacritty exécutant Nixvim (<code>tokyonight</code> + <code>neo-tree</code>), <code>fastfetch</code> et <code>btm</code>, ainsi que le lanceur Rofi lavande. Captures réalisées sur DP-1 (1920×1080).</sub></p>
 
 <p align="center">
   <a href="./assets/screenshots/volt_19_08_2026.png"><img src="./assets/screenshots/volt_19_08_2026.png" width="72%" alt="Portable Volt avec Niri et Waybar sur un fond d’écran crème avec un érable d’automne cramoisi"></a>

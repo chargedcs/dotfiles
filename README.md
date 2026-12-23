@@ -27,10 +27,10 @@
 ## Showcase
 
 <p align="center">
-  <a href="./assets/screenshots/surge_desktop_22-12-2026.png"><img src="./assets/screenshots/surge_desktop_22-12-2026.png" width="49%" alt="Surge desktop running Niri and Dux Shell over a violet twilight harbour wallpaper"></a>
-  <a href="./assets/screenshots/surge_tiled_22-12-2026.png"><img src="./assets/screenshots/surge_tiled_22-12-2026.png" width="49%" alt="Surge with Niri 50/50 scrolling tiling showing chargedcs/dotfiles in Firefox beside amdgpu_top for the Radeon RX 7600"></a>
+  <a href="./assets/screenshots/surge_rice_22-12-2026.png"><img src="./assets/screenshots/surge_rice_22-12-2026.png" width="49%" alt="Surge running Niri, Dux Shell, and Alacritty with Nixvim (tokyonight and neo-tree) on flake.nix beside fastfetch and bottom"></a>
+  <a href="./assets/screenshots/surge_rofi_22-12-2026.png"><img src="./assets/screenshots/surge_rofi_22-12-2026.png" width="49%" alt="Surge desktop running Niri and Dux Shell with the twilight lavender Rofi launcher over a violet harbour wallpaper"></a>
 </p>
-<p align="center"><sub><strong>Surge</strong> — clean Niri + Dux Shell desktop and 50/50 scrolling tiling with Firefox and <code>amdgpu_top</code> (Radeon RX 7600). Captured live on DP-1 (1920×1080).</sub></p>
+<p align="center"><sub><strong>Surge</strong> — Niri + Dux Shell with Alacritty running Nixvim (<code>tokyonight</code> + <code>neo-tree</code>), <code>fastfetch</code>, and <code>btm</code>, alongside the lavender Rofi launcher. Captured live on DP-1 (1920×1080).</sub></p>
 
 <p align="center">
   <a href="./assets/screenshots/volt_19_08_2026.png"><img src="./assets/screenshots/volt_19_08_2026.png" width="72%" alt="Volt laptop running Niri and Waybar over a warm cream wallpaper with a crimson autumn maple tree"></a>
