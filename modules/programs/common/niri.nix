@@ -226,6 +226,11 @@
                 allow-inhibiting = false;
                 action.spawn = [ "/home/sou/.local/bin/niri-computer-use" "stop" ];
             };
+            "Mod+Ctrl+Escape" = {
+                allow-inhibiting = false;
+                hotkey-overlay.title = "Stop humantype";
+                action.spawn = [ "pkill" "-f" "python.*humantype[.]py" ];
+            };
             "Mod+Shift+P".action.power-off-monitors = {};
         };
     };

@@ -75,6 +75,7 @@
 | **Shell et invite** | Fish + [Starship](./modules/programs/common/starship.nix) + [Fastfetch](./modules/programs/common/fastfetch.nix) |
 | **Éditeur** | [Nixvim](./modules/programs/common/nixvim/README.md) (Neovim configuré déclarativement en Nix) |
 | **Lanceur et verrouillage** | Rofi (`rofi-gscreenshot`, `rofi-sleep`, `rofi-wr`) + [Hyprlock](./modules/programs/common/hyprlock.nix) |
+| **Saisie simulée** | [`humantype`](./assets/scripts/humantype.py) (presse-papiers via `wl-paste` + `wtype`; arrêt : `Mod+Ctrl+Escape`) |
 
 <p align="center">
   <img src="./assets/readme/divider.svg" width="100%" alt="">
