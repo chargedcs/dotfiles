@@ -84,6 +84,11 @@
             "Mod+V".action.spawn = "firefox";
             "Mod+Shift+S".action.spawn-sh = "rofi-gscreenshot";
             "Mod+Shift+Q".action.spawn-sh = "rofi-sleep";
+            "Mod+Shift+T" = {
+                repeat = false;
+                hotkey-overlay.title = "Type clipboard: humantype";
+                action.spawn = "humantype";
+            };
             "Mod+E".action.spawn = "neovide";
 
             "XF86AudioRaiseVolume" = { allow-when-locked = true; action.spawn-sh = "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.01+ -l 1.0"; };

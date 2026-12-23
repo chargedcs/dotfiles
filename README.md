@@ -75,7 +75,7 @@
 | **Shell &amp; prompt** | Fish + [Starship](./modules/programs/common/starship.nix) + [Fastfetch](./modules/programs/common/fastfetch.nix) |
 | **Editor** | [Nixvim](./modules/programs/common/nixvim/README.md) (Neovim configured declaratively in Nix) |
 | **Launcher &amp; lock** | Rofi (`rofi-gscreenshot`, `rofi-sleep`, `rofi-wr`) + [Hyprlock](./modules/programs/common/hyprlock.nix) |
-| **Typing utility** | [`humantype`](./assets/scripts/humantype.py) (clipboard via `wl-paste` + `wtype`; stop: `Mod+Ctrl+Escape`) |
+| **Typing utility** | [`humantype`](./assets/scripts/humantype.py) (clipboard via `wl-paste` + `wtype`; start: `Mod+Shift+T`, stop: `Mod+Ctrl+Escape`) |
 
 <p align="center">
   <img src="./assets/readme/divider.svg" width="100%" alt="">
