@@ -12,9 +12,13 @@ let
   # Override nixpkgs' .deb package with the pinned Epic release when nixpkgs lags behind.
   launcherBase = pkgs.epic-games-launcher.override (
     let
-      # EAC can fail under forced WoW64 mode.
+      # EAC can fail under forced WoW64 mode, and vkd3d-proton's descriptor heap
+      # path faults in SQC (data) on RADV during Fortnite GPUSkinCache updates.
       baseArgs = {
-        extraEnv.PROTON_USE_WOW64 = "0";
+        extraEnv = {
+          PROTON_USE_WOW64 = "0";
+          VKD3D_CONFIG = "no_descriptor_heap";
+        };
       };
       epicSrc = pkgs.fetchurl {
         url = "https://content-download-egs.distro.on.epicgames.com/Builds/EGLv2/${
