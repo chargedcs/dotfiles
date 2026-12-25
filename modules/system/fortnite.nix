@@ -109,7 +109,14 @@ let
         printf '%s\n' "Launch Rocket League from Epic Games Launcher with -noeac first, then run rocket-league-offline." >&2
         exit 1
       fi
-      if ! tr '\0' ' ' < "/proc/$rlPid/cmdline" | grep -qE '(^| )-noeac( |$)'; then
+      if pgrep -f 'RocketLeague_EAC\.exe' >/dev/null; then
+        printf '%s\n' "Refusing to start BakkesMod: Easy Anti-Cheat is running." >&2
+        exit 1
+      fi
+      # Launcher.exe consumes -noeac before spawning RocketLeague.exe.
+      launcherPid="$(pgrep -f 'rocketleague.*Launcher\.exe' | head -n 1 || true)"
+      checkPid="''${launcherPid:-$rlPid}"
+      if ! tr '\0' ' ' < "/proc/$checkPid/cmdline" | grep -qE '(^| )-noeac( |$)'; then
         printf '%s\n' "Refusing to start BakkesMod: Rocket League is not running with -noeac." >&2
         exit 1
       fi
