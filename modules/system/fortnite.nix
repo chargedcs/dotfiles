@@ -84,6 +84,70 @@ let
       '';
     };
 
+  rocketLeagueOffline = pkgs.writeShellApplication {
+    name = "rocket-league-offline";
+    runtimeInputs = [
+      pkgs.coreutils
+      pkgs.gnused
+      pkgs.steam.run
+    ];
+    text = ''
+      compatDir="''${HOME:-}/.local/share/com.epicgames.eglv2/compat"
+      dataPath="$compatDir/compatdata/Sugar"
+      batPath="$dataPath/pfx/drive_c/Program Files/BakkesMod/RunRocketLeagueOffline.bat"
+      bmExe="$dataPath/pfx/drive_c/Program Files/BakkesMod/BakkesMod.exe"
+      rlExe="''${HOME:-}/Games/rocketleague/Binaries/Win64/RocketLeague.exe"
+
+      if [ ! -f "$bmExe" ] || [ ! -f "$batPath" ]; then
+        printf '%s\n' "BakkesMod is not installed in $dataPath/pfx/drive_c/Program Files/BakkesMod" >&2
+        exit 1
+      fi
+      if [ ! -f "$rlExe" ]; then
+        printf '%s\n' "Rocket League binary not found at $rlExe" >&2
+        exit 1
+      fi
+
+      protonDir=""
+      if [ -f "$dataPath/config_info" ]; then
+        protonDir="$(sed -n '4p' "$dataPath/config_info")"
+      fi
+      if [ ! -x "$protonDir/proton" ]; then
+        for candidate in "$compatDir"/runtime/GE-Proton*; do
+          if [ -x "$candidate/proton" ]; then
+            protonDir="$candidate"
+          fi
+        done
+      fi
+      if [ ! -x "$protonDir/proton" ]; then
+        printf '%s\n' "No GE-Proton runtime found in $compatDir/runtime" >&2
+        exit 1
+      fi
+
+      # GE-Proton's bundled xkbcommon 0.9.2 breaks SDL3's input path on NixOS.
+      for library in "$protonDir"/files/lib/*/libxkbcommon.so.0.9.2; do
+        if [ -f "$library" ]; then
+          mv -f -- "$library" "$library.disabled"
+        fi
+      done
+
+      export STEAM_COMPAT_DATA_PATH="$dataPath"
+      export STEAM_COMPAT_CLIENT_INSTALL_PATH="$compatDir/runtime"
+      export PROTON_USE_WOW64=0
+
+      exec steam-run "$protonDir/proton" waitforexitandrun cmd.exe /c \
+        'C:\Program Files\BakkesMod\RunRocketLeagueOffline.bat' "$@"
+    '';
+  };
+
+  rocketLeagueOfflineDesktop = pkgs.makeDesktopItem {
+    name = "rocket-league-offline";
+    desktopName = "Rocket League (Offline + BakkesMod)";
+    comment = "Launch Rocket League without Easy Anti-Cheat alongside BakkesMod";
+    exec = "rocket-league-offline";
+    categories = [ "Game" ];
+    terminal = false;
+  };
+
   eacBinary = "/usr/local/bin/easyanticheat_eos";
   eacLibraries = [ pkgs.systemd pkgs.stdenv.cc.cc.lib ];
 in
@@ -104,7 +168,13 @@ in
   };
 
   security.lsm = lib.mkForce [ "landlock" "lockdown" "yama" "integrity" "bpf" ];
-  environment.systemPackages = [ launcher nyx.linux_cachyos-eac-bin.enroll pkgs.tpm2-tools ];
+  environment.systemPackages = [
+    launcher
+    rocketLeagueOffline
+    rocketLeagueOfflineDesktop
+    nyx.linux_cachyos-eac-bin.enroll
+    pkgs.tpm2-tools
+  ];
 
   # Keep Nyx's on-demand EAC service in the main system instead of a specialisation.
   security.polkit = {
