@@ -88,22 +88,29 @@ let
     name = "rocket-league-offline";
     runtimeInputs = [
       pkgs.coreutils
+      pkgs.gnugrep
       pkgs.gnused
+      pkgs.procps
       pkgs.steam.run
     ];
     text = ''
       compatDir="''${HOME:-}/.local/share/com.epicgames.eglv2/compat"
       dataPath="$compatDir/compatdata/Sugar"
-      batPath="$dataPath/pfx/drive_c/Program Files/BakkesMod/RunRocketLeagueOffline.bat"
       bmExe="$dataPath/pfx/drive_c/Program Files/BakkesMod/BakkesMod.exe"
-      rlExe="''${HOME:-}/Games/rocketleague/Binaries/Win64/RocketLeague.exe"
 
-      if [ ! -f "$bmExe" ] || [ ! -f "$batPath" ]; then
+      if [ ! -f "$bmExe" ]; then
         printf '%s\n' "BakkesMod is not installed in $dataPath/pfx/drive_c/Program Files/BakkesMod" >&2
         exit 1
       fi
-      if [ ! -f "$rlExe" ]; then
-        printf '%s\n' "Rocket League binary not found at $rlExe" >&2
+
+      # Attach to the Epic-launched session so account auth, saves, and controller input stay intact.
+      rlPid="$(pgrep -f 'RocketLeague\.exe' | head -n 1 || true)"
+      if [ -z "$rlPid" ]; then
+        printf '%s\n' "Launch Rocket League from Epic Games Launcher with -noeac first, then run rocket-league-offline." >&2
+        exit 1
+      fi
+      if ! tr '\0' ' ' < "/proc/$rlPid/cmdline" | grep -qE '(^| )-noeac( |$)'; then
+        printf '%s\n' "Refusing to start BakkesMod: Rocket League is not running with -noeac." >&2
         exit 1
       fi
 
@@ -123,26 +130,19 @@ let
         exit 1
       fi
 
-      # GE-Proton's bundled xkbcommon 0.9.2 breaks SDL3's input path on NixOS.
-      for library in "$protonDir"/files/lib/*/libxkbcommon.so.0.9.2; do
-        if [ -f "$library" ]; then
-          mv -f -- "$library" "$library.disabled"
-        fi
-      done
-
       export STEAM_COMPAT_DATA_PATH="$dataPath"
       export STEAM_COMPAT_CLIENT_INSTALL_PATH="$compatDir/runtime"
       export PROTON_USE_WOW64=0
 
-      exec steam-run "$protonDir/proton" waitforexitandrun cmd.exe /c \
-        'C:\Program Files\BakkesMod\RunRocketLeagueOffline.bat' "$@"
+      exec steam-run "$protonDir/proton" runinprefix \
+        'C:\Program Files\BakkesMod\BakkesMod.exe' "$@"
     '';
   };
 
   rocketLeagueOfflineDesktop = pkgs.makeDesktopItem {
     name = "rocket-league-offline";
-    desktopName = "Rocket League (Offline + BakkesMod)";
-    comment = "Launch Rocket League without Easy Anti-Cheat alongside BakkesMod";
+    desktopName = "BakkesMod (Rocket League Offline)";
+    comment = "Attach BakkesMod to Rocket League running without Easy Anti-Cheat";
     exec = "rocket-league-offline";
     categories = [ "Game" ];
     terminal = false;
