@@ -91,7 +91,8 @@ let
       pkgs.gnugrep
       pkgs.gnused
       pkgs.procps
-      pkgs.steam.run
+      # Share host /tmp so BakkesMod connects to Epic's live wineserver socket.
+      (pkgs.steam.run.override { privateTmp = false; })
     ];
     text = ''
       compatDir="''${HOME:-}/.local/share/com.epicgames.eglv2/compat"
