@@ -7,11 +7,37 @@
 }:
 
 let
-  # Qwen 4 support landed in 1.1.1. Use the Nixpkgs update until the flake pin includes it.
+  # Qwen 4 support landed in 1.1.1; Nixpkgs llama-cpp 1.2.0 forgets to pass shaderc sources for Vulkan.
   base = pkgs.llama-cpp.override { vulkanSupport = true; };
+  needsShadercSources =
+    base.version == "1.2.0"
+    && !(builtins.any (lib.hasInfix "GGML_VULKAN_SHADERC_SOURCE_DIR") (base.cmakeFlags or [ ]));
+  shadercSources =
+    let
+      archives = lib.mapAttrs (_: pkgs.fetchurl) (
+        lib.importJSON "${base.src}/ggml/src/ggml-vulkan/cmake/shaderc/sources.json"
+      );
+    in
+    pkgs.runCommand "ggml-vulkan-shaderc-sources" { } ''
+      unpack() {
+        mkdir -p "$2"
+        tar -xzf "$1" --strip-components=1 -C "$2"
+      }
+      unpack ${archives.shaderc} "$out"
+      unpack ${archives.glslang} "$out/third_party/glslang"
+      unpack ${archives.spirv-tools} "$out/third_party/spirv-tools"
+      unpack ${archives.spirv-headers} "$out/third_party/spirv-headers"
+    '';
   llamaCpp =
     if lib.versionAtLeast base.version "1.1.1" then
-      base
+      if needsShadercSources then
+        base.overrideAttrs (old: {
+          cmakeFlags = (old.cmakeFlags or [ ]) ++ [
+            (lib.cmakeFeature "GGML_VULKAN_SHADERC_SOURCE_DIR" "${shadercSources}")
+          ];
+        })
+      else
+        base
     else
       base.overrideAttrs (old: {
         version = "1.1.1";
