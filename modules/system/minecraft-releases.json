@@ -2,13 +2,13 @@
   "cinnabar": {
     "repo": "cinnabar-mc/cinnabar",
     "asset": "Cinnabar-x86_64.AppImage",
-    "tag": "v0.3.5",
-    "sha256": "35400136aa9c819c49aa42c9977f8ef0b400994796fb9427afd535a83943bd6d"
+    "tag": "v0.4.1",
+    "sha256": "2cdf579903cc1e4918443e32535c2d71d846168e97ae2116ee6d578de4df5395"
   },
   "_horizon-launcher": {
     "repo": "horizon-rust/horizon",
     "asset": "horizon-launcher-linux-x86_64.AppImage",
-    "tag": "launcher@0.2.110",
-    "sha256": "cb97a73c604fdae1dd29007a9a83be142f8e25236e60c2f51ebb9ac5b5562379"
+    "tag": "launcher@0.2.139",
+    "sha256": "53415f2b5509e4777a2fd7b88652e135832138d4d5639d2df7a0b4e2c1400343"
   }
 }
