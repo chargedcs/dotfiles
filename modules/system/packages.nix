@@ -49,7 +49,7 @@ in
         # Proprietary (nonfree) software:
         discordPackage # communication [cross | discord.com/app]
         spotify # music
-        soloist # CLI for Spotify
+        # soloist # CLI for Spotify
 
         # deepmind
         antigravityPackage
