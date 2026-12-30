@@ -105,15 +105,23 @@ in
 
   services.hardware.openrgb.enable = true; # fan RGB colours
   # Cover every sleep transition (suspend/hibernate/hybrid-sleep/suspend-then-hibernate).
+  # Restart openrgb.service on wake so IT5701 (048d:5702) is re-initialized cleanly after S3.
   powerManagement = {
     powerDownCommands = "${openrgbSaveAndOff}";
-    resumeCommands = "${openrgbRestore}";
+    resumeCommands = ''
+      ${pkgs.coreutils}/bin/sleep 0.5
+      ${timeoutBin} 15 ${pkgs.systemd}/bin/systemctl restart openrgb.service openrgb-rgb-state.service || true
+    '';
   };
   systemd.services.openrgb-rgb-state = {
     description = "Restore B650M OpenRGB lighting and turn it off on shutdown";
-    requires = [ "openrgb.service" ];
+    bindsTo = [ "openrgb.service" ];
+    partOf = [ "openrgb.service" ];
     after = [ "openrgb.service" ];
-    wantedBy = [ "multi-user.target" ];
+    wantedBy = [
+      "multi-user.target"
+      "openrgb.service"
+    ];
     serviceConfig = {
       Type = "oneshot";
       RemainAfterExit = true;
