@@ -38,12 +38,12 @@ in
 
     # XDG NINJA - tested on surge
     # Bash
-    HISTFILE = "$XDG_STATE_HOME/bash/history";
+    HISTFILE = "${config.xdg.stateHome}/bash/history";
     # Cargo
-    CARGO_HOME = "$XDG_DATA_HOME/cargo";
+    CARGO_HOME = "${config.xdg.dataHome}/cargo";
     # NPM
-    NPM_CONFIG_INIT_MODULE = "$XDG_CONFIG_HOME/npm/config/npm-init.js";
-    NPM_CONFIG_CACHE = "$XDG_CACHE_HOME/npm";
+    NPM_CONFIG_INIT_MODULE = "${config.xdg.configHome}/npm/config/npm-init.js";
+    NPM_CONFIG_CACHE = "${config.xdg.cacheHome}/npm";
     NPM_CONFIG_TMP = "$XDG_RUNTIME_DIR/npm";
 
     HYPRLAND_DEBUG = "full_cm_pronto=true"; # surge
