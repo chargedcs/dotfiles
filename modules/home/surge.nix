@@ -4,6 +4,7 @@
 {
     imports = [
         ../programs/${hostname}/hyprland.nix
+        ../programs/${hostname}/hyprlock.nix
     ];
 
     gtk = {
