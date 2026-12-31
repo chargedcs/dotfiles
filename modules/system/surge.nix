@@ -84,7 +84,7 @@ let
   '';
 in
 {
-  imports = [ ./ai.nix ./fortnite.nix ./nhl24.nix ];
+  imports = [ ./ai.nix ./fortnite.nix ];
 
   boot = {
     loader.timeout = 3; # 3 second wait time
