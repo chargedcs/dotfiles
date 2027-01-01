@@ -108,7 +108,7 @@ in
         xlsclients # used to see which programs are running under xorg, useful if you're on wayland trying to see what is xwayland
 
         # music
-        sonora # music streaming client
+        rufin # music player
         spotifast # Spotify client
 
         # My own program :)
