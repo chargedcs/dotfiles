@@ -16,7 +16,9 @@ let
   openrgbTmpFile = "${openrgbProfileDir}/${openrgbTmpName}.json";
   openrgbTmpFiltered = "${openrgbProfileDir}/${openrgbProfileName}-filtered.json";
   openrgbSleepMarker = "/run/openrgb-rgb-sleeping";
+  openrgbLockFile = "/run/openrgb-rgb.lock";
   timeoutBin = "${pkgs.coreutils}/bin/timeout";
+  flockBin = "${pkgs.util-linux}/bin/flock";
   saveOpenrgbProfile = ''
     ${pkgs.coreutils}/bin/rm -f "${openrgbTmpFile}" "${openrgbTmpFiltered}"
     if ${timeoutBin} 5 ${openrgbBin} --nodetect --save-profile "${openrgbTmpName}" && [ -s "${openrgbTmpFile}" ]; then
@@ -29,6 +31,8 @@ let
   '';
   openrgbRestore = pkgs.writeShellScript "openrgb-rgb-restore" ''
     set -u
+    exec 9>"${openrgbLockFile}"
+    ${flockBin} -w 15 9 || exit 0
     if [ -e "${openrgbSleepMarker}" ]; then
       # Let the IT5701 controller finish waking after S3 before sending HID updates.
       ${pkgs.coreutils}/bin/sleep 0.5
@@ -67,6 +71,8 @@ let
   '';
   openrgbSaveAndOff = pkgs.writeShellScript "openrgb-rgb-save-and-off" ''
     set -u
+    exec 9>"${openrgbLockFile}"
+    ${flockBin} -w 10 9 || exit 0
     if ! ${timeoutBin} 5 ${openrgbBin} --nodetect --list-devices 2>/dev/null | ${pkgs.gnugrep}/bin/grep -q "B650M GAMING PLUS WIFI"; then
       exit 0
     fi
@@ -81,6 +87,8 @@ let
     if ! ${timeoutBin} 5 ${openrgbBin} --nodetect -d "B650M" -m Direct -c 000000; then
       echo "Failed to turn off B650M OpenRGB lighting" >&2
     fi
+    # Let openrgb.service finish flushing the HID write before SIGTERM on shutdown.
+    ${pkgs.coreutils}/bin/sleep 0.25
   '';
 in
 {
@@ -104,14 +112,22 @@ in
   ];
 
   services.hardware.openrgb.enable = true; # fan RGB colours
-  # Cover every sleep transition (suspend/hibernate/hybrid-sleep/suspend-then-hibernate).
-  # Restart openrgb.service on wake so IT5701 (048d:5702) is re-initialized cleanly after S3.
-  powerManagement = {
-    powerDownCommands = "${openrgbSaveAndOff}";
-    resumeCommands = ''
-      ${pkgs.coreutils}/bin/sleep 0.5
-      ${timeoutBin} 15 ${pkgs.systemd}/bin/systemctl restart openrgb.service openrgb-rgb-state.service || true
-    '';
+  # Don't use powerManagement.powerDownCommands here: NixOS also runs it in post-boot.service
+  # on shutdown/reboot, racing openrgb-rgb-state.service ExecStop.
+  powerManagement.resumeCommands = ''
+    ${pkgs.coreutils}/bin/sleep 0.5
+    ${timeoutBin} 15 ${pkgs.systemd}/bin/systemctl restart openrgb.service openrgb-rgb-state.service || true
+  '';
+  systemd.services.openrgb-rgb-sleep = {
+    description = "Save B650M OpenRGB lighting and turn it off before sleep";
+    before = [ "sleep.target" ];
+    wantedBy = [ "sleep.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      TimeoutStartSec = 15;
+      WorkingDirectory = openrgbStateDir;
+      ExecStart = openrgbSaveAndOff;
+    };
   };
   systemd.services.openrgb-rgb-state = {
     description = "Restore B650M OpenRGB lighting and turn it off on shutdown";
