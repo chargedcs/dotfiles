@@ -69,6 +69,29 @@ let
   chatPrompt = ''
     Help the user think through life situations with warmth, honesty, and practical judgement. Acknowledge how they feel without assuming their interpretation is the whole story. Offer alternative explanations gently when the facts support them. Ask one useful question when details matter. Give concrete options and leave the choice with the user. Encourage trusted human support when a situation is serious. Be clear about what you know and what you can do.
   '';
+  prefetchNpmDepsHttp11 = pkgs.prefetch-npm-deps.overrideAttrs (old: {
+    # Concurrent registry fetches over HTTP/2 trigger curl [92] (ErrorKind::ProtocolViolation), which upstream does not retry.
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace src/util.rs \
+        --replace-fail \
+          'config::{CaCertificate, Configurable, RedirectPolicy, SslOption},' \
+          'config::{CaCertificate, Configurable, RedirectPolicy, SslOption, VersionNegotiation},' \
+        --replace-fail \
+          'Request::get(url.as_str()).redirect_policy(RedirectPolicy::Limit(10));' \
+          'Request::get(url.as_str()).version_negotiation(VersionNegotiation::http11()).redirect_policy(RedirectPolicy::Limit(10));' \
+        --replace-fail \
+          'if isahc_err.is_network() || isahc_err.is_timeout() {' \
+          'if isahc_err.is_network() || isahc_err.is_timeout() || matches!(isahc_err.kind(), isahc::error::ErrorKind::ProtocolViolation) {'
+    '';
+  });
+  # Scoped to open-webui so npmConfigHook and other buildNpmPackage derivations stay cached.
+  openWebui = pkgs.open-webui.override {
+    buildNpmPackage = pkgs.buildNpmPackage.override {
+      fetchNpmDeps = pkgs.fetchNpmDeps.override {
+        prefetch-npm-deps = prefetchNpmDepsHttp11;
+      };
+    };
+  };
   webui = config.services.open-webui;
   startWebui = pkgs.writeShellScript "start-qwen-webui" ''
     set -eu
@@ -131,6 +154,7 @@ in
 
   services.open-webui = {
     enable = true;
+    package = openWebui;
     inherit port;
     environment = {
       OPENAI_API_BASE_URLS = "http://127.0.0.1:${toString backendPort}/v1";
